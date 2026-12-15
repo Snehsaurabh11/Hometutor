@@ -6,6 +6,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { notifyAdmin } from "@/lib/notify";
+import { cleanMobile } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
 
 async function parentDb() {
@@ -14,10 +15,7 @@ async function parentDb() {
 }
 
 const get = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
-const mobile = z
-  .string()
-  .transform((v) => v.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, ""))
-  .pipe(z.string().regex(/^[6-9]\d{9}$/));
+const mobile = z.string().transform((v) => cleanMobile(v) ?? "").pipe(z.string().min(1));
 
 function fail(path: string, code = "1"): never {
   redirect(`${path}?error=${code}`);
@@ -27,7 +25,19 @@ function done(path: string): never {
   redirect(`${path}?saved=1`);
 }
 
-export async function createRequest(fd: FormData) {
+const REQUEST_FIELDS = ["parent_name", "phone", "need", "area", "mode", "term", "timings"] as const;
+// Echoed back on error so the form keeps what the parent typed.
+export type ParentRequestState = { message: string; values?: Partial<Record<(typeof REQUEST_FIELDS)[number], string>> };
+
+const FIELD_ERRORS: Record<string, string> = {
+  parent_name: "Please enter your name.",
+  phone: "Please enter a 10-digit Indian mobile number that starts with 6, 7, 8 or 9.",
+  need: "Please enter the class and subjects.",
+  area: "Please enter your area or locality.",
+};
+
+export async function createRequest(_prev: ParentRequestState, fd: FormData): Promise<ParentRequestState> {
+  const values = Object.fromEntries(REQUEST_FIELDS.map((k) => [k, get(fd, k).slice(0, 200)]));
   const p = z
     .object({
       parent_name: z.string().min(2).max(80),
@@ -38,13 +48,18 @@ export async function createRequest(fd: FormData) {
       term: z.enum(["long", "short"]),
       timings: z.string().max(120).transform((v) => v || null),
     })
-    .safeParse(Object.fromEntries(["parent_name", "phone", "need", "area", "mode", "term", "timings"].map((k) => [k, get(fd, k)])));
-  if (!p.success) fail("/parent/request");
+    .safeParse(values);
+  if (!p.success) {
+    return { message: FIELD_ERRORS[String(p.error.issues[0].path[0])] ?? "Please check your details and try again.", values };
+  }
   const { user, db } = await parentDb();
   const { error } = await db.from("tutor_requests").insert({ ...p.data, parent_id: user.id });
   if (error) {
+    if (error.message === "too many requests") {
+      return { message: "We already have several requests from this number today. Please call or WhatsApp us, or try again tomorrow.", values };
+    }
     console.error("parent request failed:", error.code);
-    fail("/parent/request");
+    return { message: "Something went wrong on our side. Please try again, or call or WhatsApp us.", values };
   }
   const { parent_name, phone, need, area } = p.data;
   after(() => notifyAdmin({ subject: "New tutor request", text: `New tutor request from ${parent_name} (${phone}): ${need}, ${area}.`, path: "/admin/requests" }));

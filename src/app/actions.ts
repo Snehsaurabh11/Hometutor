@@ -3,6 +3,7 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { notifyAdmin } from "@/lib/notify";
+import { cleanMobile } from "@/lib/phone";
 import { createClient, supabaseConfigured } from "@/lib/supabase/server";
 
 export type RequestState = {
@@ -12,15 +13,9 @@ export type RequestState = {
   values?: Record<"name" | "phone" | "need" | "area", string>;
 };
 
-const phone = z
-  .string()
-  .trim()
-  .transform((v) => v.replace(/[\s-]/g, "").replace(/^(\+91|91|0)(?=\d{10}$)/, ""))
-  .pipe(z.string().regex(/^[6-9]\d{9}$/));
-
 const requestSchema = z.object({
   name: z.string().trim().min(2).max(80),
-  phone,
+  phone: z.string().transform((v) => cleanMobile(v) ?? "").pipe(z.string().min(1)),
   need: z.string().trim().min(2).max(160),
   area: z.string().trim().min(2).max(120),
   // Honeypot: real people leave this hidden field empty.
@@ -34,7 +29,12 @@ export async function requestTutor(_prev: RequestState, formData: FormData): Pro
 
   if (!parsed.success) {
     // Generic on purpose: never echo internals back to the visitor.
-    return { status: "error", message: "Please check your details and try again.", values };
+    const phoneWrong = parsed.error.issues.some((i) => i.path[0] === "phone");
+    return {
+      status: "error",
+      message: phoneWrong ? "Please enter a 10-digit Indian mobile number that starts with 6, 7, 8 or 9." : "Please check your details and try again.",
+      values,
+    };
   }
 
   if (!supabaseConfigured()) return { status: "error", message: "Something went wrong. Please call or WhatsApp us.", values };

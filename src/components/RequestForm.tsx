@@ -31,7 +31,7 @@ export function RequestForm() {
   return (
     <form key={JSON.stringify(state.values ?? {})} action={action} className="flex min-w-0 flex-[1_1_520px] flex-wrap gap-[18px] rounded-3xl border border-line bg-white p-6 sm:p-8">
       <Field label="Parent's name" name="name" defaultValue={state.values?.name} autoComplete="name" minLength={2} maxLength={80} />
-      <Field label="Phone number" name="phone" defaultValue={state.values?.phone} type="tel" autoComplete="tel" inputMode="tel" minLength={10} maxLength={16} />
+      <Field label="Phone number" name="phone" defaultValue={state.values?.phone} type="tel" autoComplete="tel" inputMode="tel" maxLength={30} />
       <Field label="Class and subject" name="need" defaultValue={state.values?.need} placeholder="e.g. Class 8, Maths" minLength={2} maxLength={160} />
       <Field label="Area / locality" name="area" defaultValue={state.values?.area} placeholder="e.g. Dwarka, Delhi" minLength={2} maxLength={120} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

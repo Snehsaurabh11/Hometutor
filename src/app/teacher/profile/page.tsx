@@ -27,7 +27,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/teacher/
           </label>
           <label className={label}>Mobile number
             <input name="phone" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" maxLength={10} defaultValue={me?.phone ?? ""} autoComplete="tel-national" className={input} />
-            <span className={hint}>10 digits, without +91.</span>
+            <span className={hint}>10 digits, without +91. We may send updates about your tuitions to this number on WhatsApp.</span>
           </label>
           <label className={label}>Gender
             <select name="gender" defaultValue={p?.gender ?? ""} className={input}>

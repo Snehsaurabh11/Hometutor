@@ -25,12 +25,3 @@ export async function createClient() {
     },
   });
 }
-
-export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-}
-
-// Only same-site relative paths, so a crafted link can't bounce users to another site.
-export function safeNext(next: string | null | undefined, fallback = "/dashboard") {
-  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : fallback;
-}

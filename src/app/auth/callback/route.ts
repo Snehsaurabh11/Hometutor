@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createClient, safeNext, siteUrl, supabaseConfigured } from "@/lib/supabase/server";
+import { createClient, supabaseConfigured } from "@/lib/supabase/server";
+import { safeNext, siteUrl } from "@/lib/url";
 
 // Landing point for email confirmation, password reset and Google sign-in links.
 export async function GET(request: NextRequest) {

@@ -189,9 +189,9 @@ Motion (Framer Motion + GSAP ScrollTrigger): scroll reveals, staggered cards, sm
 4. **Login and roles**: email/password + Google, lockout, password reset, role-based routing ✅
 5. **Admin dashboard**: run the core flow and billing ledger by hand ✅
 6. **Teacher dashboard** ✅
-7. **Parent dashboard** ← *built: requests, demo feedback, tuitions, fees and receipts, replacement/complaints*
-8. **Notifications** (WhatsApp + email), with online payments later
-9. Testing, security check, launch on hometutorsworld.in, SEO
+7. **Parent dashboard** ✅
+8. **Notifications** (WhatsApp + email), with online payments later ← *built; needs the Resend and Meta keys (see SETUP.md)*
+9. Testing, security check, launch on hometutorsworld.in, SEO ← *site is ready to deploy; follow the launch steps in SETUP.md*
 
 ## 11. Decisions log
 

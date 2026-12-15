@@ -1,6 +1,8 @@
 "use server";
 
+import { after } from "next/server";
 import { z } from "zod";
+import { notifyAdmin } from "@/lib/notify";
 import { createClient, supabaseConfigured } from "@/lib/supabase/server";
 
 export type RequestState = {
@@ -45,10 +47,14 @@ export async function requestTutor(_prev: RequestState, formData: FormData): Pro
     area: parsed.data.area,
   });
   if (error) {
+    if (error.message === "too many requests") {
+      return { status: "error", message: "We've received a lot of requests. Please call or WhatsApp us instead.", values };
+    }
     console.error("request insert failed:", error.code);
     return { status: "error", message: "Something went wrong. Please call or WhatsApp us.", values };
   }
 
-  // shortcut: no WhatsApp/email alert to admin yet (phase 8); new requests show in the admin dashboard.
+  const { name, phone: mobile, need, area } = parsed.data;
+  after(() => notifyAdmin({ subject: "New tutor request", text: `New tutor request from ${name} (${mobile}): ${need}, ${area}.`, path: "/admin/requests" }));
   return { status: "ok", message: "Thank you! We'll call you back soon to set up your free demo class." };
 }

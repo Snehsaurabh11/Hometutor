@@ -22,6 +22,7 @@ export default async function NewRequestPage({ searchParams }: PageProps<"/paren
         </label>
         <label className={label}>Mobile number
           <input name="phone" type="tel" required inputMode="tel" minLength={10} maxLength={16} defaultValue={me?.phone ?? ""} autoComplete="tel" className={input} />
+          <span className="text-xs font-normal text-muted">We may send updates about your tuition to this number on WhatsApp.</span>
         </label>
         <label className={`${label} sm:col-span-2`}>Class and subjects
           <input name="need" required minLength={2} maxLength={160} placeholder="e.g. Class 8, Maths and Science" className={input} />

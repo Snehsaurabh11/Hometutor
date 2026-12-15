@@ -42,3 +42,8 @@ next-env.d.ts
 
 # Example env file has no secrets
 !.env.example
+
+# Cloudflare
+.open-next
+.wrangler
+.dev.vars*

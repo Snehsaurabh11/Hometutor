@@ -35,6 +35,7 @@ export function RequestForm() {
       <Field label="Class and subject" name="need" defaultValue={state.values?.need} placeholder="e.g. Class 8, Maths" minLength={2} maxLength={160} />
       <Field label="Area / locality" name="area" defaultValue={state.values?.area} placeholder="e.g. Dwarka, Delhi" minLength={2} maxLength={120} />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <p className="basis-full text-sm text-muted">We may call you or send updates about this request on WhatsApp.</p>
       {state.status === "error" && (
         <p role="alert" className="basis-full text-sm font-semibold text-[#B42318]">
           {state.message}

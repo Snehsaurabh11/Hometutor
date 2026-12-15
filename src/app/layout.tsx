@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   title: "HomeTutorsWorld | Verified Home Tutors in Delhi NCR",
   description:
     "Verified home and online tutors for every subject and class across Delhi, Noida, Greater Noida, Gurgaon, Faridabad and Ghaziabad. Free demo class within 24 hours.",
+  openGraph: { siteName: "HomeTutorsWorld", locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

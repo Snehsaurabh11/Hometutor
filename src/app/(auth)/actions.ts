@@ -2,7 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient, safeNext, siteUrl, supabaseConfigured } from "@/lib/supabase/server";
+import { createClient, supabaseConfigured } from "@/lib/supabase/server";
+import { safeNext, siteUrl } from "@/lib/url";
 
 export type AuthState = { status: "idle" | "ok" | "error"; message: string; email?: string };
 

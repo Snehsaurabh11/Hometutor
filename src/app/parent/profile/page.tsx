@@ -19,6 +19,7 @@ export default async function ParentProfile({ searchParams }: PageProps<"/parent
         </label>
         <label className="flex flex-col gap-1.5 text-sm font-semibold">Mobile number
           <input name="phone" type="tel" inputMode="tel" maxLength={16} defaultValue={me?.phone ?? ""} autoComplete="tel" className={input} />
+          <span className="text-xs font-normal text-muted">We may send updates about your tuition to this number on WhatsApp.</span>
         </label>
         <p className="text-sm text-muted sm:col-span-2">Email: {user.email}</p>
         <div><button type="submit" className={btn}>Save</button></div>

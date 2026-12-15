@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Terms and Conditions for Tutors | HomeTutorsWorld" };
+export const metadata: Metadata = {
+  title: "Terms and Conditions for Tutors | HomeTutorsWorld",
+  alternates: { canonical: "/terms/tutors" },
+};
 
 // From the HomeTutorsWorld "Terms and Conditions For Tutors" document.
 const terms = [

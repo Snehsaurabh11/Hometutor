@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LoginForm } from "@/components/auth/AuthForms";
 import { GoogleButton } from "@/components/auth/GoogleButton";
-import { safeNext } from "@/lib/supabase/server";
+import { safeNext } from "@/lib/url";
 
 export const metadata: Metadata = { title: "Log in | HomeTutorsWorld" };
 

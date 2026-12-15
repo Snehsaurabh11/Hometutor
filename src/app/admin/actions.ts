@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
-import { adminDb, monthLabelIST, todayIST } from "@/lib/admin";
-import { computeBill, TUITION_TYPES } from "@/lib/billing";
+import { adminDb, formatDate, monthLabelIST, one, todayIST } from "@/lib/admin";
+import { computeBill, inr, TUITION_TYPES } from "@/lib/billing";
+import { notify, type Contact } from "@/lib/notify";
 
 const REQUEST_STATUSES = ["new", "contacted", "tutor_assigned", "demo_scheduled", "confirmed", "closed", "cancelled"] as const;
 
@@ -28,6 +30,35 @@ function done(path: string): never {
   redirect(`${path}?saved=1`);
 }
 
+type Db = Awaited<ReturnType<typeof adminDb>>;
+type Profile = { full_name: string | null; email: string | null; phone: string | null };
+type RequestContact = { parent_name: string; phone: string };
+const PROFILE = "full_name, email, phone";
+
+async function profileContact(db: Db, id: string): Promise<Contact | null> {
+  const { data } = await db.from("profiles").select(PROFILE).eq("id", id).maybeSingle();
+  return data && { name: data.full_name, email: data.email, phone: data.phone };
+}
+// Website requests have no account, so fall back to the name and phone typed on the request.
+const parentContact = (profile: Profile | null, req: RequestContact | null): Contact => ({
+  name: profile?.full_name ?? req?.parent_name,
+  email: profile?.email,
+  phone: profile?.phone ?? req?.phone,
+});
+async function tuitionParties(db: Db, tuitionId: number) {
+  const { data } = await db
+    .from("tuitions")
+    .select(`student_label, tutor_id, parent:profiles!tuitions_parent_id_fkey(${PROFILE}), request:tutor_requests(parent_name, phone)`)
+    .eq("id", tuitionId)
+    .maybeSingle();
+  if (!data) return null;
+  return {
+    label: data.student_label as string,
+    parent: parentContact(one(data.parent as Profile[] | null), one(data.request as RequestContact[] | null)),
+    tutor: await profileContact(db, data.tutor_id),
+  };
+}
+
 export async function updateRequest(fd: FormData) {
   const p = z
     .object({
@@ -48,8 +79,34 @@ export async function updateRequest(fd: FormData) {
   if (!p.success) fail(path);
   const db = await adminDb();
   const { id: rid, ...fields } = p.data;
+  const { data: before } = await db
+    .from("tutor_requests")
+    .select(`status, assigned_tutor_id, need, area, parent_name, phone, parent:profiles!tutor_requests_parent_id_fkey(${PROFILE})`)
+    .eq("id", rid)
+    .maybeSingle();
   const { error } = await db.from("tutor_requests").update({ ...fields, updated_at: new Date().toISOString() }).eq("id", rid);
   if (error) fail(path);
+  if (before) {
+    const { status, assigned_tutor_id: tutorId } = fields;
+    if (tutorId && tutorId !== before.assigned_tutor_id && status !== "closed" && status !== "cancelled") {
+      after(async () =>
+        notify(await profileContact(db, tutorId), {
+          subject: "New tuition offer",
+          text: `You have a new tuition offer: ${before.need}, ${before.area}. Please accept or decline it, and arrange the demo class within 24 hours.`,
+          path: "/teacher",
+        }),
+      );
+    }
+    if (status === "demo_scheduled" && before.status !== "demo_scheduled") {
+      after(() =>
+        notify(parentContact(one(before.parent as Profile[] | null), before), {
+          subject: "Your free demo class",
+          text: `Your free demo class for ${before.need} is being arranged. We or the tutor will call you to confirm the time.`,
+          path: "/parent",
+        }),
+      );
+    }
+  }
   revalidatePath("/admin/requests");
   done(path);
 }
@@ -70,8 +127,17 @@ export async function createTuition(fd: FormData) {
   const db = await adminDb();
   // Requests made from a parent's account link the tuition to that parent, so it shows in their dashboard.
   const { data: req } = await db.from("tutor_requests").select("parent_id").eq("id", p.data.request_id).single();
-  const { error } = await db.from("tuitions").insert({ ...p.data, parent_id: req?.parent_id ?? null });
+  const { data: created, error } = await db.from("tuitions").insert({ ...p.data, parent_id: req?.parent_id ?? null }).select("id").single();
   if (error) fail(back);
+  after(async () => {
+    const t = await tuitionParties(db, created.id);
+    if (!t) return;
+    const text = `The tuition ${t.label} is confirmed and starts on ${formatDate(p.data.start_date)}.`;
+    await Promise.all([
+      notify(t.parent, { subject: "Tuition confirmed", text, path: "/parent/tuitions" }),
+      notify(t.tutor, { subject: "Tuition confirmed", text, path: "/teacher/tuitions" }),
+    ]);
+  });
   await db.from("tutor_requests").update({ status: "confirmed", updated_at: new Date().toISOString() }).eq("id", p.data.request_id);
   revalidatePath("/admin/requests");
   done("/admin/tuitions");
@@ -89,8 +155,18 @@ export async function updateTutor(fd: FormData) {
     .safeParse(Object.fromEntries(["tutor_id", "status", "registration_paid_on", "failed_assignments", "admin_notes"].map((k) => [k, get(fd, k)])));
   if (!p.success) fail("/admin/tutors");
   const db = await adminDb();
+  const { data: before } = await db.from("tutor_details").select("status").eq("tutor_id", p.data.tutor_id).maybeSingle();
   const { error } = await db.from("tutor_details").upsert({ ...p.data, updated_at: new Date().toISOString() });
   if (error) fail("/admin/tutors");
+  if (p.data.status === "verified" && before?.status !== "verified") {
+    after(async () =>
+      notify(await profileContact(db, p.data.tutor_id), {
+        subject: "You're a verified tutor",
+        text: "Your HomeTutorsWorld tutor profile is now verified. We'll message you when there's a tuition for you.",
+        path: "/teacher",
+      }),
+    );
+  }
   done("/admin/tutors");
 }
 
@@ -141,6 +217,14 @@ export async function addBill(fd: FormData) {
     tutor_payout: bill.tutorPayout,
   });
   if (error) fail("/admin/tuitions");
+  after(async () => {
+    const t = await tuitionParties(db, p.data.tuition_id);
+    await notify(t?.parent, {
+      subject: `Fee for ${p.data.period_label}`,
+      text: `The fee for ${t?.label}, ${p.data.period_label}, is ${inr(tuition.monthly_fee)}. Please pay HomeTutorsWorld.`,
+      path: "/parent/fees",
+    });
+  });
   revalidatePath("/admin/tuitions");
   done("/admin/billing");
 }
@@ -153,11 +237,30 @@ export async function togglePaid(fd: FormData) {
   if (!p.success) fail("/admin/billing");
   const db = await adminDb();
   const column = p.data.side === "parent" ? "parent_paid_on" : "tutor_paid_on";
-  const { error } = await db
-    .from("billing_entries")
-    .update({ [column]: p.data.paid === "yes" ? null : todayIST() })
-    .eq("id", p.data.id);
+  const paying = p.data.paid === "no";
+  const change = db.from("billing_entries").update({ [column]: paying ? todayIST() : null }).eq("id", p.data.id);
+  // Only an unpaid bill can become paid, so a double click doesn't send two messages.
+  const { data: bill, error } = await (paying ? change.is(column, null) : change)
+    .select("tuition_id, period_label, fee, tutor_payout")
+    .maybeSingle();
   if (error) fail("/admin/billing");
+  if (bill && paying) {
+    after(async () => {
+      const t = await tuitionParties(db, bill.tuition_id);
+      if (!t) return;
+      await (p.data.side === "parent"
+        ? notify(t.parent, {
+            subject: "Payment received",
+            text: `We received ${inr(bill.fee)} for ${t.label}, ${bill.period_label}. Thank you.`,
+            path: "/parent/fees",
+          })
+        : notify(t.tutor, {
+            subject: "Payout sent",
+            text: `Your payout of ${inr(bill.tutor_payout)} for ${t.label}, ${bill.period_label}, has been paid.`,
+            path: "/teacher/earnings",
+          }));
+    });
+  }
   done("/admin/billing");
 }
 
@@ -183,11 +286,23 @@ export async function setTicketStatus(fd: FormData) {
   const p = z.object({ id, status: z.enum(["open", "resolved"]) }).safeParse({ id: get(fd, "id"), status: get(fd, "status") });
   if (!p.success) fail("/admin/support");
   const db = await adminDb();
-  const { error } = await db
+  const { data: ticket, error } = await db
     .from("support_tickets")
     .update({ status: p.data.status, resolved_at: p.data.status === "resolved" ? new Date().toISOString() : null })
-    .eq("id", p.data.id);
+    .eq("id", p.data.id)
+    .neq("status", p.data.status)
+    .select("parent_id")
+    .maybeSingle();
   if (error) fail("/admin/support");
+  if (ticket && p.data.status === "resolved") {
+    after(async () =>
+      notify(await profileContact(db, ticket.parent_id), {
+        subject: "Your support message is resolved",
+        text: "We've marked your support message as resolved. If something is still wrong, please send us a new one or call us.",
+        path: "/parent/support",
+      }),
+    );
+  }
   done("/admin/support");
 }
 

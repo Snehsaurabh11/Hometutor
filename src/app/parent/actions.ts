@@ -2,8 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
+import { notifyAdmin } from "@/lib/notify";
 import { createClient } from "@/lib/supabase/server";
 
 async function parentDb() {
@@ -44,6 +46,8 @@ export async function createRequest(fd: FormData) {
     console.error("parent request failed:", error.code);
     fail("/parent/request");
   }
+  const { parent_name, phone, need, area } = p.data;
+  after(() => notifyAdmin({ subject: "New tutor request", text: `New tutor request from ${parent_name} (${phone}): ${need}, ${area}.`, path: "/admin/requests" }));
   done("/parent");
 }
 
@@ -60,6 +64,14 @@ export async function giveFeedback(fd: FormData) {
   const { db } = await parentDb();
   const { error } = await db.from("demo_feedback").insert(p.data);
   if (error) fail("/parent");
+  const { request_id, rating, continue_with_tutor } = p.data;
+  after(() =>
+    notifyAdmin({
+      subject: `Demo feedback for request #${request_id}`,
+      text: `Demo feedback for request #${request_id}: ${rating}/5, ${continue_with_tutor ? "wants to continue" : "wants a different tutor"}.`,
+      path: `/admin/requests/${request_id}`,
+    }),
+  );
   done("/parent");
 }
 
@@ -75,6 +87,9 @@ export async function raiseTicket(fd: FormData) {
   const { db } = await parentDb();
   const { error } = await db.from("support_tickets").insert(p.data);
   if (error) fail("/parent/support");
+  // The message itself stays in the dashboard: it may be sensitive.
+  const what = { replacement: "replacement request", complaint: "complaint", other: "support message" }[p.data.kind];
+  after(() => notifyAdmin({ subject: `New ${what}`, text: `A parent sent a new ${what}. Open Support to read it.`, path: "/admin/support" }));
   done("/parent/support");
 }
 

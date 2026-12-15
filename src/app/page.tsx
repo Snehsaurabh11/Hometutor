@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { RequestForm } from "@/components/RequestForm";
@@ -10,6 +11,22 @@ import {
   TeacherFigure,
 } from "@/components/illustrations";
 import { site } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+// Tells Google the business name, phone and cities served.
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: site.name,
+  slogan: site.tagline,
+  url: "https://hometutorsworld.in",
+  telephone: `+91${site.phone}`,
+  email: site.email,
+  address: { "@type": "PostalAddress", addressLocality: site.office, addressCountry: "IN" },
+  areaServed: site.cities,
+  sameAs: [site.googleReviews],
+}).replace(/</g, "\\u003c");
 
 const subjects = ["All school classes", "CBSE", "ICSE", "State boards", "Maths", "Science", "English", "Languages", "IIT-JEE", "NEET", "Competitive exams", "Hobby classes"];
 
@@ -65,6 +82,7 @@ function Header() {
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <Header />
       <main>
         <Hero />

@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { DOC_TYPES, MAX_UPLOAD_BYTES, sniffFileType } from "@/lib/files";
+import { notifyAdmin } from "@/lib/notify";
 import { createClient } from "@/lib/supabase/server";
 
 async function teacherDb() {
@@ -116,9 +118,22 @@ export async function respondToRequest(fd: FormData) {
     .object({ id: z.coerce.number().int().positive(), accept: z.enum(["yes", "no"]) })
     .safeParse({ id: get(fd, "id"), accept: get(fd, "accept") });
   if (!p.success) fail("/teacher");
-  const { db } = await teacherDb();
+  const { user, db } = await teacherDb();
+  // The database ignores requests that aren't this tutor's or are already answered, so only alert for a real answer.
+  const { data: offers } = await db.rpc("my_assigned_requests");
+  const offer = (offers as { id: number; need: string; tutor_response: string | null }[] | null)?.find((o) => o.id === p.data.id && !o.tutor_response);
   const { error } = await db.rpc("respond_to_request", { p_id: p.data.id, p_accept: p.data.accept === "yes" });
   if (error) fail("/teacher");
+  if (offer) {
+    const answer = p.data.accept === "yes" ? "accepted" : "declined";
+    after(() =>
+      notifyAdmin({
+        subject: `Tutor ${answer} request #${offer.id}`,
+        text: `${user.name ?? user.email} ${answer} request #${offer.id} (${offer.need}).`,
+        path: `/admin/requests/${offer.id}`,
+      }),
+    );
+  }
   done("/teacher");
 }
 
@@ -127,8 +142,25 @@ export async function requestLeave(fd: FormData) {
     .object({ id: z.coerce.number().int().positive(), last_day: z.iso.date() })
     .safeParse({ id: get(fd, "id"), last_day: get(fd, "last_day") });
   if (!p.success) fail("/teacher/tuitions");
-  const { db } = await teacherDb();
+  const { user, db } = await teacherDb();
+  // Same conditions as request_leave(), which ignores anything else.
+  const { data: tuition } = await db
+    .from("tuitions")
+    .select("student_label")
+    .eq("id", p.data.id)
+    .eq("status", "active")
+    .is("leave_notice_on", null)
+    .maybeSingle();
   const { error } = await db.rpc("request_leave", { p_tuition: p.data.id, p_last_day: p.data.last_day });
   if (error) fail("/teacher/tuitions");
+  if (tuition) {
+    after(() =>
+      notifyAdmin({
+        subject: "Tutor leaving a tuition",
+        text: `${user.name ?? user.email} gave notice for ${tuition.student_label}. Last day: ${p.data.last_day}.`,
+        path: "/admin/tuitions",
+      }),
+    );
+  }
   done("/teacher/tuitions");
 }

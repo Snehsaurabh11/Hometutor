@@ -46,7 +46,7 @@ export async function saveProfile(fd: FormData) {
       expected_fee: optInt(0, 1000000),
       reference_name: optText(80),
       reference_phone: optMatch(mobile),
-      upi_id: optMatch(/^[A-Za-z0-9._-]{2,256}@[A-Za-z]{2,64}$/),
+      upi_id: optMatch(/^[A-Za-z0-9._-]{2,255}@[A-Za-z]{2,64}$/),
       bank_account_name: optText(100),
       bank_account_number: optMatch(/^\d{9,18}$/),
       bank_ifsc: z.string().toUpperCase().pipe(optMatch(/^[A-Z]{4}0[A-Z0-9]{6}$/)),

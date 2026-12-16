@@ -8,7 +8,7 @@ export function DetailBanner({ href, title }: { href: string; title: string }) {
         <span className="font-display text-base font-extrabold leading-tight md:text-lg">{title}</span>
         <span className="text-sm font-semibold underline underline-offset-4 max-md:sr-only">View in detail</span>
       </span>
-      <span aria-hidden="true" className="flex h-9 w-9 shrink-0 md:h-10 md:w-10 items-center justify-center rounded-full bg-night text-accent transition group-hover:translate-x-1">
+      <span aria-hidden="true" className="flex h-9 w-9 shrink-0 md:h-10 md:w-10 items-center justify-center rounded-full bg-primary text-white transition group-hover:translate-x-1">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </span>
     </Link>

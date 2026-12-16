@@ -16,7 +16,7 @@ export default async function FeesPage() {
   return (
     <>
       <PageTitle title="Fees" />
-      <div className="flex flex-col gap-1 rounded-[20px] bg-accent p-5 sm:p-7">
+      <div className="flex flex-col gap-1 rounded-[20px] bg-mint-2 p-5 sm:p-7">
         <p className="text-[17px] font-bold">Due now</p>
         <p className="font-display text-[40px] font-extrabold leading-tight tracking-[-0.03em]">{inr(due)}</p>
         <p className="text-[17px]">

@@ -12,20 +12,20 @@ export function MatchScene() {
       <path d="M30 128 L100 72 L170 128 V226 H30 Z" fill="#42205F" stroke="#8F72B5" strokeWidth="2" strokeLinejoin="round" />
       <circle cx="80" cy="152" r="12" fill="#EFE4FA" />
       <path d="M62 226 q0-56 18-56 q18 0 18 56 Z" fill="#D9C8F0" />
-      <circle cx="122" cy="170" r="9" fill="#FFB31A" />
-      <path d="M109 226 q0-40 13-40 q13 0 13 40 Z" fill="#FFB31A" />
+      <circle cx="122" cy="170" r="9" fill="#A6E1C4" />
+      <path d="M109 226 q0-40 13-40 q13 0 13 40 Z" fill="#A6E1C4" />
       <text x="100" y="254" textAnchor="middle" fontSize="14" fontFamily={sans} fill="#D9C8F0">Parent and child</text>
-      <path className="htw-flow" d="M172 160 C 190 160, 192 148, 208 148" fill="none" stroke="#FFB31A" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
-      <path className="htw-flow" d="M272 148 L 306 148" fill="none" stroke="#FFB31A" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
-      <circle className="htw-pulse" cx="240" cy="148" r="30" fill="none" stroke="#FFB31A" strokeWidth="2" />
-      <circle className="htw-pulse" cx="240" cy="148" r="30" fill="none" stroke="#FFB31A" strokeWidth="2" style={{ animationDelay: "1.2s" }} />
-      <circle cx="240" cy="148" r="30" fill="#FFB31A" />
+      <path className="htw-flow" d="M172 160 C 190 160, 192 148, 208 148" fill="none" stroke="#A6E1C4" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
+      <path className="htw-flow" d="M272 148 L 306 148" fill="none" stroke="#A6E1C4" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
+      <circle className="htw-pulse" cx="240" cy="148" r="30" fill="none" stroke="#A6E1C4" strokeWidth="2" />
+      <circle className="htw-pulse" cx="240" cy="148" r="30" fill="none" stroke="#A6E1C4" strokeWidth="2" style={{ animationDelay: "1.2s" }} />
+      <circle cx="240" cy="148" r="30" fill="#A6E1C4" />
       <circle cx="232" cy="148" r="9" fill="none" stroke="#2B0F47" strokeWidth="3" />
       <circle cx="248" cy="148" r="9" fill="none" stroke="#2B0F47" strokeWidth="3" />
-      <text x="240" y="204" textAnchor="middle" fontSize="13" fontWeight="600" fontFamily={sans} fill="#FFB31A">We match</text>
+      <text x="240" y="204" textAnchor="middle" fontSize="13" fontWeight="600" fontFamily={sans} fill="#A6E1C4">We match</text>
       <circle cx="380" cy="148" r="72" fill="#42205F" />
       <circle cx="380" cy="124" r="16" fill="#EFE4FA" />
-      <path d="M354 108 L380 97 L406 108 L380 119 Z" fill="#FFB31A" />
+      <path d="M354 108 L380 97 L406 108 L380 119 Z" fill="#A6E1C4" />
       <path d="M350 212 q0-66 30-66 q30 0 30 66 Z" fill="#D9C8F0" />
       <rect x="365" y="170" width="30" height="22" rx="3" fill="#5B2391" />
       <circle cx="424" cy="94" r="14" fill="#1E7A4C" />
@@ -47,9 +47,9 @@ export function GradCap() {
       <path d="M90 82 L170 50 L170 57 L90 89 Z" fill="#1C0D31" />
       <path d="M10 50 L90 18 L170 50 L90 82 Z" fill="url(#hCapTop)" />
       <path d="M30 50 L90 26 L118 37" fill="none" stroke="#C9A8F0" strokeWidth="2" strokeOpacity=".5" strokeLinecap="round" />
-      <path d="M90 50 Q128 54 150 60 V98" fill="none" stroke="#FFB31A" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="90" cy="50" r="6" fill="#FFB31A" />
-      <rect x="144" y="96" width="12" height="22" rx="4" fill="#FFB31A" />
+      <path d="M90 50 Q128 54 150 60 V98" fill="none" stroke="#A6E1C4" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="90" cy="50" r="6" fill="#A6E1C4" />
+      <rect x="144" y="96" width="12" height="22" rx="4" fill="#A6E1C4" />
     </svg>
   );
 }
@@ -59,7 +59,7 @@ export function BookStack() {
     <svg className="htw-float block h-auto w-full" style={{ animationDelay: "1.6s" }} aria-hidden="true" viewBox="0 0 180 140">
       <defs>
         <linearGradient id="hBookA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C9A8F0" /><stop offset="1" stopColor="#7E3DB8" /></linearGradient>
-        <linearGradient id="hBookB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F7C46C" /><stop offset="1" stopColor="#E0912A" /></linearGradient>
+        <linearGradient id="hBookB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C9F0DD" /><stop offset="1" stopColor="#6FBF98" /></linearGradient>
         <linearGradient id="hBookC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7E4BB0" /><stop offset="1" stopColor="#42205F" /></linearGradient>
       </defs>
       <ellipse cx="92" cy="130" rx="70" ry="6" fill="#000000" opacity=".25" />
@@ -83,13 +83,13 @@ export function HomeScene() {
       <path d="M35 122 q0-44 12-44 q12 0 12 44 Z" fill="#B9A6D6" />
       <circle cx="126" cy="66" r="14" fill="#2B0F47" />
       <path d="M104 114 q0-36 22-36 q22 0 22 36 Z" fill="#2B0F47" />
-      <circle cx="222" cy="80" r="11" fill="#FFB31A" />
-      <path d="M205 114 q0-24 17-24 q17 0 17 24 Z" fill="#FFB31A" />
+      <circle cx="222" cy="80" r="11" fill="#A6E1C4" />
+      <path d="M205 114 q0-24 17-24 q17 0 17 24 Z" fill="#A6E1C4" />
       <rect x="90" y="112" width="170" height="10" rx="4" fill="#5B2391" />
       <rect x="102" y="122" width="6" height="32" fill="#5B2391" />
       <rect x="242" y="122" width="6" height="32" fill="#5B2391" />
       <path d="M156 111 L174 103 L174 95 L156 103 Z M174 103 L192 111 L192 103 L174 95 Z" fill="#FFFFFF" stroke="#5B2391" strokeWidth="1.5" strokeLinejoin="round" />
-      <g className="htw-float"><circle cx="176" cy="62" r="10" fill="#FFB31A" /><path d="M172 74 h8" stroke="#2B0F47" strokeWidth="2" strokeLinecap="round" /></g>
+      <g className="htw-float"><circle cx="176" cy="62" r="10" fill="#A6E1C4" /><path d="M172 74 h8" stroke="#2B0F47" strokeWidth="2" strokeLinecap="round" /></g>
     </svg>
   );
 }
@@ -107,7 +107,7 @@ export function OnlineScene() {
       <rect x="196" y="34" width="40" height="16" rx="8" fill="#E5484D" />
       <circle className="htw-blink" cx="205" cy="42" r="3" fill="#FFFFFF" />
       <text x="212" y="46" fontSize="9" fontWeight="700" fontFamily={sans} fill="#FFFFFF">LIVE</text>
-      <rect x="200" y="72" width="34" height="22" rx="3" fill="#5B2391" /><circle cx="217" cy="81" r="5" fill="#FFB31A" />
+      <rect x="200" y="72" width="34" height="22" rx="3" fill="#5B2391" /><circle cx="217" cy="81" r="5" fill="#A6E1C4" />
       <rect x="200" y="98" width="34" height="22" rx="3" fill="#5B2391" /><circle cx="217" cy="107" r="5" fill="#D9C8F0" />
       <path d="M54 132 H266 L282 148 H38 Z" fill="#DCD3EA" />
     </svg>
@@ -144,7 +144,7 @@ export function TeacherFigure() {
       <defs>
         <radialGradient id="tSkin" cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#F6D2B5" /><stop offset="1" stopColor="#B8754F" /></radialGradient>
         <linearGradient id="tBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#7E4BB0" /><stop offset="1" stopColor="#2B0F47" /></linearGradient>
-        <linearGradient id="tBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F7C46C" /><stop offset="1" stopColor="#E0912A" /></linearGradient>
+        <linearGradient id="tBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#C9F0DD" /><stop offset="1" stopColor="#6FBF98" /></linearGradient>
         <radialGradient id="tBadge" cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#4ADE80" /><stop offset="1" stopColor="#15803D" /></radialGradient>
       </defs>
       <ellipse cx="120" cy="178" rx="62" ry="8" fill="#2B0F47" opacity=".12" />
@@ -153,7 +153,7 @@ export function TeacherFigure() {
       <circle cx="120" cy="62" r="24" fill="url(#tSkin)" />
       <path d="M102 48 V58 Q120 66 138 58 V48 Z" fill="#3A1F5A" />
       <path d="M86 42 L120 28 L154 42 L120 56 Z" fill="#2B0F47" />
-      <path d="M120 42 Q140 46 148 50 V70" fill="none" stroke="#FFB31A" strokeWidth="2.5" strokeLinecap="round" /><rect x="144" y="68" width="8" height="14" rx="3" fill="#FFB31A" />
+      <path d="M120 42 Q140 46 148 50 V70" fill="none" stroke="#A6E1C4" strokeWidth="2.5" strokeLinecap="round" /><rect x="144" y="68" width="8" height="14" rx="3" fill="#A6E1C4" />
       <g className="htw-float"><circle cx="178" cy="46" r="16" fill="url(#tBadge)" /><path d="M170 46 l6 6 l10 -12" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></g>
     </svg>
   );
@@ -164,9 +164,9 @@ export function StudentFigure() {
     <svg role="img" aria-label="A student learning at a desk with an open book" viewBox="0 0 240 190" className={figureBox}>
       <defs>
         <radialGradient id="sSkin" cx="35%" cy="30%" r="75%"><stop offset="0" stopColor="#FFE6D3" /><stop offset="1" stopColor="#D99673" /></radialGradient>
-        <linearGradient id="sBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F7C46C" /><stop offset="1" stopColor="#E0912A" /></linearGradient>
+        <linearGradient id="sBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#C9F0DD" /><stop offset="1" stopColor="#6FBF98" /></linearGradient>
         <linearGradient id="sDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C9A8F0" /><stop offset="1" stopColor="#5B2391" /></linearGradient>
-        <radialGradient id="sStar" cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#FFE48A" /><stop offset="1" stopColor="#F5A524" /></radialGradient>
+        <radialGradient id="sStar" cx="35%" cy="30%" r="80%"><stop offset="0" stopColor="#FFE48A" /><stop offset="1" stopColor="#86CFAC" /></radialGradient>
       </defs>
       <ellipse cx="120" cy="180" rx="80" ry="7" fill="#2B0F47" opacity=".12" />
       <path d="M96 150 C96 118 104 104 120 104 C136 104 144 118 144 150 Z" fill="url(#sBody)" />

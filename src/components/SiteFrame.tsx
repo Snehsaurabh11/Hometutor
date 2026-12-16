@@ -1,5 +1,5 @@
 import Link from "@/components/SectionLink";
-import { Garland, Logo } from "@/components/Brand";
+import { Logo } from "@/components/Brand";
 import { SiteMenu } from "@/components/SiteMenu";
 import { site } from "@/lib/site";
 
@@ -41,7 +41,7 @@ function WhatsAppIcon() {
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <header className="sticky top-0 z-50 bg-accent">
+      <header className="sticky top-0 z-50 bg-mint">
         <div className="mx-auto flex h-[58px] max-w-[1200px] items-center justify-between gap-3 pl-2 pr-4 sm:h-[68px] sm:px-8 lg:h-[76px]">
           <div className="flex min-w-0 items-center gap-1 sm:gap-2">
             <SiteMenu items={menu} />
@@ -54,15 +54,14 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               ))}
             </nav>
             <Link href="/login" className="whitespace-nowrap py-2.5 text-base font-bold text-night underline underline-offset-4 transition hover:text-primary md:text-[17px] md:font-semibold">Sign in</Link>
-            <Link href="/#request" className="pop rounded-[10px] bg-night px-5 py-3 text-[17px] font-bold text-white hover:bg-primary max-md:hidden">Book a free demo</Link>
+            <Link href="/#request" className="pop rounded-[10px] bg-primary px-5 py-3 text-[17px] font-bold text-white hover:bg-primary-hover max-md:hidden">Book a free demo</Link>
           </div>
         </div>
       </header>
       <main>{children}</main>
-      <footer className="bg-night text-white">
-        <Garland />
+      <footer className="bg-primary text-white">
         {/* Phones get one compact two-column list of links; the booking and call buttons are in the bottom bar. */}
-        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-12 gap-y-10 px-5 pb-6 pt-3 max-md:grid max-md:grid-cols-2 max-md:gap-x-5 max-md:gap-y-0 sm:px-8 md:pb-11 md:pt-8">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-12 gap-y-10 px-5 pb-6 pt-9 max-md:grid max-md:grid-cols-2 max-md:gap-x-5 max-md:gap-y-0 sm:px-8 md:pb-11 md:pt-14">
           <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5 max-md:col-span-2 max-md:mb-3">
             <p className="font-display text-[28px] font-extrabold leading-[1.05] tracking-[-0.03em] md:text-[40px]">When should we ring your bell?</p>
             <div className="flex flex-wrap gap-3 max-md:hidden">
@@ -87,7 +86,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
 
       {/* Phones: booking, call and WhatsApp within thumb reach. Larger screens: the floating WhatsApp button. */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2.5 bg-white px-3.5 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_22px_rgb(43_15_71/0.2)] md:hidden">
-        <Link href="/#request" className="pop flex min-h-[52px] flex-1 items-center justify-center rounded-xl bg-night text-lg font-extrabold text-white">Book a free demo</Link>
+        <Link href="/#request" className="pop flex min-h-[52px] flex-1 items-center justify-center rounded-xl bg-primary text-lg font-extrabold text-white">Book a free demo</Link>
         <a href={`tel:${site.phone}`} aria-label={`Call ${site.phoneDisplay}`} className="pop flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-lavender text-primary">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor"><path d="M6 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2-2z" /></svg>
         </a>

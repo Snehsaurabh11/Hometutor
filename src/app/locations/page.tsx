@@ -43,11 +43,11 @@ export default function LocationsPage() {
       art={
         <svg viewBox="20 60 400 310" className="mx-auto h-auto w-full max-w-[460px]" role="group" aria-label="Simple map of Delhi NCR. Choose a city.">
           <path d="M150 78c40-14 92-8 118 14 40-6 92-2 108 36 16 40 2 66 12 104 12 44 6 92-36 104-34 10-62-2-88 18-34 24-78 16-98-12-34 6-86 0-104-36-18-38 10-70 6-104-6-46 30-108 82-124z" fill="#42205F" />
-          {cities.slice(1).map((c) => <path key={c.id} d={`M190 165L${c.x} ${c.y}`} stroke="#FFB31A" strokeWidth="2" strokeDasharray="5 7" className="htw-flow" />)}
+          {cities.slice(1).map((c) => <path key={c.id} d={`M190 165L${c.x} ${c.y}`} stroke="#A6E1C4" strokeWidth="2" strokeDasharray="5 7" className="htw-flow" />)}
           {cities.map((c) => (
             <a key={c.id} href={`#${c.id}`}>
               <circle cx={c.x} cy={c.y} r="26" fill="transparent" />
-              <circle cx={c.x} cy={c.y} r={c.id === "delhi" ? 13 : 9} fill="#FFB31A" stroke="#2B0F47" strokeWidth="3" />
+              <circle cx={c.x} cy={c.y} r={c.id === "delhi" ? 13 : 9} fill="#A6E1C4" stroke="#2B0F47" strokeWidth="3" />
               <text x={c.x} y={c.id === "delhi" ? c.y - 22 : c.y + 28} textAnchor="middle" fill="#FFFFFF" fontSize="17" fontWeight="700">{c.name.replace(" (Gurgaon)", "")}</text>
             </a>
           ))}

@@ -101,7 +101,7 @@ export default function SubjectsPage() {
         </div>
       </section>
 
-      <section className="bg-night text-white">
+      <section className="bg-primary text-white">
         <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
           <div className="flex flex-col gap-4 self-start">
             <h2 className="text-[32px] font-extrabold leading-[1.04] tracking-[-0.03em] md:leading-none md:text-[clamp(44px,5vw,64px)]">Competitive exam coaching at home</h2>

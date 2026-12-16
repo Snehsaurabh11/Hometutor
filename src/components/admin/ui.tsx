@@ -6,7 +6,7 @@ export const input =
   "h-[50px] min-w-0 rounded-[10px] border-2 border-[#8A63B0] bg-white px-3.5 text-[17px] font-normal outline-none transition hover:border-primary focus:border-primary focus:ring-4 focus:ring-primary/20";
 export const label = "flex min-w-0 flex-col gap-1.5 text-base font-semibold";
 export const btn = "pop inline-flex min-h-[50px] items-center justify-center rounded-xl bg-primary px-6 text-[17px] font-extrabold text-white hover:bg-primary-hover";
-export const btnGhost = "pop inline-flex min-h-[46px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-night bg-white px-4 text-base font-bold text-night hover:bg-night hover:text-white";
+export const btnGhost = "pop inline-flex min-h-[46px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-night bg-white px-4 text-base font-bold text-night hover:bg-primary hover:text-white";
 export const h2 = "text-[24px] font-extrabold leading-tight md:text-[28px]";
 export const name = "font-display text-[21px] font-extrabold leading-tight tracking-[-0.02em] md:text-2xl";
 export const textLink = "font-bold text-primary underline underline-offset-4 hover:text-primary-hover";
@@ -64,7 +64,7 @@ export function Table({ head, children }: { head: string[]; children: React.Reac
   return (
     <div className="stack-table md:overflow-x-auto md:rounded-[20px] md:border-2 md:border-line md:bg-white">
       <table className="w-full border-collapse">
-        <thead className="bg-night text-left text-base text-accent">
+        <thead className="bg-primary text-left text-base text-accent">
           <tr>{head.map((h) => <th key={h} scope="col" className="px-4 py-4 font-bold">{h}</th>)}</tr>
         </thead>
         <tbody>{children}</tbody>

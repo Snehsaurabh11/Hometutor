@@ -17,12 +17,12 @@ export function RoleFrame({
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-paper print:bg-white">
-      <header className="sticky top-0 z-50 bg-accent print:hidden">
+      <header className="sticky top-0 z-50 bg-mint print:hidden">
         <div className="mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 pl-2 pr-4 sm:h-[68px] sm:px-8 lg:h-[76px]">
           <div className="flex min-w-0 items-center gap-1 sm:gap-2">
             <SiteMenu items={[...items, { href: "/", label: "Go to the website" }]} />
             <Logo />
-            <span className="rounded-lg bg-night px-2.5 py-1 text-[15px] font-bold text-white max-[400px]:hidden">{badge}</span>
+            <span className="rounded-lg bg-primary px-2.5 py-1 text-[15px] font-bold text-white max-[400px]:hidden">{badge}</span>
           </div>
           <div className="flex min-w-0 items-center gap-5 text-[17px]">
             <span className="hidden truncate font-bold md:block">{who}</span>

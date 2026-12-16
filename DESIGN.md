@@ -1,31 +1,33 @@
-# HomeTutorsWorld — Design Tokens (v0.4: marigold + violet, "Ting tong")
+# HomeTutorsWorld — Design Tokens (v0.5: mint + indigo, "Ting tong")
 
-Visual design canvas: https://claude.ai/artifact/K9mSLw5HsPzAfDnFfSPf5M (final landing page).
+Visual design canvas: https://claude.ai/artifact/BpPj3Z86LH7A4BhLPLHJAS (option 3, Mint; the garland on it was removed later).
 This file is the source of truth for code. The Tailwind theme and CSS variables are generated from it in phase 3.
 
 ## Logo
 - Official black-and-white "H" mark (from the Tutor T&C PDF). **Needed: a high-resolution PNG or SVG.**
 - Use it in violet `#5B2391` on light grounds and white on dark grounds. Next to it: the wordmark **HOMETUTORSWORLD** with the tagline **THE LEARNING ENHANCER**, letter-spaced.
 
-## Colour (marigold + violet)
+## Colour (mint + indigo)
 
 | Token | Hex | Use |
 |---|---|---|
-| `primary` | `#5B2391` | brand, links, primary buttons (white text) |
+| `primary` | `#5B2391` | brand, links, primary buttons, and all dark areas: steps, footer, side menu (white text) |
 | `primary-hover` | `#43176F` | hover / pressed |
-| `night` | `#2B0F47` | hero, footer, dark panels |
-| `night-2` | `#42205F` | shapes on night |
-| `night-chip` | `#5A3F7E` | chips on night |
-| `accent` | `#FFB31A` | amber: main call to action (always with `night` text) |
-| `lavender` | `#EFE4FA` | tinted sections, icon tiles |
+| `night` | `#2B0F47` | text and thin outlines only, never large areas |
+| `night-chip` | `#7F4DB3` | dividers on indigo |
+| `mint` | `#E1F5EB` | large areas: header, first section, questions, sign-in |
+| `mint-2` | `#CBEEDC` | cards on white |
+| `accent` | `#A6E1C4` | small highlights: banners, selected items, headings on indigo (with `night` text) |
+| `cream` | `#FFEABB` | third step card |
+| `lavender` | `#F1EAFC` | tinted sections, chips |
 | `ink` | `#2B0F47` | body text |
 | `muted` | `#5F4F75` | secondary text (passes 4.5:1 on white) |
-| `on-night` | `#E3D5F5` | body text on night |
+| `on-night` | `#E3D5F5` | body text on indigo |
 | `line` | `#E6DBF3` | borders, dividers |
 | `line-strong` | `#C9B3E2` | input borders, chips |
 | `paper` | `#FBF8FE` | page background |
 | `success` | `#1F7A4D` | verified / paid |
-| `sky` / `lilac` / `coral` | `#BFE3F5` / `#D8C2EE` / `#FFB3A6` | section and card tints |
+| `sky` / `lilac` / `coral` | `#EAF2FD` / `#E0D2F5` / `#FFD5C9` | section and card tints |
 | `live` | `#E5484D` | "LIVE" badge only |
 
 ## Type
@@ -35,7 +37,7 @@ This file is the source of truth for code. The Tailwind theme and CSS variables 
 
 ## Shape
 - Buttons: 10 to 12 px corners, at least 44 px tall. Cards: 18 to 28 px corners. Content width 1200 px.
-- Class cards are doors: 26 px arched top, 9 px white frame, panels and a knob.
+- Class cards are doors: 26 px arched top, 9 px white frame, pastel panels and an indigo knob.
 
 ## Motion
 - **Front door:** opens by itself on page load (CSS, no JavaScript needed). The bell closes it and opens it again.

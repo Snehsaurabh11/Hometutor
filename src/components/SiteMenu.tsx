@@ -15,7 +15,7 @@ export function SiteMenu({ items }: { items: { href: string; label: string }[] }
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const bar = "block h-[3px] w-[22px] rounded-full bg-night transition duration-300";
+  const bar = "block h-[3px] w-[22px] rounded-full bg-primary transition duration-300";
   return (
     <div className="lg:hidden">
       <button
@@ -34,7 +34,7 @@ export function SiteMenu({ items }: { items: { href: string; label: string }[] }
         id="site-menu"
         aria-label="Menu"
         inert={!open}
-        className={`absolute inset-x-0 top-full bg-accent px-5 pb-5 pt-0.5 shadow-xl shadow-night/20 transition duration-300 sm:px-8 ${open ? "translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"}`}
+        className={`absolute inset-x-0 top-full bg-mint px-5 pb-5 pt-0.5 shadow-xl shadow-night/20 transition duration-300 sm:px-8 ${open ? "translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"}`}
       >
         <ul className="sm:mx-auto sm:max-w-[560px]">
           {items.map((i, n) => (
@@ -45,7 +45,7 @@ export function SiteMenu({ items }: { items: { href: string; label: string }[] }
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
                 </Link>
               ) : (
-                <Link href={i.href} onClick={() => setOpen(false)} className="pop mt-2.5 flex min-h-[52px] items-center justify-center rounded-xl bg-night text-lg font-extrabold text-white hover:bg-primary">{i.label}</Link>
+                <Link href={i.href} onClick={() => setOpen(false)} className="pop mt-2.5 flex min-h-[52px] items-center justify-center rounded-xl bg-primary text-lg font-extrabold text-white hover:bg-primary-hover">{i.label}</Link>
               )}
             </li>
           ))}

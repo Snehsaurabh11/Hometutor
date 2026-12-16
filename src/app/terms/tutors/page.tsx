@@ -54,7 +54,7 @@ const cancellation = [
 export default function TutorTermsPage() {
   return (
     <SiteFrame>
-      <div className="bg-accent text-night"><h1 className="mx-auto max-w-[824px] px-5 pb-7 pt-4 text-[34px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Terms and Conditions for Tutors</h1></div>
+      <div className="bg-mint text-night"><h1 className="mx-auto max-w-[824px] px-5 pb-7 pt-4 text-[34px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Terms and Conditions for Tutors</h1></div>
       <div className="mx-auto flex max-w-[824px] flex-col gap-5 px-5 py-8 text-base leading-relaxed sm:px-6 md:gap-6 md:py-12 md:text-lg">
       <p className="text-muted">
         HomeTutorsWorld connects tutors with students for all subjects and classes, languages, IIT, PMT/NEET, hobby classes and competitive exams

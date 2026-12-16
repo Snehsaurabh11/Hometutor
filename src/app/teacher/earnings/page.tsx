@@ -20,7 +20,7 @@ export default async function EarningsPage() {
     <>
       <PageTitle title="Earnings" />
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[20px] bg-accent p-5 sm:p-7"><p className="text-[17px] font-bold">Due to you</p><p className="font-display text-[40px] font-extrabold leading-tight tracking-[-0.03em]">{inr(due)}</p></div>
+        <div className="rounded-[20px] bg-mint-2 p-5 sm:p-7"><p className="text-[17px] font-bold">Due to you</p><p className="font-display text-[40px] font-extrabold leading-tight tracking-[-0.03em]">{inr(due)}</p></div>
         <div className="rounded-[20px] bg-lilac p-5 sm:p-7"><p className="text-[17px] font-bold">Paid so far</p><p className="font-display text-[40px] font-extrabold leading-tight tracking-[-0.03em]">{inr(paid)}</p></div>
       </div>
       <p className="text-[17px] text-muted">We pay within a week after each month ends, to the UPI or bank details in your profile.</p>

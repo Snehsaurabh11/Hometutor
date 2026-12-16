@@ -46,7 +46,7 @@ export default async function TeacherHome({ searchParams }: PageProps<"/teacher"
       </PageTitle>
       <Notice sp={sp} />
       {lastMessage?.from_admin && (
-        <Link href="/teacher/messages" className="lift flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[20px] bg-accent p-5 text-night sm:p-7">
+        <Link href="/teacher/messages" className="lift flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[20px] bg-mint-2 p-5 text-night sm:p-7">
           <span className="min-w-0 flex-[1_1_300px]">
             <span className="block text-[21px] font-extrabold leading-tight">New message from HomeTutorsWorld</span>
             <span className="line-clamp-2 text-[17px] [overflow-wrap:anywhere]">{lastMessage.body}</span>

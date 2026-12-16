@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
-/* Tokens from DESIGN.md (marigold + violet, "Ting tong"). */
+/* Tokens from DESIGN.md (mint + indigo, "Ting tong"). */
 @theme inline {
   --color-primary: #5b2391;
   --color-primary-hover: #43176f;
   --color-night: #2b0f47;
-  --color-night-2: #42205f;
-  --color-night-chip: #5a3f7e;
-  --color-accent: #ffb31a;
-  --color-lavender: #efe4fa;
-  --color-lilac: #d8c2ee;
-  --color-sky: #bfe3f5;
-  --color-coral: #ffb3a6;
+  --color-night-chip: #7f4db3;
+  /* mint: large areas. mint-2: cards. accent: small highlights. */
+  --color-mint: #e1f5eb;
+  --color-mint-2: #cbeedc;
+  --color-accent: #a6e1c4;
+  --color-cream: #ffeabb;
+  --color-lavender: #f1eafc;
+  --color-lilac: #e0d2f5;
+  --color-sky: #eaf2fd;
+  --color-coral: #ffd5c9;
   --color-ink: #2b0f47;
   --color-muted: #5f4f75;
   --color-on-night: #e3d5f5;
@@ -200,15 +203,6 @@ h3 {
     opacity: 0;
   }
 }
-@keyframes htw-sway {
-  0%,
-  100% {
-    transform: rotate(-2.5deg);
-  }
-  50% {
-    transform: rotate(2.5deg);
-  }
-}
 .htw-door {
   transform-origin: left center;
   transform-style: preserve-3d;
@@ -219,11 +213,6 @@ h3 {
 }
 .htw-ring {
   animation: htw-ring 1.6s ease-out 3 both;
-}
-.htw-sway {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: htw-sway 3.6s ease-in-out infinite;
 }
 
 /* Class doors: open under the cursor, with the keyboard, or when tapped (.is-open). */
@@ -256,8 +245,7 @@ h3 {
     animation: none;
     transform: rotateY(-112deg);
   }
-  .htw-ring,
-  .htw-sway {
+  .htw-ring {
     animation: none;
   }
   .class-door-leaf {

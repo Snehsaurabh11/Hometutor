@@ -9,7 +9,7 @@ export type NavItem = { href: string; label: string };
 export function SideNav({ items, label }: { items: NavItem[]; label: string }) {
   const path = usePathname();
   return (
-    <nav aria-label={label} className="flex flex-col gap-1 rounded-[20px] bg-night p-3">
+    <nav aria-label={label} className="flex flex-col gap-1 rounded-[20px] bg-primary p-3">
       {items.map((i) => {
         const active = i.href === items[0].href ? path === i.href : path.startsWith(i.href);
         return (
@@ -17,7 +17,7 @@ export function SideNav({ items, label }: { items: NavItem[]; label: string }) {
             key={i.href}
             href={i.href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-xl px-4 py-3 text-[17px] font-bold transition ${active ? "bg-accent text-night" : "text-white hover:bg-night-2"}`}
+            className={`rounded-xl px-4 py-3 text-[17px] font-bold transition ${active ? "bg-accent text-night" : "text-white hover:bg-primary-hover"}`}
           >
             {i.label}
           </Link>

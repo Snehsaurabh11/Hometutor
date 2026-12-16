@@ -92,7 +92,7 @@ export default function ServicesPage() {
         <Intro title="Skill development classes at home" text="Hobbies build confidence, and some become careers. Your child can learn a language, an instrument or an art alongside schoolwork." />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {skills.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.06} className="lift rounded-[22px] bg-night p-5 text-white sm:p-6">
+            <Reveal key={s.title} delay={i * 0.06} className="lift rounded-[22px] bg-primary p-5 text-white sm:p-6">
               <h3 className="text-lg font-bold text-accent sm:text-xl">{s.title}</h3>
               <ul className="mt-4 flex flex-col gap-2 text-on-night">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
             </Reveal>

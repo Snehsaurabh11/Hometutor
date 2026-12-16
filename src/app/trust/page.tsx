@@ -81,12 +81,12 @@ export default function TrustPage() {
         </ol>
       </section>
 
-      <section className="bg-night text-white">
+      <section className="bg-primary text-white">
         <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
           <h2 className="max-w-[640px] text-[32px] font-extrabold leading-[1.04] tracking-[-0.03em] md:leading-none md:text-[clamp(44px,5vw,64px)]">What we promise your family</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {promises.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 2) * 0.08} className="lift rounded-[22px] bg-night-2 p-5 md:p-8">
+              <Reveal key={p.title} delay={(i % 2) * 0.08} className="lift rounded-[22px] bg-primary-hover p-5 md:p-8">
                 <h3 className="text-2xl font-bold text-accent">{p.title}</h3>
                 <p className="mt-3 leading-relaxed text-on-night">{p.text}</p>
               </Reveal>

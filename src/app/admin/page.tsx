@@ -24,11 +24,11 @@ export default async function AdminOverview() {
 
   const tiles = [
     { label: "New requests", value: String(newReq.count ?? 0), href: "/admin/requests?status=new", style: "bg-accent" },
-    { label: "Open messages from parents", value: String(openTickets.count ?? 0), href: "/admin/support", style: "bg-sky" },
+    { label: "Open messages from parents", value: String(openTickets.count ?? 0), href: "/admin/support", style: "bg-[#cfe2fa]" },
     { label: "Tutors waiting for a reply", value: String((waiting.data ?? []).length), href: "/admin/tutors", style: "bg-coral" },
     { label: "Active tuitions", value: String(activeTuitions.count ?? 0), href: "/admin/tuitions", style: "bg-lilac" },
     { label: "Tutors awaiting verification", value: String(Math.max(0, (tutorsTotal.count ?? 0) - (tutorsVerified.count ?? 0))), href: "/admin/tutors?status=pending", style: "bg-lavender" },
-    { label: "To collect from parents", value: inr(toCollect), href: "/admin/billing?view=parent", style: "bg-night text-white" },
+    { label: "To collect from parents", value: inr(toCollect), href: "/admin/billing?view=parent", style: "bg-primary-hover text-white" },
     { label: "To pay tutors", value: inr(toPay), href: "/admin/billing?view=tutor", style: "bg-primary text-white" },
   ];
 

@@ -28,7 +28,7 @@ const jsonLd = JSON.stringify({
 const steps = [
   { title: "Tell us about your child", text: "Class, subject, area and the timings that suit you.", short: "Class, subject, area and timings.", style: "bg-lavender lg:min-h-[240px]" },
   { title: "We find the tutor", text: "Someone we have checked, who teaches that class and can reach you.", short: "Checked, and able to reach you.", style: "max-lg:ml-3.5 bg-accent lg:min-h-[305px]" },
-  { title: "Try a class, free", text: "The demo is arranged within 24 hours of the match. You decide after it.", short: "Within 24 hours of the match.", style: "max-lg:ml-7 bg-coral lg:min-h-[370px]" },
+  { title: "Try a class, free", text: "The demo is arranged within 24 hours of the match. You decide after it.", short: "Within 24 hours of the match.", style: "max-lg:ml-7 bg-cream lg:min-h-[370px]" },
 ];
 
 const why = [
@@ -55,8 +55,8 @@ function TableArt() {
   return (
     <svg aria-hidden="true" viewBox="40 0 440 190" className={art}>
       <path d="M60 120h400v14H60zM96 134h14v56H96zM410 134h14v56h-14z" fill="#2B0F47" />
-      <circle cx="190" cy="52" r="26" fill="#8A4B2A" /><path d="M164 52c-2-44 54-44 52 0-12-12-38-14-52 0z" fill="#1E1230" /><path d="M146 120c0-58 88-58 88 0z" fill="#1F7A4D" />
-      <circle cx="336" cy="70" r="21" fill="#A9683F" /><path d="M315 70c-2-36 44-36 42 0-10-10-30-11-42 0z" fill="#1E1230" /><path d="M302 120c0-44 68-44 68 0z" fill="#E5432D" />
+      <circle cx="190" cy="52" r="26" fill="#8A4B2A" /><path d="M164 52c-2-44 54-44 52 0-12-12-38-14-52 0z" fill="#1E1230" /><path d="M146 120c0-58 88-58 88 0z" fill="#3F9A70" />
+      <circle cx="336" cy="70" r="21" fill="#A9683F" /><path d="M315 70c-2-36 44-36 42 0-10-10-30-11-42 0z" fill="#1E1230" /><path d="M302 120c0-44 68-44 68 0z" fill="#EE735F" />
       <path d="M238 118l30-8 30 8" fill="none" stroke="#FFFFFF" strokeWidth="8" /><path d="M60 20h44v60H60zM82 20v60M60 50h44" fill="#BFE3F5" stroke="#FFFFFF" strokeWidth="5" />
     </svg>
   );
@@ -67,7 +67,7 @@ function LaptopArt() {
     <svg aria-hidden="true" viewBox="14 0 292 190" className={art}>
       <rect x="50" y="10" width="220" height="140" rx="14" fill="#2B0F47" /><rect x="62" y="22" width="196" height="116" rx="6" fill="#FFFFFF" />
       <circle cx="130" cy="68" r="20" fill="#8A4B2A" /><path d="M110 68c-2-35 42-35 40 0-9-10-30-11-40 0z" fill="#1E1230" /><path d="M98 138c0-54 64-54 64 0z" fill="#5B2391" />
-      <rect x="194" y="32" width="54" height="42" rx="6" fill="#FFB31A" /><rect x="194" y="84" width="54" height="42" rx="6" fill="#BFE3F5" /><path d="M22 176l26-22h224l26 22z" fill="#2B0F47" />
+      <rect x="194" y="32" width="54" height="42" rx="6" fill="#A6E1C4" /><rect x="194" y="84" width="54" height="42" rx="6" fill="#BFE3F5" /><path d="M22 176l26-22h224l26 22z" fill="#2B0F47" />
     </svg>
   );
 }
@@ -83,14 +83,14 @@ export default function Home() {
           <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
             <Reveal><h2 className={h2}>Same tutor, two kinds of room</h2></Reveal>
             <div className="grid gap-3 md:grid-cols-[3fr_2fr] md:gap-6">
-              <article className={`${room} bg-accent`}><TableArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
+              <article className={`${room} bg-mint-2`}><TableArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
               <article className={`${room} bg-lilac`}><LaptopArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Any room</h3><p className="mt-1 text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal"><span className={short}>Live online, alone or in a small group.</span><span className={long}>Live online classes, one to one or in a small group, from anywhere.</span></p></div></article>
             </div>
             <div className="flex justify-end"><DetailBanner href="/services" title="One tutor, full attention" /></div>
           </div>
         </section>
 
-        <section id="how" className="overflow-hidden bg-night text-white">
+        <section id="how" className="overflow-hidden bg-primary text-white">
           <div className="mx-auto max-w-[1200px] px-5 py-11 sm:px-8 md:pb-16 md:pt-24 lg:pb-0">
             <h2 className={h2}>Three small steps</h2>
             <ol className="mt-5 grid gap-2.5 md:mt-10 lg:grid-cols-3 lg:items-end lg:gap-[22px]">
@@ -121,7 +121,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="areas" className="bg-primary text-white">
+        <section id="areas" className="bg-lavender">
           <div className={`${wrap} flex flex-col gap-3.5 md:gap-10`}>
             <div>
               <h2 className={h2}><span className={short}>We ring bells all over Delhi NCR</span><span className={long}>Choose the correct city</span></h2>
@@ -131,7 +131,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="why" className="bg-lavender">
+        <section id="why" className="bg-white">
           <div className={`${wrap} flex flex-col gap-[18px] md:gap-11`}>
             <Reveal><h2 className={`${h2} max-w-[760px]`}>We ask tutors what you would ask</h2></Reveal>
             <div className="grid gap-x-14 md:grid-cols-2 md:gap-y-7">
@@ -152,7 +152,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="questions" className="bg-accent">
+        <section id="questions" className="bg-mint">
           <div className={`${wrap} grid items-start gap-x-20 gap-y-7 md:gap-y-14 lg:grid-cols-2`}>
             <div className="flex flex-col gap-3.5 md:gap-7"><h2 className={h2}>Parents often ask</h2><Faqs items={faqs} /></div>
             <div id="request"><RequestForm /></div>

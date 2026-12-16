@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SectionLink";
 import { acceptTerms, respondToRequest } from "@/app/teacher/actions";
 import { Badge, btn, btnGhost, card, Empty, h2, name, Notice, PageTitle } from "@/components/admin/ui";
 import { requireRole } from "@/lib/auth";

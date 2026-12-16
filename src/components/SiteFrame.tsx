@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SectionLink";
 import { Garland, Logo } from "@/components/Brand";
 import { SiteMenu } from "@/components/SiteMenu";
 import { site } from "@/lib/site";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SectionLink";
 import { detailPages, SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/lib/site";
 
@@ -62,9 +62,9 @@ export function DetailPage({ path, title, highlight, lead, art, faqs, children }
             </nav>
             <h1 className="text-[37px] font-extrabold leading-[1] tracking-[-0.035em] md:text-[clamp(52px,6vw,76px)]">{title} <span className="text-primary">{highlight}</span></h1>
             <p className="max-w-[560px] text-[17px] leading-[1.42] md:leading-[1.5] md:text-[21px]">{lead}</p>
-            <div className="flex flex-col gap-3 max-md:hidden sm:flex-row">
-              <Link href="/#request" className="pop rounded-[10px] border-[3px] border-primary bg-primary px-7 py-4 text-center text-lg font-extrabold text-white hover:border-primary-hover hover:bg-primary-hover">Book a free demo class</Link>
-              <a href={`tel:${site.phone}`} className="pop rounded-[10px] border-[3px] border-night px-7 py-4 text-center text-lg font-extrabold hover:bg-night hover:text-white">Call {site.phoneDisplay}</a>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/#request" className="pop rounded-[10px] border-[3px] border-primary bg-primary px-7 py-3 text-center text-lg font-extrabold text-white hover:border-primary-hover hover:bg-primary-hover md:py-4">Find a tutor</Link>
+              <a href={`tel:${site.phone}`} className="pop rounded-[10px] max-md:hidden border-[3px] border-night px-7 py-4 text-center text-lg font-extrabold hover:bg-night hover:text-white">Call {site.phoneDisplay}</a>
             </div>
           </div>
           <div className="min-w-0 flex-[1_1_340px] rounded-[20px] bg-night p-4 text-white md:rounded-[28px] md:p-9">{art}</div>

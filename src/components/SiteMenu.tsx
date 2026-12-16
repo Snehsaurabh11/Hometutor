@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SectionLink";
 import { useEffect, useState } from "react";
 
 // Hamburger menu for phones and tablets: every menu option except the logo, sign in and booking buttons.

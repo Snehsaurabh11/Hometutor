@@ -55,8 +55,8 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <SiteFrame>
-      <div className="bg-mint text-night"><h1 className="mx-auto max-w-[824px] px-5 pb-7 pt-4 text-[34px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Privacy Policy</h1></div>
-      <div className="mx-auto flex max-w-[824px] flex-col gap-5 px-5 py-8 text-base leading-relaxed sm:px-6 md:gap-6 md:py-12 md:text-lg">
+      <div className="bg-mint text-night"><h1 className="mx-auto max-w-[824px] px-6 pb-9 pt-6 text-[32px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Privacy Policy</h1></div>
+      <div className="mx-auto flex max-w-[824px] flex-col gap-6 px-6 py-10 text-base leading-relaxed sm:px-6 md:gap-6 md:py-12 md:text-lg">
       <p className="text-muted">Last updated: 15 December 2026. This explains what personal information HomeTutorsWorld collects and what we do with it.</p>
       {sections.map((s) => (
         <section key={s.title} className="flex flex-col gap-3">

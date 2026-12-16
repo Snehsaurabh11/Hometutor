@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bricolage_Grotesque, Gabarito, Onest } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz"] });
+// Phones only (globals.css, "Phones"). Not preloaded, so larger screens never download them.
+const gabarito = Gabarito({ variable: "--font-gabarito", subsets: ["latin"], preload: false });
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hometutorsworld.in"),
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} antialiased`}>
+    <html lang="en" className={`${bricolage.variable} ${gabarito.variable} ${onest.variable} antialiased`}>
       <body className="min-h-full font-sans">
         <Providers>{children}</Providers>
       </body>

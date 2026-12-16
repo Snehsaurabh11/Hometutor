@@ -35,6 +35,8 @@ This file is the source of truth for code. The Tailwind theme and CSS variables 
 - Sizes: hero 54 to 112, section headings 38 to 64, card titles 26 to 36, body 18 to 21 on public pages and 16 to 18 in dashboards (page titles 32 to 46).
 - Dashboard tables turn into one card per row on phones (`Table` and `Td` in `components/admin/ui.tsx`).
 
+- **Phones (below 768 px) only:** **Gabarito** 700 for headings, **Onest** 400 to 600 for text. Sizes: 38, 28, 18, 16 and 15, with 64 px above and below each section and 24 px at the sides. The fonts and weights switch in `globals.css` ("Phones"); sizes are in each component. Larger screens keep Bricolage Grotesque.
+
 ## Shape
 - Buttons: 10 to 12 px corners, at least 44 px tall. Cards: 18 to 28 px corners. Content width 1200 px.
 - Class cards are doors: 26 px arched top, 9 px white frame, pastel panels and an indigo knob.

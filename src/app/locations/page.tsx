@@ -55,7 +55,7 @@ export default function LocationsPage() {
       }
       faqs={faqs}
     >
-      <section className={`${wrap} flex flex-col gap-5 md:gap-8`}>
+      <section className={`${wrap} flex flex-col gap-7 md:gap-8`}>
         <Intro title="Cities and localities we serve" text="These are some of the localities in each city. If yours isn't here, ask us, because we may still have a tutor nearby." />
         <nav aria-label="Cities" className="flex flex-wrap gap-2.5">
           {cities.map((c) => <a key={c.id} href={`#${c.id}`} className="pop rounded-[10px] bg-primary px-4 py-2.5 text-[15px] font-bold text-white hover:bg-primary-hover">{c.name}</a>)}
@@ -79,7 +79,7 @@ export default function LocationsPage() {
       </section>
 
       <section className="border-y border-line bg-white">
-        <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+        <div className={`${wrap} flex flex-col gap-7 md:gap-10`}>
           <Intro title="How we find a tutor near your home" />
           <ol className="grid gap-6 md:grid-cols-3">
             {steps.map((s, i) => (
@@ -95,7 +95,7 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      <section className={`${wrap} flex flex-wrap items-center gap-5 md:gap-10`}>
+      <section className={`${wrap} flex flex-wrap items-center gap-7 md:gap-10`}>
         <div className="w-full min-w-0 max-w-[460px] flex-[1_1_300px]"><OnlineScene /></div>
         <div className="min-w-0 flex-[1_1_300px]">
           <Intro title="Outside Delhi NCR? Learn online" text="Home visits are only in Delhi NCR for now, and we are working to reach more cities. Until then, students anywhere can take live online home tuition, one to one or in a small group, with the same tutor checks." />

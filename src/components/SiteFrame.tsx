@@ -61,9 +61,9 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <footer className="bg-primary text-white">
         {/* Phones get one compact two-column list of links; the booking and call buttons are in the bottom bar. */}
-        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-12 gap-y-10 px-5 pb-6 pt-9 max-md:grid max-md:grid-cols-2 max-md:gap-x-5 max-md:gap-y-0 sm:px-8 md:pb-11 md:pt-14">
-          <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5 max-md:col-span-2 max-md:mb-3">
-            <p className="font-display text-[28px] font-extrabold leading-[1.05] tracking-[-0.03em] md:text-[40px]">When should we ring your bell?</p>
+        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-x-12 gap-y-10 px-6 pb-8 pt-12 max-md:grid max-md:grid-cols-2 max-md:gap-x-5 max-md:gap-y-0 sm:px-8 md:pb-11 md:pt-14">
+          <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-5 max-md:col-span-2 max-md:mb-4">
+            <p className="font-display text-[28px] font-extrabold leading-[1.16] md:leading-[1.05] tracking-[-0.03em] md:text-[40px]">When should we ring your bell?</p>
             <div className="flex flex-wrap gap-3 max-md:hidden">
               <Link href="/#request" className="pop rounded-[10px] bg-accent px-5 py-4 text-lg font-extrabold text-night">Book a free demo</Link>
               <a href={`tel:${site.phone}`} className="pop rounded-[10px] border-[3px] border-white px-5 py-[13px] text-lg font-extrabold hover:bg-white hover:text-night">Call {site.phoneDisplay}</a>
@@ -72,11 +72,11 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
           {footer.map((c) => (
             <nav key={c.title} aria-label={c.title} className="flex min-w-0 flex-[1_1_160px] flex-col items-start gap-1 max-md:contents">
               <p className="mb-1 text-xl font-extrabold text-accent max-md:hidden">{c.title}</p>
-              {c.links.map((l) => <Link key={l.href} href={l.href} className="py-2 text-base transition hover:translate-x-1 hover:text-accent md:py-1.5 md:text-lg">{l.label}</Link>)}
+              {c.links.map((l) => <Link key={l.href} href={l.href} className="py-2.5 text-base transition hover:translate-x-1 hover:text-accent md:py-1.5 md:text-lg">{l.label}</Link>)}
             </nav>
           ))}
         </div>
-        <div className="mx-5 border-t-2 border-night-chip max-md:pb-[88px] md:mx-0">
+        <div className="mx-6 border-t-2 max-md:border-t border-night-chip max-md:pb-[88px] md:mx-0">
           <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-x-8 gap-y-1 py-4 text-[15px] md:py-5 md:pl-8 md:pr-24 md:text-[17px]">
             <span>HomeTutorsWorld, {site.tagline}</span>
             <span className="[overflow-wrap:anywhere]">{site.office}. {site.email}</span>
@@ -85,8 +85,8 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       </footer>
 
       {/* Phones: booking, call and WhatsApp within thumb reach. Larger screens: the floating WhatsApp button. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2.5 bg-white px-3.5 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_22px_rgb(43_15_71/0.2)] md:hidden">
-        <Link href="/#request" className="pop flex min-h-[52px] flex-1 items-center justify-center rounded-xl bg-primary text-lg font-extrabold text-white">Book a free demo</Link>
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2.5 bg-white px-3.5 pb-[max(12px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-4px_16px_rgb(43_15_71/0.1)] md:hidden">
+        <Link href="/#request" className="pop flex min-h-[52px] flex-1 items-center justify-center rounded-xl bg-primary text-base font-extrabold text-white">Book a free demo</Link>
         <a href={`tel:${site.phone}`} aria-label={`Call ${site.phoneDisplay}`} className="pop flex h-[52px] w-[52px] items-center justify-center rounded-xl bg-lavender text-primary">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor"><path d="M6 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4 5.5a2 2 0 0 1 2-2z" /></svg>
         </a>

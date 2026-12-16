@@ -61,7 +61,7 @@ export default function SubjectsPage() {
       }
       faqs={faqs}
     >
-      <section className={`${wrap} flex flex-col gap-5 md:gap-8`}>
+      <section className={`${wrap} flex flex-col gap-7 md:gap-8`}>
         <Intro title="Class-wise home tuition" text="What a child needs changes every few years. Jump to your child's class." />
         <nav aria-label="Classes" className="grid grid-cols-4 gap-2 sm:gap-3">
           {stages.map((s) => (
@@ -88,7 +88,7 @@ export default function SubjectsPage() {
       </section>
 
       <section className="bg-lavender">
-        <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+        <div className={`${wrap} flex flex-col gap-7 md:gap-10`}>
           <Intro title="Tuition that follows your child's board" text="Each board teaches and marks the same chapter differently, so we look for a tutor who knows yours." />
           <div className="grid gap-5 md:grid-cols-3">
             {boards.map((b) => (
@@ -104,7 +104,7 @@ export default function SubjectsPage() {
       <section className="bg-primary text-white">
         <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
           <div className="flex flex-col gap-4 self-start">
-            <h2 className="text-[32px] font-extrabold leading-[1.04] tracking-[-0.03em] md:leading-none md:text-[clamp(44px,5vw,64px)]">Competitive exam coaching at home</h2>
+            <h2 className="text-[28px] font-extrabold leading-[1.16] tracking-[-0.03em] md:leading-none md:text-[clamp(44px,5vw,64px)]">Competitive exam coaching at home</h2>
             <p className="text-[17px] leading-relaxed text-on-night">A large batch moves on even when your child hasn&apos;t understood. A home tutor can slow down where it matters and practise weak topics again.</p>
           </div>
           <dl className="flex flex-col">
@@ -118,7 +118,7 @@ export default function SubjectsPage() {
         </div>
       </section>
 
-      <section className={`${wrap} flex flex-wrap items-center gap-5 md:gap-10`}>
+      <section className={`${wrap} flex flex-wrap items-center gap-7 md:gap-10`}>
         <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-8">
           <Intro title="Languages, coding and hobbies" text="These classes work well at weekends and in the school holidays." />
           <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2">

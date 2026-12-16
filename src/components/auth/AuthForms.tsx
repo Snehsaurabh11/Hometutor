@@ -14,7 +14,7 @@ import { Captcha } from "@/components/auth/Captcha";
 const initial: AuthState = { status: "idle", message: "" };
 
 const input =
-  "h-[52px] w-full rounded-[10px] border-2 border-[#8A63B0] bg-white px-3.5 text-[17px] font-normal outline-none transition hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20";
+  "h-[52px] w-full rounded-[10px] border-2 max-md:border-[1.5px] border-[#8A63B0] bg-white px-3.5 text-[17px] font-normal outline-none transition hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20";
 const label = "flex flex-col gap-1.5 text-base font-semibold";
 const submit =
   "pop h-[54px] w-full rounded-xl bg-primary text-lg font-extrabold text-white hover:bg-primary-hover disabled:opacity-60";

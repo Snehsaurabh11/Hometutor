@@ -82,8 +82,8 @@ export default function TrustPage() {
       </section>
 
       <section className="bg-primary text-white">
-        <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
-          <h2 className="max-w-[640px] text-[32px] font-extrabold leading-[1.04] tracking-[-0.03em] md:leading-none md:text-[clamp(44px,5vw,64px)]">What we promise your family</h2>
+        <div className={`${wrap} flex flex-col gap-7 md:gap-10`}>
+          <h2 className="max-w-[640px] text-[28px] font-extrabold leading-[1.16] tracking-[-0.03em] md:leading-none md:text-[clamp(44px,5vw,64px)]">What we promise your family</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {promises.map((p, i) => (
               <Reveal key={p.title} delay={(i % 2) * 0.08} className="lift rounded-[22px] bg-primary-hover p-5 md:p-8">
@@ -95,7 +95,7 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <section className={`${wrap} flex flex-wrap items-center gap-5 md:gap-10`}>
+      <section className={`${wrap} flex flex-wrap items-center gap-7 md:gap-10`}>
         <div className="mx-auto w-full max-w-[220px] flex-[0_1_220px] md:max-w-[320px] md:flex-[0_1_320px]"><ParentFigure /></div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
           <Intro title="When a tutor falls short" text="We keep a record of how each tutor's assignments go. After two failed assignments in a row, a tutor can lose their registration, and blocked tutors are not given new students." />
@@ -104,7 +104,7 @@ export default function TrustPage() {
       </section>
 
       <section className="border-y border-line bg-white">
-        <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+        <div className={`${wrap} flex flex-col gap-7 md:gap-10`}>
           <Intro title="Trust works both ways" text="Students, parents and tutors all do better when everyone follows a few simple rules." />
           <div className="grid gap-10 md:grid-cols-2">
             {[{ title: "What we ask of tutors", items: standards }, { title: "What we ask of parents", items: parents }].map((g) => (

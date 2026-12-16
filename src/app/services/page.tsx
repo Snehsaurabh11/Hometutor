@@ -61,7 +61,7 @@ export default function ServicesPage() {
       art={<MatchScene />}
       faqs={faqs}
     >
-      <section className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+      <section className={`${wrap} flex flex-col gap-7 md:gap-10`}>
         <Intro title="Home tuition, offline and online" text="Choose the way of learning that suits your child." />
         <div className="grid gap-6 md:grid-cols-2">
           {modes.map(({ Scene, title, text, points }) => (
@@ -78,7 +78,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-lavender">
-        <div className={`${wrap} flex flex-wrap items-center gap-5 md:gap-10`}>
+        <div className={`${wrap} flex flex-wrap items-center gap-7 md:gap-10`}>
           <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-6">
             <Intro title="Subject experts at your home" text="From KG to graduation, we look for tutors who know their subject well, including for JEE, NEET, UPSC, CAT, SSC and Olympiads." />
             <Chips items={academic} />
@@ -88,7 +88,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+      <section className={`${wrap} flex flex-col gap-7 md:gap-10`}>
         <Intro title="Skill development classes at home" text="Hobbies build confidence, and some become careers. Your child can learn a language, an instrument or an art alongside schoolwork." />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {skills.map((s, i) => (

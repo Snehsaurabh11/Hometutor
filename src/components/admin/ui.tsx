@@ -3,7 +3,7 @@ import Link from "next/link";
 // Shared look for the admin, tutor and parent dashboards.
 export const card = "glow rounded-[20px] border-2 border-line bg-white p-4 sm:p-7";
 export const input =
-  "h-[50px] min-w-0 rounded-[10px] border-2 border-[#8A63B0] bg-white px-3.5 text-[17px] font-normal outline-none transition hover:border-primary focus:border-primary focus:ring-4 focus:ring-primary/20";
+  "h-[50px] min-w-0 rounded-[10px] border-2 max-md:border-[1.5px] border-[#8A63B0] bg-white px-3.5 text-[17px] font-normal outline-none transition hover:border-primary focus:border-primary focus:ring-4 focus:ring-primary/20";
 export const label = "flex min-w-0 flex-col gap-1.5 text-base font-semibold";
 export const btn = "pop inline-flex min-h-[50px] items-center justify-center rounded-xl bg-primary px-6 text-[17px] font-extrabold text-white hover:bg-primary-hover";
 export const btnGhost = "pop inline-flex min-h-[46px] items-center justify-center whitespace-nowrap rounded-xl border-2 border-night bg-white px-4 text-base font-bold text-night hover:bg-primary hover:text-white";
@@ -14,7 +14,7 @@ export const textLink = "font-bold text-primary underline underline-offset-4 hov
 export function PageTitle({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      <h1 className="min-w-0 text-[32px] font-extrabold leading-[1.04] [overflow-wrap:anywhere] md:text-[46px]">{title}</h1>
+      <h1 className="min-w-0 text-[30px] font-extrabold leading-[1.14] md:leading-[1.04] [overflow-wrap:anywhere] md:text-[46px]">{title}</h1>
       {children}
     </div>
   );

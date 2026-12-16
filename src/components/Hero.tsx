@@ -10,7 +10,7 @@ const frame = "absolute inset-0 h-full w-full";
 export function FrontDoor() {
   const [rings, setRings] = useState(0);
   return (
-    <div className="relative mx-auto aspect-[520/600] w-full max-w-[352px] md:max-w-[520px]">
+    <div className="relative mx-auto aspect-[520/600] w-full max-w-[320px] md:max-w-[520px]">
       <svg role="img" aria-label="A front door opens to show a tutor with a book, and a child at a study table" viewBox="0 0 520 600" className={frame}>
         <path d="M92 70h306v490H92z" fill="#FFFFFF" /><path d="M108 86h274v474H108z" fill="#EFE4FA" /><path d="M108 470h274v90H108z" fill="#D8C2EE" />
         <rect x="246" y="126" width="104" height="84" rx="4" fill="#BFE3F5" /><path d="M298 126v84M246 168h104" stroke="#FFFFFF" strokeWidth="6" />
@@ -47,13 +47,13 @@ export function FrontDoor() {
 export function Hero() {
   return (
     <section className="overflow-hidden bg-mint text-night">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-end gap-x-14 gap-y-3.5 px-5 pt-3.5 sm:px-8 md:gap-y-8 md:pt-10">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-end gap-x-14 gap-y-8 px-6 pt-7 sm:px-8 md:gap-y-8 md:pt-10">
         <div className="min-w-0 flex-[1_1_440px] md:pb-4 lg:pb-20">
-          <h1 className="text-primary text-[clamp(33px,10.7vw,42px)] font-extrabold leading-[0.98] tracking-[-0.045em] md:text-[clamp(54px,8.4vw,112px)] md:leading-[0.92] md:tracking-[-0.035em]">Ting tong.<br />The tutor is here.</h1>
-          <p className="mt-3 max-w-[450px] text-[17px] leading-[1.4] md:mt-7 md:text-[21px] md:leading-[1.45]">A checked tutor for your child&apos;s class, at your door<span className="max-md:hidden">, at the time you choose</span>. The first class is free.</p>
-          <div className="mt-4 grid grid-cols-2 gap-2.5 md:mt-8 md:flex md:flex-wrap md:items-center md:gap-3.5">
-            <Link href="#request" className="pop rounded-[10px] border-[3px] border-primary bg-primary px-1 py-3 text-center text-[clamp(15px,4.4vw,17px)] md:px-7 md:py-4 md:text-xl font-extrabold text-white hover:border-primary-hover hover:bg-primary-hover">Find a tutor</Link>
-            <Link href="/signup?role=teacher" className="pop rounded-[10px] border-[3px] border-primary bg-white px-1 py-3 text-center text-[clamp(15px,4.4vw,17px)] md:px-7 md:py-4 md:text-xl font-extrabold text-primary hover:bg-primary hover:text-white">Become a tutor</Link>
+          <h1 className="text-primary text-[clamp(31px,9.7vw,38px)] font-extrabold leading-[1.14] tracking-[-0.045em] md:text-[clamp(54px,8.4vw,112px)] md:leading-[0.92] md:tracking-[-0.035em]">Ting tong.<br />The tutor is here.</h1>
+          <p className="mt-4 max-w-[450px] text-base leading-[1.55] max-md:text-muted md:mt-7 md:text-[21px] md:leading-[1.45]">A checked tutor for your child&apos;s class, at your door<span className="max-md:hidden">, at the time you choose</span>. The first class is free.</p>
+          <div className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:flex md:flex-wrap md:items-center md:gap-3.5">
+            <Link href="#request" className="pop rounded-[10px] border-[3px] max-md:rounded-xl max-md:border-[1.5px] border-primary bg-primary px-1 py-[13px] text-center text-[clamp(14.5px,4.1vw,16px)] md:px-7 md:py-4 md:text-xl font-extrabold text-white hover:border-primary-hover hover:bg-primary-hover">Find a tutor</Link>
+            <Link href="/signup?role=teacher" className="pop rounded-[10px] border-[3px] max-md:rounded-xl max-md:border-[1.5px] border-primary bg-white px-1 py-[13px] text-center text-[clamp(14.5px,4.1vw,16px)] md:px-7 md:py-4 md:text-xl font-extrabold text-primary hover:bg-primary hover:text-white">Become a tutor</Link>
           </div>
           <a href={`tel:${site.phone}`} className="mt-5 inline-block py-2 text-lg max-md:hidden font-semibold underline underline-offset-[6px] transition hover:text-primary">or call {site.phoneDisplay}</a>
         </div>

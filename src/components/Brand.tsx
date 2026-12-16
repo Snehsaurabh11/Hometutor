@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 // shortcut: the name set as text until the official logo file is supplied (public/logo.svg).
 export function Logo() {
   return (
-    <Link href="/" aria-label="HomeTutorsWorld home" className="shrink-0 py-2 font-display text-[clamp(17px,5.2vw,20px)] font-extrabold tracking-[-0.03em] text-night transition hover:text-primary sm:text-2xl">
+    <Link href="/" aria-label="HomeTutorsWorld home" className="shrink-0 py-2 font-display text-[clamp(17px,4.8vw,18.5px)] font-extrabold tracking-[-0.03em] text-night transition hover:text-primary sm:text-2xl">
       HomeTutorsWorld
     </Link>
   );

@@ -54,8 +54,8 @@ const cancellation = [
 export default function TutorTermsPage() {
   return (
     <SiteFrame>
-      <div className="bg-mint text-night"><h1 className="mx-auto max-w-[824px] px-5 pb-7 pt-4 text-[34px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Terms and Conditions for Tutors</h1></div>
-      <div className="mx-auto flex max-w-[824px] flex-col gap-5 px-5 py-8 text-base leading-relaxed sm:px-6 md:gap-6 md:py-12 md:text-lg">
+      <div className="bg-mint text-night"><h1 className="mx-auto max-w-[824px] px-6 pb-9 pt-6 text-[32px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Terms and Conditions for Tutors</h1></div>
+      <div className="mx-auto flex max-w-[824px] flex-col gap-6 px-6 py-10 text-base leading-relaxed sm:px-6 md:gap-6 md:py-12 md:text-lg">
       <p className="text-muted">
         HomeTutorsWorld connects tutors with students for all subjects and classes, languages, IIT, PMT/NEET, hobby classes and competitive exams
         in Delhi, Noida, Greater Noida, Gurgaon, Faridabad and Ghaziabad. Our services: home tuitions, online/live tuitions (one to one or group)

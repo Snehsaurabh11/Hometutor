@@ -46,7 +46,7 @@ const faqs = [
 ];
 
 // On phones the picture sits beside the text, so both rooms fit on one screen.
-const room = "lift flex min-w-0 items-center gap-4 rounded-[18px] px-4 py-[18px] md:flex-col md:items-stretch md:justify-between md:gap-6 md:rounded-[22px] md:p-[34px]";
+const room = "lift flex min-w-0 items-center gap-4 rounded-[20px] px-[18px] py-6 md:flex-col md:items-stretch md:justify-between md:gap-6 md:rounded-[22px] md:p-[34px]";
 const art = "h-auto w-[132px] shrink-0 md:w-full";
 const short = "md:hidden";
 const long = "max-md:hidden";
@@ -80,26 +80,26 @@ export default function Home() {
         <Hero />
 
         <section id="services" className="bg-white">
-          <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+          <div className={`${wrap} flex flex-col gap-7 md:gap-10`}>
             <Reveal><h2 className={h2}>Same tutor, two kinds of room</h2></Reveal>
-            <div className="grid gap-3 md:grid-cols-[3fr_2fr] md:gap-6">
-              <article className={`${room} bg-mint-2`}><TableArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
-              <article className={`${room} bg-lilac`}><LaptopArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Any room</h3><p className="mt-1 text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal"><span className={short}>Live online, alone or in a small group.</span><span className={long}>Live online classes, one to one or in a small group, from anywhere.</span></p></div></article>
+            <div className="grid gap-4 md:grid-cols-[3fr_2fr] md:gap-6">
+              <article className={`${room} bg-mint-2`}><TableArt /><div><h3 className="text-lg font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.55] max-md:text-muted md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
+              <article className={`${room} bg-lilac`}><LaptopArt /><div><h3 className="text-lg font-extrabold leading-tight md:text-4xl">Any room</h3><p className="mt-1 text-base leading-[1.55] max-md:text-muted md:mt-2 md:text-xl md:leading-normal"><span className={short}>Live online, alone or in a small group.</span><span className={long}>Live online classes, one to one or in a small group, from anywhere.</span></p></div></article>
             </div>
             <div className="flex justify-end"><DetailBanner href="/services" title="One tutor, full attention" /></div>
           </div>
         </section>
 
         <section id="how" className="overflow-hidden bg-primary text-white">
-          <div className="mx-auto max-w-[1200px] px-5 py-11 sm:px-8 md:pb-16 md:pt-24 lg:pb-0">
+          <div className="mx-auto max-w-[1200px] px-6 py-16 sm:px-8 md:pb-16 md:pt-24 lg:pb-0">
             <h2 className={h2}>Three small steps</h2>
-            <ol className="mt-5 grid gap-2.5 md:mt-10 lg:grid-cols-3 lg:items-end lg:gap-[22px]">
+            <ol className="mt-7 grid gap-2.5 max-md:gap-3.5 md:mt-10 lg:grid-cols-3 lg:items-end lg:gap-[22px]">
               {steps.map((s, i) => (
-                <li key={s.title} className={`flex items-center gap-4 rounded-2xl px-4 py-[15px] text-night transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgb(255_255_255/0.22)] lg:block lg:origin-bottom lg:rounded-[22px_22px_0_0] lg:p-7 ${s.style}`}>
-                  <span className="w-[34px] shrink-0 font-display text-[46px] font-extrabold leading-none lg:text-[58px]">{i + 1}</span>
+                <li key={s.title} className={`flex items-center gap-4 rounded-2xl px-4 py-[15px] max-md:rounded-[18px] max-md:px-[18px] max-md:py-5 text-night transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgb(255_255_255/0.22)] lg:block lg:origin-bottom lg:rounded-[22px_22px_0_0] lg:p-7 ${s.style}`}>
+                  <span className="w-[34px] shrink-0 font-display text-[46px] max-md:text-[28px] font-extrabold leading-none lg:text-[58px]">{i + 1}</span>
                   <div className="min-w-0">
-                    <h3 className="text-[19px] font-extrabold leading-[1.15] lg:mb-1.5 lg:mt-2.5 lg:text-[28px]">{s.title}</h3>
-                    <p className="mt-0.5 text-base leading-[1.42] lg:text-xl lg:leading-normal"><span className={short}>{s.short}</span><span className={long}>{s.text}</span></p>
+                    <h3 className="text-[19px] max-md:text-lg font-extrabold leading-[1.15] lg:mb-1.5 lg:mt-2.5 lg:text-[28px]">{s.title}</h3>
+                    <p className="mt-0.5 text-base leading-[1.42] max-md:mt-1 max-md:leading-[1.5] max-md:text-muted lg:text-xl lg:leading-normal"><span className={short}>{s.short}</span><span className={long}>{s.text}</span></p>
                   </div>
                 </li>
               ))}
@@ -108,11 +108,11 @@ export default function Home() {
         </section>
 
         <section id="classes" className="bg-sky">
-          <div className={`${wrap} flex flex-col gap-5 md:gap-12`}>
+          <div className={`${wrap} flex flex-col gap-7 md:gap-12`}>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="min-w-0 flex-[1_1_460px]">
                 <h2 className={h2}>Knock on your child&apos;s class</h2>
-                <p className="mt-2 max-w-[520px] text-base md:mt-4 md:text-xl"><span className={short}>Tap a door to look inside.</span><span className={long}>Point at a door, or tap it, to see what our tutors teach there, at home or online.</span></p>
+                <p className="mt-2.5 max-w-[520px] text-base max-md:text-muted md:mt-4 md:text-xl"><span className={short}>Tap a door to look inside.</span><span className={long}>Point at a door, or tap it, to see what our tutors teach there, at home or online.</span></p>
               </div>
               <div className="max-md:hidden"><DetailBanner href="/subjects" title="From first ABCs to JEE and NEET" /></div>
             </div>
@@ -122,39 +122,39 @@ export default function Home() {
         </section>
 
         <section id="areas" className="bg-lavender">
-          <div className={`${wrap} flex flex-col gap-3.5 md:gap-10`}>
+          <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
             <div>
               <h2 className={h2}><span className={short}>We ring bells all over Delhi NCR</span><span className={long}>Choose the correct city</span></h2>
-              <p className="mt-2 text-base md:hidden">Tap your city on the map.</p>
+              <p className="mt-2.5 text-base text-muted md:hidden">Tap your city on the map.</p>
             </div>
             <CityPicker />
           </div>
         </section>
 
         <section id="why" className="bg-white">
-          <div className={`${wrap} flex flex-col gap-[18px] md:gap-11`}>
+          <div className={`${wrap} flex flex-col gap-6 md:gap-11`}>
             <Reveal><h2 className={`${h2} max-w-[760px]`}>We ask tutors what you would ask</h2></Reveal>
             <div className="grid gap-x-14 md:grid-cols-2 md:gap-y-7">
               {why.map((w) => (
-                <div key={w.title} className="flex gap-[13px] border-t-[3px] border-primary py-3.5 transition duration-300 hover:translate-x-1.5 hover:border-accent md:border-t-[5px] md:pb-0 md:pt-4">
+                <div key={w.title} className="flex gap-[13px] border-t-[1.5px] border-primary py-5 transition duration-300 hover:translate-x-1.5 hover:border-accent md:border-t-[5px] md:pb-0 md:pt-4">
                   <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7 shrink-0 md:hidden"><circle cx="14" cy="14" r="14" fill="#5B2391" /><path d="M8 14.5l4 4.5 8-9" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <div className="min-w-0">
-                    <h3 className="text-[19px] font-extrabold leading-[1.15] md:text-[29px]">{w.title}</h3>
-                    <p className="mt-0.5 text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal">{w.text}</p>
+                    <h3 className="text-lg font-extrabold leading-[1.2] md:leading-[1.15] md:text-[29px]">{w.title}</h3>
+                    <p className="mt-1 text-base leading-[1.55] max-md:text-muted md:mt-2 md:text-xl md:leading-normal">{w.text}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-              <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="py-2 text-[17px] font-extrabold text-primary underline md:text-xl underline-offset-[5px] transition hover:text-night">Read what parents say on Google</a>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 max-md:gap-y-4">
+              <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="py-2 text-base font-extrabold text-primary underline md:text-xl underline-offset-[5px] transition hover:text-night">Read what parents say on Google</a>
               <DetailBanner href="/trust" title="Trust on HomeTutorsWorld" />
             </div>
           </div>
         </section>
 
         <section id="questions" className="bg-mint">
-          <div className={`${wrap} grid items-start gap-x-20 gap-y-7 md:gap-y-14 lg:grid-cols-2`}>
-            <div className="flex flex-col gap-3.5 md:gap-7"><h2 className={h2}>Parents often ask</h2><Faqs items={faqs} /></div>
+          <div className={`${wrap} grid items-start gap-x-20 gap-y-10 md:gap-y-14 lg:grid-cols-2`}>
+            <div className="flex flex-col gap-6 md:gap-7"><h2 className={h2}>Parents often ask</h2><Faqs items={faqs} /></div>
             <div id="request"><RequestForm /></div>
           </div>
         </section>

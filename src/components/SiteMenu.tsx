@@ -34,18 +34,18 @@ export function SiteMenu({ items }: { items: { href: string; label: string }[] }
         id="site-menu"
         aria-label="Menu"
         inert={!open}
-        className={`absolute inset-x-0 top-full bg-mint px-5 pb-5 pt-0.5 shadow-xl shadow-night/20 transition duration-300 sm:px-8 ${open ? "translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"}`}
+        className={`absolute inset-x-0 top-full bg-mint px-6 pb-6 pt-0.5 shadow-xl shadow-night/20 transition duration-300 sm:px-8 ${open ? "translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"}`}
       >
         <ul className="sm:mx-auto sm:max-w-[560px]">
           {items.map((i, n) => (
             <li key={i.href}>
               {n < items.length - 1 ? (
-                <Link href={i.href} onClick={() => setOpen(false)} className="flex min-h-[52px] items-center justify-between border-t-2 border-night/15 text-xl font-extrabold tracking-[-0.015em] text-night transition hover:pl-2 hover:text-primary">
+                <Link href={i.href} onClick={() => setOpen(false)} className="flex min-h-[52px] items-center justify-between border-t-2 max-md:border-t border-night/15 text-xl max-md:text-lg font-extrabold tracking-[-0.015em] text-night transition hover:pl-2 hover:text-primary">
                   {i.label}
                   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
                 </Link>
               ) : (
-                <Link href={i.href} onClick={() => setOpen(false)} className="pop mt-2.5 flex min-h-[52px] items-center justify-center rounded-xl bg-primary text-lg font-extrabold text-white hover:bg-primary-hover">{i.label}</Link>
+                <Link href={i.href} onClick={() => setOpen(false)} className="pop mt-2.5 flex min-h-[52px] items-center justify-center rounded-xl bg-primary text-lg max-md:text-base font-extrabold text-white hover:bg-primary-hover">{i.label}</Link>
               )}
             </li>
           ))}

@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   poweredByHeader: false,
   experimental: {
-    // Tutor document uploads go through a Server Action; files are capped at 5 MB.
+    // Tutor document uploads go through a Server Action; the form and the action cap files at 1 MB.
     serverActions: { bodySizeLimit: "6mb" },
   },
   async headers() {

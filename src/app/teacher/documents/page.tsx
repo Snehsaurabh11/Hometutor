@@ -6,10 +6,10 @@ import { DOC_TYPES, docLabel, docType, type DocType } from "@/lib/files";
 import { createClient } from "@/lib/supabase/server";
 
 const help = {
-  id_proof: "For example Aadhaar card, voter ID, driving licence or passport. PDF or photo, up to 5 MB.",
-  address_current: "For example Aadhaar card, electricity bill or rent agreement. If your permanent address is different, upload proof of that too. Photos of any size (we reduce the file size), or a PDF up to 1 MB.",
-  marksheets: "Your highest class or degree. Upload more than one if you like. PDF or photo, up to 5 MB each.",
-  photo: "A clear, recent photo of your face. Any size is fine, we reduce the file size.",
+  id_proof: "For example Aadhaar card, voter ID, driving licence or passport.",
+  address_current: "For example Aadhaar card, electricity bill or rent agreement. If your permanent address is different, upload proof of that too.",
+  marksheets: "Your highest class or degree. Upload more than one if you like.",
+  photo: "A clear, recent photo of your face.",
 } satisfies Record<DocType, string>;
 
 type File = { path: string; name: string; date: string; url?: string | null };
@@ -51,7 +51,7 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/teache
       <PageTitle title="Documents" />
       <Notice sp={sp} />
       <p className="text-[17px] leading-relaxed">
-        We need these four documents to verify you. Only you and HomeTutorsWorld admins can see them.
+        We need these four documents to verify you. Photos can be any size (we reduce the file size), PDFs up to 1 MB. Only you and HomeTutorsWorld admins can see them.
       </p>
       <div className="grid gap-5 xl:grid-cols-2">
         {(Object.keys(DOC_TYPES) as DocType[]).map((type) => {

@@ -2,7 +2,7 @@
 
 import { uploadDocument } from "@/app/teacher/actions";
 import { btn, label } from "@/components/admin/ui";
-import { maxBytes, SHRINK, type DocType } from "@/lib/files";
+import { MAX_UPLOAD_BYTES, shrinkTo, type DocType } from "@/lib/files";
 
 // Makes a picture smaller on the tutor's own device, so the big original is never sent or stored.
 async function shrink(file: File, { px, quality }: { px: number; quality: number }): Promise<Blob> {
@@ -24,15 +24,12 @@ async function shrink(file: File, { px, quality }: { px: number; quality: number
 }
 
 export function DocumentForm({ type, more }: { type: DocType; more: boolean }) {
-  const small = SHRINK[type];
-  const willShrink = (f: File) => Boolean(small) && f.type.startsWith("image/");
-
   async function upload(fd: FormData) {
     const file = fd.get("file");
-    if (small && file instanceof File && willShrink(file)) fd.set("file", await shrink(file, small), "file");
+    if (file instanceof File && file.type.startsWith("image/")) fd.set("file", await shrink(file, shrinkTo(type)), "file");
     const ready = fd.get("file");
     // A picture this browser can't open keeps its size; don't send one the server will refuse.
-    if (ready instanceof File && ready.size > maxBytes(type)) return alert("This picture is too big and couldn't be made smaller. Please choose a JPG or take a new photo.");
+    if (ready instanceof File && ready.size > MAX_UPLOAD_BYTES) return alert("This picture is too big and couldn't be made smaller. Please choose a JPG or take a new photo.");
     await uploadDocument(fd);
   }
 
@@ -47,7 +44,7 @@ export function DocumentForm({ type, more }: { type: DocType; more: boolean }) {
           accept={`${type === "photo" ? "" : "application/pdf,"}image/jpeg,image/png,image/webp`}
           onChange={(e) => {
             const f = e.target.files?.[0];
-            e.target.setCustomValidity(f && !willShrink(f) && f.size > maxBytes(type) ? `This file is too big. Please choose one of up to ${maxBytes(type) / 1024 / 1024} MB.` : "");
+            e.target.setCustomValidity(f && !f.type.startsWith("image/") && f.size > MAX_UPLOAD_BYTES ? "This PDF is bigger than 1 MB. Please take a photo of the document instead." : "");
             e.target.reportValidity();
           }}
           className="w-full rounded-xl border-2 border-dashed border-line-strong p-3 text-base font-normal file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-4 file:py-2.5 file:font-bold file:text-night"

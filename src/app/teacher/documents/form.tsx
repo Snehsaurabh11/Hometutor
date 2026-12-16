@@ -1,35 +1,27 @@
 "use client";
 
+import { useState } from "react";
+import { useFormStatus } from "react-dom";
 import { uploadDocument } from "@/app/teacher/actions";
 import { btn, label } from "@/components/admin/ui";
-import { MAX_UPLOAD_BYTES, shrinkTo, type DocType } from "@/lib/files";
+import type { DocType } from "@/lib/files";
+import { shrink } from "@/lib/shrink";
 
-// Makes a picture smaller on the tutor's own device, so the big original is never sent or stored.
-async function shrink(file: File, { px, quality }: { px: number; quality: number }): Promise<Blob> {
-  try {
-    const picture = await createImageBitmap(file);
-    const scale = Math.min(1, px / Math.max(picture.width, picture.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(picture.width * scale);
-    canvas.height = Math.round(picture.height * scale);
-    const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = "#fff"; // see-through PNGs would turn black as JPG
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
-    const small = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/jpeg", quality));
-    return small && small.size < file.size ? small : file;
-  } catch {
-    return file; // the server still checks its type and size
-  }
+function UploadButton() {
+  const { pending } = useFormStatus();
+  return <button type="submit" disabled={pending} className={`${btn} disabled:opacity-70 sm:self-start`}>{pending ? "Uploading, please wait…" : "Upload"}</button>;
 }
 
 export function DocumentForm({ type, more }: { type: DocType; more: boolean }) {
+  const [error, setError] = useState("");
+
   async function upload(fd: FormData) {
+    setError("");
     const file = fd.get("file");
-    if (file instanceof File && file.type.startsWith("image/")) fd.set("file", await shrink(file, shrinkTo(type)), "file");
-    const ready = fd.get("file");
-    // A picture this browser can't open keeps its size; don't send one the server will refuse.
-    if (ready instanceof File && ready.size > MAX_UPLOAD_BYTES) return alert("This picture is too big and couldn't be made smaller. Please choose a JPG or take a new photo.");
+    if (!(file instanceof File)) return;
+    const small = await shrink(file, type);
+    if (!small) return setError("We couldn't make this file small enough. If it has a password or many pages, please take a photo of the main page and upload that.");
+    fd.set("file", small, "file");
     await uploadDocument(fd);
   }
 
@@ -42,15 +34,11 @@ export function DocumentForm({ type, more }: { type: DocType; more: boolean }) {
           name="file"
           required
           accept={`${type === "photo" ? "" : "application/pdf,"}image/jpeg,image/png,image/webp`}
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            e.target.setCustomValidity(f && !f.type.startsWith("image/") && f.size > MAX_UPLOAD_BYTES ? "This PDF is bigger than 1 MB. Please take a photo of the document instead." : "");
-            e.target.reportValidity();
-          }}
           className="w-full rounded-xl border-2 border-dashed border-line-strong p-3 text-base font-normal file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-4 file:py-2.5 file:font-bold file:text-night"
         />
       </label>
-      <button type="submit" className={`${btn} sm:self-start`}>Upload</button>
+      {error && <p role="alert" className="text-base font-bold text-[#A32015]">{error}</p>}
+      <UploadButton />
     </form>
   );
 }

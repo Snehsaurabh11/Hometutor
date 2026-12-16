@@ -1,6 +1,6 @@
 // Uploaded documents are checked by their first bytes, not by the name or the browser's claim.
 
-export const MAX_UPLOAD_BYTES = 1024 * 1024; // pictures end up far below this; it mainly limits PDFs, which are not made smaller
+export const MAX_UPLOAD_BYTES = 500 * 1024; // bigger files are made smaller on the tutor's device first (shrink.ts)
 
 export const DOC_TYPES = {
   id_proof: "ID proof",
@@ -9,10 +9,6 @@ export const DOC_TYPES = {
   photo: "Photograph",
 } as const;
 export type DocType = keyof typeof DOC_TYPES;
-
-// Pictures are made smaller before upload, to save storage: longest side in pixels and JPG quality.
-export const shrinkTo = (type: DocType) =>
-  type === "photo" ? { px: 600, quality: 0.7 } : { px: 1400, quality: 0.6 }; // small print must stay readable
 
 // No longer asked for, but files uploaded earlier still need a name.
 const OLD_DOC_TYPES: Record<string, string> = { address_permanent: "Address proof (permanent)" };

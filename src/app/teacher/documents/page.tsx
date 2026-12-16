@@ -50,9 +50,17 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/teache
     <>
       <PageTitle title="Documents" />
       <Notice sp={sp} />
-      <p className="text-[17px] leading-relaxed">
-        We need these four documents to verify you. Photos can be any size (we reduce the file size), PDFs up to 1 MB. Only you and HomeTutorsWorld admins can see them.
-      </p>
+      <section className={`${card} flex flex-col gap-3 text-[17px] leading-relaxed`}>
+        <h2 className={h2}>How to upload</h2>
+        <ol className="list-decimal space-y-1.5 pl-6">
+          <li>Tap <strong>Choose File</strong>, then take a photo or pick a photo or PDF you already have.</li>
+          <li>Check that the whole page is in the picture and the words are easy to read.</li>
+          <li>Tap <strong>Upload</strong> and wait until you see &ldquo;Saved&rdquo;. Do this for all four documents.</li>
+        </ol>
+        <p>Any file size is fine. We reduce big files for you automatically.</p>
+        <p>If your PDF needs a password to open, like some Aadhaar PDFs, please upload a photo of the document instead.</p>
+        <p className="text-muted">Only you and HomeTutorsWorld admins can see your documents.</p>
+      </section>
       <div className="grid gap-5 xl:grid-cols-2">
         {(Object.keys(DOC_TYPES) as DocType[]).map((type) => {
           const mine = files.filter((f) => docType(f.name) === type);

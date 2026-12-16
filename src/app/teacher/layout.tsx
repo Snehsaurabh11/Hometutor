@@ -10,6 +10,7 @@ const items = [
   { href: "/teacher/documents", label: "Documents" },
   { href: "/teacher/tuitions", label: "My tuitions" },
   { href: "/teacher/earnings", label: "Earnings" },
+  { href: "/teacher/messages", label: "Messages" },
 ];
 
 export default async function TeacherLayout({ children }: LayoutProps<"/teacher">) {

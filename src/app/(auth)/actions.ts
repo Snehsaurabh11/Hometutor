@@ -10,7 +10,8 @@ export type AuthState = { status: "idle" | "ok" | "error"; message: string; emai
 // Generic messages on purpose: they never say whether an email is registered.
 const MSG = {
   invalid: "Invalid email or password.",
-  locked: "Too many attempts. Try again in 12 hours or reset your password.",
+  locked: "Too many attempts. Try again in 15 minutes or reset your password.",
+  captcha: "The security check didn't finish. Please wait for it to say success, then try again.",
   failed: "Something went wrong. Please try again.",
   checkEmail: "Check your email for a link to continue.",
   reset: "If an account exists for that email, we've sent a password reset link.",
@@ -29,6 +30,8 @@ const password = z
   .regex(/[^A-Za-z0-9]/);
 
 const field = (fd: FormData, k: string) => String(fd.get(k) ?? "");
+// The answer from the CAPTCHA on the form. Supabase checks it, once CAPTCHA protection is on there.
+const captcha = (fd: FormData) => ({ captchaToken: field(fd, "cf-turnstile-response").slice(0, 2048) || undefined });
 
 export async function signIn(_prev: AuthState, fd: FormData): Promise<AuthState> {
   const parsed = z.object({ email, password: z.string().min(1).max(72) }).safeParse({
@@ -44,15 +47,21 @@ export async function signIn(_prev: AuthState, fd: FormData): Promise<AuthState>
   if (lockErr) return { status: "error", message: MSG.failed, email: typedEmail };
   if (locked) return { status: "error", message: MSG.locked, email: typedEmail };
 
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { error } = await supabase.auth.signInWithPassword({ ...parsed.data, options: captcha(fd) });
   if (error) {
     if (error.code === "invalid_credentials") {
-      const { data: nowLocked } = await supabase.rpc("record_login_failure", { p_email: parsed.data.email });
+      // The key proves the call comes from this server: without it, anyone could lock anyone's account.
+      const { data: nowLocked, error: countErr } = await supabase.rpc("record_login_failure", {
+        p_email: parsed.data.email,
+        p_key: process.env.LOGIN_LOCK_KEY ?? "",
+      });
+      if (countErr) console.error("login failure not counted:", countErr.code);
       return { status: "error", message: nowLocked ? MSG.locked : MSG.invalid, email: typedEmail };
     }
     if (error.code === "email_not_confirmed") {
       return { status: "error", message: "Please confirm your email first, using the link we sent you.", email: typedEmail };
     }
+    if (error.code === "captcha_failed") return { status: "error", message: MSG.captcha, email: typedEmail };
     console.error("signIn failed:", error.code ?? error.status);
     return { status: "error", message: MSG.failed, email: typedEmail };
   }
@@ -96,6 +105,7 @@ export async function signUp(_prev: AuthState, fd: FormData): Promise<AuthState>
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
+      ...captcha(fd),
       emailRedirectTo: `${siteUrl()}/auth/callback`,
       data: { full_name: parsed.data.fullName, role: parsed.data.role },
     },
@@ -109,6 +119,7 @@ export async function signUp(_prev: AuthState, fd: FormData): Promise<AuthState>
     if (error.code === "email_address_invalid") {
       return { status: "error", message: "Please use a real email address you can open.", email: typedEmail };
     }
+    if (error.code === "captcha_failed") return { status: "error", message: MSG.captcha, email: typedEmail };
     console.error("signUp failed:", error.code ?? error.status);
     return { status: "error", message: MSG.failed, email: typedEmail };
   }
@@ -122,8 +133,10 @@ export async function requestPasswordReset(_prev: AuthState, fd: FormData): Prom
 
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data, {
+    ...captcha(fd),
     redirectTo: `${siteUrl()}/auth/callback?next=/reset-password`,
   });
+  if (error?.code === "captcha_failed") return { status: "error", message: MSG.captcha };
   if (error && error.status !== 429) console.error("reset failed:", error.code ?? error.status);
   return { status: "ok", message: MSG.reset };
 }

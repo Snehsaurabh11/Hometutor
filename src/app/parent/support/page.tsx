@@ -1,5 +1,5 @@
 import { raiseTicket } from "@/app/parent/actions";
-import { Badge, btn, card, Empty, input, Notice, PageTitle } from "@/components/admin/ui";
+import { Badge, btn, card, Empty, h2, input, Notice, PageTitle } from "@/components/admin/ui";
 import { formatDate } from "@/lib/admin";
 import { requireRole } from "@/lib/auth";
 import { site } from "@/lib/site";
@@ -23,28 +23,28 @@ export default async function SupportPage({ searchParams }: PageProps<"/parent/s
       <PageTitle title="Help" />
       <Notice sp={sp} />
       <form action={raiseTicket} className={`${card} grid gap-4 sm:grid-cols-2`}>
-        <p className="text-sm text-muted sm:col-span-2">
+        <p className="text-[17px] text-muted sm:col-span-2">
           Tell us what&apos;s wrong and we&apos;ll call you. Replacements are free in the first week. Urgent? Call or WhatsApp{" "}
           <a href={`tel:${site.phone}`} className="font-semibold text-primary">{site.phoneDisplay}</a>.
         </p>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">What do you need?
+        <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold">What do you need?
           <select name="kind" defaultValue={preKind} className={input}>
             {Object.entries(kinds).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">Which tuition?
+        <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold">Which tuition?
           <select name="tuition_id" defaultValue={preTuition} className={input}>
             <option value="">Not about a tuition</option>
             {(tuitions ?? []).map((t) => <option key={t.id} value={t.id}>{t.student_label}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold sm:col-span-2">Message
-          <textarea name="message" required minLength={5} maxLength={1000} rows={4} className={`${input} h-auto py-2`} />
+        <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold sm:col-span-2">Message
+          <textarea name="message" required minLength={5} maxLength={1000} rows={4} className={`${input} h-auto py-3`} />
         </label>
         <div><button type="submit" className={btn}>Send</button></div>
       </form>
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Your messages</h2>
+        <h2 className={h2}>Your messages</h2>
         {!tickets?.length ? (
           <Empty>No messages yet.</Empty>
         ) : (
@@ -55,7 +55,7 @@ export default async function SupportPage({ searchParams }: PageProps<"/parent/s
                   <span className="font-semibold">{kinds[t.kind as keyof typeof kinds]} · {formatDate(t.created_at)}</span>
                   {t.status === "open" ? <Badge tone="amber">We&apos;re on it</Badge> : <Badge tone="green">Resolved</Badge>}
                 </div>
-                <p className="text-sm text-muted">{t.message}</p>
+                <p className="text-[17px] text-muted">{t.message}</p>
               </li>
             ))}
           </ul>

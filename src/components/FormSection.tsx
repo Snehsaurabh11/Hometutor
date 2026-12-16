@@ -1,10 +1,9 @@
-import { btn, card } from "@/components/admin/ui";
+import { btn, card, h2, input } from "@/components/admin/ui";
 
 // Shared look for the parent and tutor forms.
-export const label = "flex min-w-0 flex-col gap-2 text-sm font-semibold";
-export const hint = "text-xs font-normal leading-relaxed text-muted";
-export const field =
-  "h-12 w-full rounded-xl border border-line-strong bg-white px-4 text-[15px] font-normal outline-none transition placeholder:text-muted/70 hover:border-primary/40 focus:border-primary focus:ring-4 focus:ring-primary/10";
+export { label } from "@/components/admin/ui";
+export const hint = "text-[15px] font-normal leading-snug text-muted";
+export const field = `${input} w-full placeholder:text-muted/80 aria-invalid:border-[#C22A17] aria-invalid:bg-[#FFF6F4]`;
 
 // Line icons, 24 × 24.
 const icons = {
@@ -17,17 +16,17 @@ const icons = {
 
 export function FormSection({ icon, title, text, children }: { icon: keyof typeof icons; title: string; text: string; children: React.ReactNode }) {
   return (
-    <section className={`${card} flex flex-col gap-6 sm:p-8`}>
-      <div className="flex items-center gap-4 border-b border-line pb-5">
-        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lavender text-primary">
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={icons[icon]} /></svg>
+    <section className={`${card} flex flex-col gap-5 sm:gap-7`}>
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-night sm:h-14 sm:w-14">
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={icons[icon]} /></svg>
         </span>
-        <div>
-          <h2 className="text-xl font-bold">{title}</h2>
-          <p className="text-sm text-muted">{text}</p>
+        <div className="min-w-0">
+          <h2 className={h2}>{title}</h2>
+          <p className="text-base leading-snug text-muted">{text}</p>
         </div>
       </div>
-      <div className="grid items-start gap-x-5 gap-y-6 sm:grid-cols-2">{children}</div>
+      <div className="grid items-start gap-x-6 gap-y-5 sm:grid-cols-2 sm:gap-y-6">{children}</div>
     </section>
   );
 }
@@ -35,11 +34,11 @@ export function FormSection({ icon, title, text, children }: { icon: keyof typeo
 // A radio button or checkbox shown as a card that lights up when chosen.
 export function Choice({ title, text, ...props }: { title: string; text: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-2xl border border-line-strong p-4 transition hover:border-primary/40 has-checked:border-primary has-checked:bg-lavender has-focus-visible:ring-4 has-focus-visible:ring-primary/20">
-      <input {...props} className="mt-0.5 h-5 w-5 shrink-0 accent-primary outline-none" />
+    <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-[14px] border-2 border-line-strong p-4 transition hover:border-primary has-checked:border-primary has-checked:bg-lavender has-focus-visible:ring-4 has-focus-visible:ring-primary/20">
+      <input {...props} className="mt-0.5 h-6 w-6 shrink-0 accent-primary outline-none" />
       <span className="flex flex-col gap-0.5">
-        <span className="text-sm font-semibold">{title}</span>
-        <span className="text-xs text-muted">{text}</span>
+        <span className="text-[17px] font-bold leading-snug">{title}</span>
+        <span className="text-[15px] leading-snug text-muted">{text}</span>
       </span>
     </label>
   );
@@ -48,11 +47,11 @@ export function Choice({ title, text, ...props }: { title: string; text: string 
 // Stays at the bottom of the screen, so the button and any message are always in view.
 export function SubmitBar({ message, ok, pending, idle, busy }: { message: string; ok?: boolean; pending: boolean; idle: string; busy: string }) {
   return (
-    <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white/95 p-3 shadow-lg sm:pl-5 shadow-night/10 backdrop-blur">
-      <p role={message && !ok ? "alert" : "status"} className={`min-w-0 flex-[1_1_240px] text-sm font-semibold ${message ? (ok ? "text-success" : "text-[#B42318]") : "hidden text-muted sm:block"}`}>
+    <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border-2 border-night bg-white p-3 shadow-[0_12px_28px_rgb(43_15_71/0.22)] sm:pl-5">
+      <p role={message && !ok ? "alert" : "status"} className={`min-w-0 flex-[1_1_260px] text-base font-bold leading-snug ${message ? (ok ? "text-success" : "text-[#A32015]") : "hidden text-muted sm:block"}`}>
         {message || "Check your details, then press the button."}
       </p>
-      <button type="submit" disabled={pending} className={`${btn} h-12 w-full px-7 disabled:opacity-60 sm:w-auto`}>{pending ? busy : idle}</button>
+      <button type="submit" disabled={pending} className={`${btn} w-full disabled:opacity-60 sm:w-auto`}>{pending ? busy : idle}</button>
     </div>
   );
 }

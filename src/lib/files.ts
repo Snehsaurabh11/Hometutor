@@ -4,12 +4,17 @@ export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // keep in step with the tutor-
 
 export const DOC_TYPES = {
   id_proof: "ID proof",
-  address_current: "Address proof (current)",
-  address_permanent: "Address proof (permanent)",
-  photo: "Photograph",
-  marksheets: "Marksheets / certificates (class 10 to highest degree)",
+  marksheets: "Marksheet or certificate",
 } as const;
 export type DocType = keyof typeof DOC_TYPES;
+
+// No longer asked for, but files uploaded earlier still need a name.
+const OLD_DOC_TYPES: Record<string, string> = { address_current: "Address proof (current)", address_permanent: "Address proof (permanent)", photo: "Photograph" };
+
+// "id_proof-1712345678901.pdf" → "id_proof"
+export const docType = (fileName: string) => fileName.replace(/-\d+\.\w+$/, "");
+export const docLabel = (fileName: string) => ({ ...OLD_DOC_TYPES, ...DOC_TYPES })[docType(fileName)] ?? "File";
+export const hasAllDocs = (fileNames: string[]) => Object.keys(DOC_TYPES).every((t) => fileNames.some((f) => docType(f) === t));
 
 type Kind = { mime: string; ext: string };
 

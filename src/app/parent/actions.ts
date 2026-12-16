@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
+import { ALREADY_SUBMITTED } from "@/lib/labels";
 import { notifyAdmin } from "@/lib/notify";
 import { cleanMobile } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
@@ -55,6 +56,7 @@ export async function createRequest(_prev: ParentRequestState, fd: FormData): Pr
   const { user, db } = await parentDb();
   const { error } = await db.from("tutor_requests").insert({ ...p.data, parent_id: user.id });
   if (error) {
+    if (error.hint === "already submitted") return { message: ALREADY_SUBMITTED, values };
     if (error.message === "too many requests") {
       return { message: "We already have several requests from this number today. Please call or WhatsApp us, or try again tomorrow.", values };
     }

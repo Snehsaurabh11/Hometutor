@@ -1,3 +1,8 @@
+import { site } from "./site";
+
+// Shown when the database refuses a repeated request, or a 4th open one from the same number (0012).
+export const ALREADY_SUBMITTED = `Your request is already submitted, and we'll call you soon. To change or add something, call or WhatsApp us on ${site.phoneDisplay}.`;
+
 export const requestStatus = {
   new: { label: "New", tone: "amber" },
   contacted: { label: "Contacted", tone: "violet" },
@@ -14,6 +19,8 @@ export const tutorStatus = {
   blocked: { label: "Blocked", tone: "red" },
   cancelled: { label: "Registration cancelled", tone: "grey" },
 } as const;
+
+export const ticketKind = { replacement: "Replacement request", complaint: "Complaint", other: "Other" } as const;
 
 export const tuitionStatus = {
   active: { label: "Active", tone: "green" },

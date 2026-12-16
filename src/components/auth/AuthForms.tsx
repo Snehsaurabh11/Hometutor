@@ -9,22 +9,23 @@ import {
   updatePassword,
   type AuthState,
 } from "@/app/(auth)/actions";
+import { Captcha } from "@/components/auth/Captcha";
 
 const initial: AuthState = { status: "idle", message: "" };
 
 const input =
-  "h-12 w-full rounded-xl border border-line-strong bg-white px-3.5 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20";
-const label = "flex flex-col gap-1.5 text-sm font-semibold";
+  "h-[52px] w-full rounded-[10px] border-2 border-[#8A63B0] bg-white px-3.5 text-[17px] font-normal outline-none transition hover:border-primary/50 focus:border-primary focus:ring-2 focus:ring-primary/20";
+const label = "flex flex-col gap-1.5 text-base font-semibold";
 const submit =
-  "h-12 w-full rounded-full bg-primary font-bold text-white transition hover:bg-primary-hover disabled:opacity-60";
+  "pop h-[54px] w-full rounded-xl bg-primary text-lg font-extrabold text-white hover:bg-primary-hover disabled:opacity-60";
 
 function Message({ state }: { state: AuthState }) {
   if (state.status === "idle") return null;
   return (
     <p
       role={state.status === "error" ? "alert" : "status"}
-      className={`rounded-xl px-4 py-3 text-sm font-semibold ${
-        state.status === "error" ? "bg-[#FEF3F2] text-[#B42318]" : "bg-[#ECFDF3] text-success"
+      className={`rounded-xl px-4 py-3 text-base font-bold ${
+        state.status === "error" ? "bg-[#FDE7E4] text-[#A32015]" : "bg-[#DDF5E7] text-[#14603A]"
       }`}
     >
       {state.message}
@@ -48,8 +49,9 @@ export function LoginForm({ next }: { next: string }) {
         </span>
         <input name="password" type="password" required autoComplete="current-password" maxLength={72} className={input} />
       </label>
+      <Captcha action="login" attempt={state} />
       <Message state={state} />
-      <button type="submit" disabled={pending} className={submit}>{pending ? "Signing in…" : "Log in"}</button>
+      <button type="submit" disabled={pending} className={submit}>{pending ? "Signing in…" : "Sign in"}</button>
     </form>
   );
 }
@@ -62,12 +64,12 @@ export function SignupForm({ initialRole }: { initialRole: "parent" | "teacher" 
 
   return (
     <form action={action} className="flex flex-col gap-4" key={state.email ?? ""}>
-      <fieldset className="grid grid-cols-2 gap-2 rounded-full bg-lavender p-1">
+      <fieldset className="grid grid-cols-2 gap-2 rounded-xl bg-lavender p-1">
         <legend className="sr-only">I am a</legend>
         {(["parent", "teacher"] as const).map((r) => (
           <label
             key={r}
-            className={`cursor-pointer rounded-full py-2.5 text-center text-sm font-semibold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
+            className={`cursor-pointer rounded-lg py-3 text-center text-base font-bold transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
               role === r ? "bg-white text-primary shadow-sm" : "text-muted"
             }`}
           >
@@ -87,10 +89,10 @@ export function SignupForm({ initialRole }: { initialRole: "parent" | "teacher" 
       <label className={label}>
         Password
         <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" aria-describedby="pw-hint" className={input} />
-        <span id="pw-hint" className="text-xs font-normal text-muted">8 to 72 characters, with a lowercase letter, a capital letter, a number and a symbol.</span>
+        <span id="pw-hint" className="text-[15px] font-normal leading-snug text-muted">8 to 72 characters, with a lowercase letter, a capital letter, a number and a symbol.</span>
       </label>
-      <label className="flex items-start gap-2.5 text-sm">
-        <input type="checkbox" name="terms" required className="mt-0.5 h-5 w-5 accent-primary" />
+      <label className="flex items-start gap-2.5 text-base">
+        <input type="checkbox" name="terms" required className="mt-0.5 h-6 w-6 shrink-0 accent-primary" />
         <span>
           I agree to the{" "}
           {role === "teacher" ? (
@@ -101,6 +103,7 @@ export function SignupForm({ initialRole }: { initialRole: "parent" | "teacher" 
           and <Link href="/privacy" className="font-semibold text-primary hover:underline">privacy policy</Link>.
         </span>
       </label>
+      <Captcha action="signup" attempt={state} />
       <Message state={state} />
       <button type="submit" disabled={pending} className={submit}>{pending ? "Creating account…" : "Create account"}</button>
     </form>
@@ -116,6 +119,7 @@ export function ForgotPasswordForm() {
         Email
         <input name="email" type="email" required autoComplete="email" maxLength={254} className={input} />
       </label>
+      <Captcha action="reset" attempt={state} />
       <Message state={state} />
       <button type="submit" disabled={pending} className={submit}>{pending ? "Sending…" : "Send reset link"}</button>
     </form>

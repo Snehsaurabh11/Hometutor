@@ -6,7 +6,7 @@ export function GoogleButton({ next = "/dashboard" }: { next?: string }) {
       <input type="hidden" name="next" value={next} />
       <button
         type="submit"
-        className="flex h-12 w-full items-center justify-center gap-3 rounded-full border border-line-strong bg-white font-semibold transition hover:bg-lavender"
+        className="pop flex h-[54px] w-full items-center justify-center gap-3 rounded-xl border-2 border-night bg-white text-lg font-bold hover:bg-lavender"
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5">
           <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z" />

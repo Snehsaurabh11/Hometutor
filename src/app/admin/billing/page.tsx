@@ -1,16 +1,19 @@
 import { togglePaid } from "@/app/admin/actions";
-import { Badge, Empty, Notice, PageTitle, TabLink, TableWrap, td, th } from "@/components/admin/ui";
+import { Badge, btnGhost, Empty, Notice, PageTitle, Table, TabLink, Tabs, Td, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, one } from "@/lib/admin";
 import { inr } from "@/lib/billing";
 
+type Person = { full_name: string | null; email: string | null };
+type Tuition = { student_label: string; tutor: Person | Person[] | null };
+
 function PaidButton({ id, side, paidOn }: { id: number; side: "parent" | "tutor"; paidOn: string | null }) {
   return (
-    <form action={togglePaid} className="flex flex-col items-start gap-1">
+    <form action={togglePaid} className="flex flex-col items-start gap-2">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="side" value={side} />
       <input type="hidden" name="paid" value={paidOn ? "yes" : "no"} />
       {paidOn ? <Badge tone="green">Paid {formatDate(paidOn)}</Badge> : <Badge tone="amber">Due</Badge>}
-      <button type="submit" className="text-xs font-semibold text-primary hover:underline">{paidOn ? "Undo" : "Mark paid today"}</button>
+      <button type="submit" className={paidOn ? `${textLink} py-1 text-base` : btnGhost}>{paidOn ? "Undo" : "Mark paid"}</button>
     </form>
   );
 }
@@ -33,43 +36,35 @@ export default async function BillingPage({ searchParams }: PageProps<"/admin/bi
     <>
       <PageTitle title="Billing" />
       <Notice sp={sp} />
-      <p className="text-sm text-muted">
+      <p className="text-[17px] text-muted">
         Parents pay HomeTutorsWorld: month 1 after 3 classes, then on the 1st or 2nd. Tutors are paid within a week after each month, minus the service charge.
       </p>
-      <div className="flex flex-wrap gap-2">
+      <Tabs>
         <TabLink href="/admin/billing" active={view === "all"}>All</TabLink>
         <TabLink href="/admin/billing?view=parent" active={view === "parent"}>To collect from parents</TabLink>
         <TabLink href="/admin/billing?view=tutor" active={view === "tutor"}>To pay tutors</TabLink>
-      </div>
+      </Tabs>
       {!rows?.length ? (
         <Empty>Nothing here. Add a month&apos;s bill from Tuitions.</Empty>
       ) : (
-        <TableWrap>
-          <thead className="border-b border-line bg-paper">
-            <tr>
-              <th className={th}>Tuition</th><th className={th}>Period</th><th className={th}>Fee</th><th className={th}>Service charge</th>
-              <th className={th}>Fine</th><th className={th}>Tutor gets</th><th className={th}>Parent</th><th className={th}>Tutor</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => {
-              const tuitionRow = one(r.tuition as { student_label: string; tutor: unknown } | { student_label: string; tutor: unknown }[] | null);
-              const tuition = tuitionRow ? { student_label: tuitionRow.student_label, tutor: one(tuitionRow.tutor as { full_name: string | null; email: string | null } | null) } : null;
-              return (
-                <tr key={r.id} className="border-b border-line last:border-0">
-                  <td className={td}><span className="font-semibold">{tuition?.student_label ?? "—"}</span><br /><span className="text-muted">{tuition?.tutor?.full_name ?? tuition?.tutor?.email}</span></td>
-                  <td className={td}>{r.period_label}<br /><span className="text-muted">month {r.month_number}</span></td>
-                  <td className={td}>{inr(r.fee)}</td>
-                  <td className={td}>{inr(r.service_charge)}<br /><span className="text-muted">{Number(r.service_pct)}%</span></td>
-                  <td className={td}>{r.fine ? inr(r.fine) : "—"}</td>
-                  <td className={`${td} font-semibold`}>{inr(r.tutor_payout)}</td>
-                  <td className={td}><PaidButton id={r.id} side="parent" paidOn={r.parent_paid_on} /></td>
-                  <td className={td}><PaidButton id={r.id} side="tutor" paidOn={r.tutor_paid_on} /></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </TableWrap>
+        <Table head={["Tuition", "Period", "Fee", "Service charge", "Fine", "Tutor gets", "Parent paid", "Tutor paid"]}>
+          {rows.map((r) => {
+            const tuition = one(r.tuition as Tuition | Tuition[] | null);
+            const tutor = one(tuition?.tutor);
+            return (
+              <tr key={r.id}>
+                <Td head="Tuition"><strong>{tuition?.student_label ?? "Tuition"}</strong><br /><span className="text-muted">{tutor?.full_name ?? tutor?.email}</span></Td>
+                <Td head="Period">{r.period_label}<br /><span className="text-muted">month {r.month_number}</span></Td>
+                <Td head="Fee">{inr(r.fee)}</Td>
+                <Td head="Service charge">{inr(r.service_charge)} <span className="text-muted">({Number(r.service_pct)}%)</span></Td>
+                <Td head="Fine">{r.fine ? inr(r.fine) : "None"}</Td>
+                <Td head="Tutor gets"><strong>{inr(r.tutor_payout)}</strong></Td>
+                <Td head="Parent paid"><PaidButton id={r.id} side="parent" paidOn={r.parent_paid_on} /></Td>
+                <Td head="Tutor paid"><PaidButton id={r.id} side="tutor" paidOn={r.tutor_paid_on} /></Td>
+              </tr>
+            );
+          })}
+        </Table>
       )}
     </>
   );

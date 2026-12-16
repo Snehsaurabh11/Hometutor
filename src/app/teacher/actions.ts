@@ -7,8 +7,8 @@ import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { DOC_TYPES, MAX_UPLOAD_BYTES, sniffFileType } from "@/lib/files";
 import { notifyAdmin } from "@/lib/notify";
-import { cleanMobile } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
+import { checkTutorProfile, PROFILE_FIELDS, type ProfileErrors, type ProfileField } from "@/lib/tutorProfile";
 
 async function teacherDb() {
   const user = await requireRole("teacher");
@@ -16,15 +16,6 @@ async function teacherDb() {
 }
 
 const get = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
-const optText = (max: number) => z.string().max(max).transform((v) => v || null);
-const optInt = (min: number, max: number) =>
-  z.union([z.literal(""), z.coerce.number().int().min(min).max(max)]).transform((v) => (v === "" ? null : v));
-const optMatch = (re: RegExp) => z.union([z.literal(""), z.string().regex(re)]).transform((v) => v || null);
-const optMobile = z
-  .string()
-  .transform((v) => v && (cleanMobile(v) ?? "invalid"))
-  .pipe(optMatch(/^\d{10}$/));
-
 function fail(path: string, code = "1"): never {
   redirect(`${path}?error=${code}`);
 }
@@ -33,69 +24,47 @@ function done(path: string): never {
   redirect(`${path}?saved=1`);
 }
 
-const PROFILE_FIELDS = ["full_name", "phone", "gender", "qualification", "experience_years", "subjects", "classes", "areas", "availability",
-  "expected_fee", "reference_name", "reference_phone", "upi_id", "bank_account_name", "bank_account_number", "bank_ifsc"] as const;
 // Echoed back so the form keeps what the tutor typed.
-export type TutorProfileValues = Partial<Record<(typeof PROFILE_FIELDS)[number], string | number | null>> & { teaches_home?: boolean; teaches_online?: boolean };
-export type TutorProfileState = { status: "idle" | "ok" | "error"; message: string; values?: TutorProfileValues };
-
-const MOBILE_HELP = "a 10-digit Indian mobile number that starts with 6, 7, 8 or 9";
-const PROFILE_ERRORS: Record<string, string> = {
-  full_name: "Please enter your full name.",
-  phone: `Your mobile number should be ${MOBILE_HELP}.`,
-  experience_years: "Years of teaching experience should be a whole number from 0 to 60.",
-  expected_fee: "Expected fee should be a whole number in rupees.",
-  reference_phone: `The reference's mobile number should be ${MOBILE_HELP}.`,
-  upi_id: "The UPI ID should look like name@okaxis. A phone number alone is not a UPI ID.",
-  bank_account_number: "The bank account number should be 9 to 18 digits.",
-  bank_ifsc: "The IFSC should be 11 characters, like SBIN0001234 (the fifth is a zero).",
-};
+export type TutorProfileValues = Partial<Record<ProfileField, string | number | null>> & { teaches_home?: boolean; teaches_online?: boolean };
+export type TutorProfileState = { status: "idle" | "ok" | "error"; message: string; values?: TutorProfileValues; errors?: ProfileErrors };
 
 export async function saveProfile(_prev: TutorProfileState, fd: FormData): Promise<TutorProfileState> {
-  const values = {
-    ...Object.fromEntries(PROFILE_FIELDS.map((k) => [k, get(fd, k).slice(0, 400)])),
-    teaches_home: fd.get("teaches_home") === "on",
-    teaches_online: fd.get("teaches_online") === "on",
-  };
-  const p = z
-    .object({
-      full_name: z.string().min(2).max(80),
-      phone: optMobile,
-      gender: z.union([z.literal(""), z.enum(["female", "male", "other"])]).transform((v) => v || null),
-      qualification: optText(200),
-      experience_years: optInt(0, 60),
-      subjects: optText(300),
-      classes: optText(200),
-      areas: optText(300),
-      teaches_home: z.boolean(),
-      teaches_online: z.boolean(),
-      availability: optText(200),
-      expected_fee: optInt(0, 1000000),
-      reference_name: optText(80),
-      reference_phone: optMobile,
-      upi_id: optMatch(/^[A-Za-z0-9._-]{2,255}@[A-Za-z]{2,64}$/),
-      bank_account_name: optText(100),
-      bank_account_number: z.string().transform((v) => v.replace(/[\s-]/g, "")).pipe(optMatch(/^\d{9,18}$/)),
-      bank_ifsc: z.string().toUpperCase().pipe(optMatch(/^[A-Z]{4}0[A-Z0-9]{6}$/)),
-    })
-    .safeParse(values);
-  if (!p.success) {
-    return { status: "error", message: PROFILE_ERRORS[String(p.error.issues[0].path[0])] ?? "Please check your details and try again.", values };
-  }
+  const typed = Object.fromEntries(PROFILE_FIELDS.map((k) => [k, get(fd, k).slice(0, 400)])) as Record<ProfileField, string>;
+  const teaches = { teaches_home: fd.get("teaches_home") === "on", teaches_online: fd.get("teaches_online") === "on" };
+  const values = { ...typed, ...teaches };
+  const { save, errors } = checkTutorProfile(typed);
+  const { full_name, phone, ...tutor } = save;
+  // Only fields that passed: undefined ones are dropped, so their saved values stay.
+  const person = { ...(full_name !== undefined && { full_name }), ...(phone !== undefined && { phone }) };
 
   const { user, db } = await teacherDb();
-  const { full_name, phone, ...tutor } = p.data;
   const [a, b] = await Promise.all([
-    db.from("profiles").update({ full_name, phone }).eq("id", user.id),
+    Object.keys(person).length ? db.from("profiles").update(person).eq("id", user.id) : { error: null },
     // tutor_id is left out: the database fills it in, and tutors may not update it, so sending it makes every save fail.
-    db.from("tutor_profiles").upsert({ ...tutor, updated_at: new Date().toISOString() }, { onConflict: "tutor_id" }),
+    db.from("tutor_profiles").upsert({ ...tutor, ...teaches, updated_at: new Date().toISOString() }, { onConflict: "tutor_id" }),
   ]);
   if (a.error || b.error) {
     console.error("saveProfile failed:", a.error?.code ?? b.error?.code);
-    return { status: "error", message: "Something went wrong on our side and not everything was saved. Please try again, or call or WhatsApp us.", values };
+    return { status: "error", message: "Something went wrong on our side and not everything was saved. Please try again, or call or WhatsApp us.", values, errors };
   }
   revalidatePath("/teacher", "layout");
+  const wrong = Object.keys(errors).length;
+  if (wrong) {
+    return { status: "error", message: `Everything else is saved. Please check the ${wrong === 1 ? "field" : `${wrong} fields`} marked in red.`, values, errors };
+  }
   return { status: "ok", message: "Profile saved.", values };
+}
+
+export async function sendMessage(fd: FormData) {
+  const body = z.string().min(1).max(1000).safeParse(get(fd, "body").replace(/\r\n/g, "\n"));
+  if (!body.success) fail("/teacher/messages", "message");
+  const { user, db } = await teacherDb();
+  const { error } = await db.from("tutor_messages").insert({ tutor_id: user.id, from_admin: false, body: body.data });
+  if (error) fail("/teacher/messages", "message");
+  // The message itself stays in the dashboard: it may be private.
+  after(() => notifyAdmin({ subject: "New message from a tutor", text: `${user.name ?? user.email} sent you a message. Open their profile to read it.`, path: `/admin/tutors/${user.id}` }));
+  revalidatePath("/teacher/messages");
+  redirect("/teacher/messages");
 }
 
 export async function acceptTerms() {

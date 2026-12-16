@@ -1,52 +1,47 @@
-# HomeTutorsWorld — Design Tokens (v0.3: violet + amber)
+# HomeTutorsWorld — Design Tokens (v0.4: marigold + violet, "Ting tong")
 
-Visual design canvas: https://claude.ai/artifact/TXampYdwKNi87Qnk69M3mF (landing page and brand board).
+Visual design canvas: https://claude.ai/artifact/K9mSLw5HsPzAfDnFfSPf5M (final landing page).
 This file is the source of truth for code. The Tailwind theme and CSS variables are generated from it in phase 3.
 
 ## Logo
 - Official black-and-white "H" mark (from the Tutor T&C PDF). **Needed: a high-resolution PNG or SVG.**
-- Use it in violet `#6B2FA0` on light grounds and white on dark grounds. Next to it: the wordmark **HOMETUTORSWORLD** with the tagline **THE LEARNING ENHANCER**, letter-spaced.
+- Use it in violet `#5B2391` on light grounds and white on dark grounds. Next to it: the wordmark **HOMETUTORSWORLD** with the tagline **THE LEARNING ENHANCER**, letter-spaced.
 
-## Colour (violet + amber)
+## Colour (marigold + violet)
 
 | Token | Hex | Use |
 |---|---|---|
-| `primary` | `#6B2FA0` | brand, links, primary buttons (white text) |
-| `primary-hover` | `#4A1F72` | hover / pressed |
-| `night` | `#2A1446` | hero, footer, dark panels |
-| `night-2` | `#3E2263` | shapes on night |
-| `night-chip` | `#4A2C72` | chips on night |
-| `accent` | `#F2A93B` | amber: main call to action (always with `night` text) |
-| `lavender` | `#F4EEFB` | tinted sections, icon tiles |
-| `ink` | `#1F1A2E` | body text |
-| `muted` | `#5E5872` | secondary text (passes 4.5:1 on white) |
-| `on-night` | `#D9C8F0` | body text on night |
-| `line` | `#ECE7F3` | borders, dividers |
-| `line-strong` | `#DCD3EA` | input borders, chips |
-| `paper` | `#FCFBFE` | page background |
-| `success` | `#1E7A4C` | verified / paid |
+| `primary` | `#5B2391` | brand, links, primary buttons (white text) |
+| `primary-hover` | `#43176F` | hover / pressed |
+| `night` | `#2B0F47` | hero, footer, dark panels |
+| `night-2` | `#42205F` | shapes on night |
+| `night-chip` | `#5A3F7E` | chips on night |
+| `accent` | `#FFB31A` | amber: main call to action (always with `night` text) |
+| `lavender` | `#EFE4FA` | tinted sections, icon tiles |
+| `ink` | `#2B0F47` | body text |
+| `muted` | `#5F4F75` | secondary text (passes 4.5:1 on white) |
+| `on-night` | `#E3D5F5` | body text on night |
+| `line` | `#E6DBF3` | borders, dividers |
+| `line-strong` | `#C9B3E2` | input borders, chips |
+| `paper` | `#FBF8FE` | page background |
+| `success` | `#1F7A4D` | verified / paid |
+| `sky` / `lilac` / `coral` | `#BFE3F5` / `#D8C2EE` / `#FFB3A6` | section and card tints |
 | `live` | `#E5484D` | "LIVE" badge only |
 
 ## Type
-- **Headings:** Plus Jakarta Sans 700–800, tracking −0.02em. Sizes: display 64 (40 on mobile), section 44 (32 on mobile), card titles 26 and 22.
-- **Body:** Inter 400–600. Sizes: lead 19, body 16–17, small 14; line height 1.55–1.6.
-- **Eyebrow labels:** Inter 600–700, 13–14 px, uppercase, tracking 0.1em, primary.
+- **Bricolage Grotesque** (variable, with optical size) for everything. Headings 800, tracking -0.03em, line height about 1.
+- Sizes: hero 54 to 112, section headings 38 to 64, card titles 26 to 36, body 18 to 21 on public pages and 16 to 18 in dashboards (page titles 32 to 46).
+- Dashboard tables turn into one card per row on phones (`Table` and `Td` in `components/admin/ui.tsx`).
 
-## Shape and spacing
-- Buttons: pill-shaped (fully rounded), at least 48 px tall.
-- Cards: 20–24 px radius, 1 px `line` border, no heavy shadows. Panels: 28–32 px radius.
-- Content max width 1200 px, 24 px side padding; sections 96 px vertical (64 px on mobile).
-- Icons: 1.6 px stroke line icons (Lucide), never emoji.
-- Illustrations: soft "clay 3D" style. Rounded shapes, gentle gradients for volume, a soft ground shadow, palette colours only.
+## Shape
+- Buttons: 10 to 12 px corners, at least 44 px tall. Cards: 18 to 28 px corners. Content width 1200 px.
+- Class cards are doors: 26 px arched top, 9 px white frame, panels and a knob.
 
 ## Motion
-- **Hero, 3D objects:** a graduation cap, a stack of books and a pencil float slowly (±8 px, 5 s, staggered). On desktop they follow the mouse a little (−36 / −24 / +30 px depth, 250 ms ease). Hidden below 900 px wide.
-- **Hero match scene:** parent and child at home on the left, a verified tutor on the right, and the amber "We match" hub in the middle. Dashed lines flow parent → hub → tutor and the hub sends out pulse rings. Subject, class and area chips float above.
-- **How it works:** 3 clay-3D cards (parent → teacher → student), joined by flowing dashed arrows. They rise in one after another (24 px, 0.7 s, 150 ms stagger) as they scroll into view.
-- **Service scenes:** home tuition shows a tutor and child at the family table with a parent in the doorway; online shows a laptop class with a blinking "LIVE" badge.
-- **Sections:** fade up 24 px on entering, 0.6 s, ease-out; card groups stagger 80 ms.
-- **Hover:** cards lift 4 px with a slight CSS 3D tilt (max 6°); buttons scale to 1.03; 150–200 ms.
-- **Reduced motion:** turn everything off for users with `prefers-reduced-motion: reduce`.
+- **Front door:** opens by itself on page load (CSS, no JavaScript needed). The bell closes it and opens it again.
+- **Class doors:** open under the cursor, with the keyboard, or on tap.
+- **`pop`** (buttons): grow 4.5% with a shadow on hover, press in on click. **`lift`** (cards): rise 6 px with a shadow. **`glow`** (form and table cards): shadow only, so nothing moves while typing. All three are in `globals.css`.
+- Everything stops for people who choose reduced motion.
 
 ## Animation technology
 

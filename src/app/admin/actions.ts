@@ -153,11 +153,13 @@ export async function updateTutor(fd: FormData) {
       admin_notes: notes,
     })
     .safeParse(Object.fromEntries(["tutor_id", "status", "registration_paid_on", "failed_assignments", "admin_notes"].map((k) => [k, get(fd, k)])));
-  if (!p.success) fail("/admin/tutors");
+  const id = uuid.safeParse(get(fd, "tutor_id"));
+  const path = id.success ? `/admin/tutors/${id.data}` : "/admin/tutors";
+  if (!p.success) fail(path);
   const db = await adminDb();
   const { data: before } = await db.from("tutor_details").select("status").eq("tutor_id", p.data.tutor_id).maybeSingle();
   const { error } = await db.from("tutor_details").upsert({ ...p.data, updated_at: new Date().toISOString() });
-  if (error) fail("/admin/tutors");
+  if (error) fail(path);
   if (p.data.status === "verified" && before?.status !== "verified") {
     after(async () =>
       notify(await profileContact(db, p.data.tutor_id), {
@@ -167,7 +169,30 @@ export async function updateTutor(fd: FormData) {
       }),
     );
   }
-  done("/admin/tutors");
+  revalidatePath("/admin/tutors");
+  done(path);
+}
+
+export async function messageTutor(fd: FormData) {
+  const p = z
+    .object({ tutor_id: uuid, body: z.string().trim().min(1).max(1000) })
+    .safeParse({ tutor_id: get(fd, "tutor_id"), body: get(fd, "body").replace(/\r\n/g, "\n") });
+  const id = uuid.safeParse(get(fd, "tutor_id"));
+  const path = id.success ? `/admin/tutors/${id.data}` : "/admin/tutors";
+  if (!p.success) fail(path, "message");
+  const db = await adminDb();
+  const { error } = await db.from("tutor_messages").insert({ ...p.data, from_admin: true });
+  if (error) fail(path, "message");
+  after(async () =>
+    notify(await profileContact(db, p.data.tutor_id), {
+      subject: "New message from HomeTutorsWorld",
+      text: "You have a new message from HomeTutorsWorld. Please sign in to read it and reply.",
+      path: "/teacher/messages",
+    }),
+  );
+  revalidatePath("/admin/tutors");
+  revalidatePath(path);
+  redirect(`${path}#messages`);
 }
 
 export async function setTuitionStatus(fd: FormData) {

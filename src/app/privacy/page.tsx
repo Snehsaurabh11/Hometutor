@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ const sections = [
     title: "What we collect",
     items: [
       "Parents and students: name, phone number, email, area, the class and subjects needed, preferred timings, demo class feedback, and messages you send to support.",
-      "Tutors: name, phone number, email, gender, qualifications, experience, subjects, areas, a reference contact, bank or UPI details for payouts, and the documents you upload (ID proof, address proof, photograph and certificates).",
+      "Tutors: name, phone number, email, gender, qualifications, experience, subjects, areas, available times, expected fee, a reference contact, messages with our team, bank or UPI details for payouts, and the documents you upload (ID proof and a marksheet or certificate; some tutors also uploaded address proof and a photograph earlier).",
       "Accounts: your password is stored only in a scrambled (hashed) form that we can't read. We count failed logins to protect accounts.",
       "Fees: amounts, dates and payment status. We don't collect card details on this website.",
     ],
@@ -34,7 +34,7 @@ const sections = [
       "Our admin team can see the information needed to run the service.",
       "A tutor offered your request sees your name, area and what you need. They see your phone number only after accepting.",
       "Parents see the assigned tutor's name, qualification, experience and whether the tutor is verified. Tutor documents and payout details are visible only to that tutor and our admin team.",
-      "We use service providers to run the website and send messages: Supabase (database, login and file storage), Cloudflare (hosting), Resend (email), Meta (WhatsApp) and Google (if you choose Google sign-in). They may process data outside India.",
+      "We use service providers to run the website and send messages: Supabase (database, login and file storage), Cloudflare (hosting, and checking sign-in forms for bots), Resend (email), Meta (WhatsApp) and Google (if you choose Google sign-in). They may process data outside India.",
       "We don't sell your personal information.",
     ],
   },
@@ -54,9 +54,9 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto flex max-w-[760px] flex-col gap-6 px-6 py-12 leading-relaxed">
-      <Link href="/" className="text-sm font-semibold text-primary hover:underline">← HomeTutorsWorld</Link>
-      <h1 className="text-3xl font-extrabold md:text-4xl">Privacy Policy</h1>
+    <SiteFrame>
+      <div className="bg-accent text-night"><h1 className="mx-auto max-w-[824px] px-5 pb-7 pt-4 text-[34px] sm:px-6 font-extrabold leading-none md:pb-14 md:pt-12 md:text-[60px]">Privacy Policy</h1></div>
+      <div className="mx-auto flex max-w-[824px] flex-col gap-5 px-5 py-8 text-base leading-relaxed sm:px-6 md:gap-6 md:py-12 md:text-lg">
       <p className="text-muted">Last updated: 15 December 2026. This explains what personal information HomeTutorsWorld collects and what we do with it.</p>
       {sections.map((s) => (
         <section key={s.title} className="flex flex-col gap-3">
@@ -68,6 +68,7 @@ export default function PrivacyPage() {
         Questions or requests: <a href={`mailto:${site.email}`} className="break-all font-semibold text-primary">{site.email}</a> or{" "}
         <a href={`tel:${site.phone}`} className="font-semibold text-primary">{site.phoneDisplay}</a>.
       </p>
-    </main>
+      </div>
+    </SiteFrame>
   );
 }

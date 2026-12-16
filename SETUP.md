@@ -15,9 +15,10 @@ Then open http://localhost:3000. Login and dashboards stay switched off until st
 On supabase.com, create a new project. Region: **South Asia (Mumbai)**, which is closest to Delhi NCR. Save the database password in your password manager. The app never needs it.
 
 ### 2. Create the tables and security rules
-Go to **SQL Editor → New query**, paste all of [`supabase/migrations/0001_auth_roles_lockout.sql`](supabase/migrations/0001_auth_roles_lockout.sql), and click **Run**. Then do the same, one file at a time and in order, with [`0002_profiles_select_grant.sql`](supabase/migrations/0002_profiles_select_grant.sql) [`0003_admin_core.sql`](supabase/migrations/0003_admin_core.sql) [`0004_tutor_dashboard.sql`](supabase/migrations/0004_tutor_dashboard.sql), [`0005_parent_dashboard.sql`](supabase/migrations/0005_parent_dashboard.sql), [`0006_launch_hardening.sql`](supabase/migrations/0006_launch_hardening.sql) and [`0007_fix_upi_check.sql`](supabase/migrations/0007_fix_upi_check.sql). Together they create:
+Go to **SQL Editor → New query**, paste all of [`supabase/migrations/0001_auth_roles_lockout.sql`](supabase/migrations/0001_auth_roles_lockout.sql), and click **Run**. Then do the same, one file at a time and in order, with [`0002_profiles_select_grant.sql`](supabase/migrations/0002_profiles_select_grant.sql) [`0003_admin_core.sql`](supabase/migrations/0003_admin_core.sql) [`0004_tutor_dashboard.sql`](supabase/migrations/0004_tutor_dashboard.sql), [`0005_parent_dashboard.sql`](supabase/migrations/0005_parent_dashboard.sql), [`0006_launch_hardening.sql`](supabase/migrations/0006_launch_hardening.sql), [`0007_fix_upi_check.sql`](supabase/migrations/0007_fix_upi_check.sql), [`0008_tutor_form_and_messages.sql`](supabase/migrations/0008_tutor_form_and_messages.sql), [`0009_performance_and_safety.sql`](supabase/migrations/0009_performance_and_safety.sql) (explained in [`docs/database-audit.md`](docs/database-audit.md)), [`0010_shorter_login_lock.sql`](supabase/migrations/0010_shorter_login_lock.sql), [`0011_login_lock_key.sql`](supabase/migrations/0011_login_lock_key.sql) and [`0012_no_duplicate_requests.sql`](supabase/migrations/0012_no_duplicate_requests.sql). Together they create:
 - `profiles` with each user's role (parent, teacher, admin), protected by row-level security
-- the 5-wrong-passwords → 12-hour lock (`login_attempts`, which no user can read)
+- the 5-wrong-passwords → 15-minute lock (`login_attempts`, which no user can read)
+- messages between tutors and admins (each tutor sees only their own)
 - tutor profiles, payout details and a private `tutor-docs` storage folder for documents (each tutor sees only their own; admins see all)
 - admin data: tutor requests, tutor verification, tuitions, billing and service charge rates. Only admins can read these; anyone can submit a request from the website.
 
@@ -97,11 +98,36 @@ Do these in order.
 
 Known limit: the adapter calls its support for `src/proxy.ts` on Cloudflare experimental. It worked in local testing. After upgrading Next.js or the adapter, run `npm run preview` and check that `/admin` still sends signed-out visitors to `/login`. Each dashboard also checks the role itself, so private pages don't depend on the proxy.
 
+## Login lock key
+
+`LOGIN_LOCK_KEY` in `.env.local` proves to the database that a wrong password was counted by this website. `npm run deploy` takes it along, so Cloudflare needs no extra setting. If the key is missing or wrong, sign-in still works but wrong passwords aren't counted, and the log says "login failure not counted".
+
+To set up a new computer, copy `.env.local` privately. To make a new key:
+
+1. Put a long random value after `LOGIN_LOCK_KEY=` in `.env.local`. To make one: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+2. Run `node --env-file=.env.local -e "console.log(require('crypto').createHash('sha256').update(process.env.LOGIN_LOCK_KEY).digest('hex'))"`. This prints its fingerprint, which is not secret.
+3. In Supabase's SQL Editor, run this with the fingerprint, then deploy:
+
+```sql
+insert into public.server_keys (name, hash) values ('login_lock', 'FINGERPRINT')
+on conflict (name) do update set hash = excluded.hash;
+```
+
+## CAPTCHA (Cloudflare Turnstile)
+
+**Keep this order.** Supabase refuses every password sign-in without a CAPTCHA answer from the moment it is switched on, so the website must be sending answers first.
+
+1. **Make the keys:** Cloudflare dashboard → **Turnstile** → **Add widget**. Mode: Managed. Hostnames: `hometutorsworld.in`, `hometutorsworld.contacthometutorsworld-in.workers.dev` and `localhost`.
+2. **Site key** (public): add `NEXT_PUBLIC_TURNSTILE_SITE_KEY=...` to `.env.local`. If `.env.production.local` exists, add it there too.
+3. **Deploy** and check that the CAPTCHA shows on `/login`, `/signup` and `/forgot-password`.
+4. **Secret key:** in Supabase, open `https://supabase.com/dashboard/project/_/auth/protection`, turn on CAPTCHA protection, choose Turnstile, paste the secret key and save. Never put it in this project or in chat.
+5. Sign in on the live site straight away. If it fails, switch the protection off again in Supabase; sign-in works as before at once.
+
 ## How login security works
 - **Passwords:** Supabase Auth stores only bcrypt hashes. Passwords are never logged, emailed or sent back to the browser, and the fields are always masked.
 - **Server-side checks:** every form is validated on the server (Zod). Each dashboard checks the user's role on the server, and the database's row-level security only lets users read their own data (admins can read everyone's).
 - **Generic errors:** "Invalid email or password", the same reply whether or not an email is registered, including on sign-up and forgot-password.
-- **Lockout:** after 5 wrong passwords, the account is locked for 12 hours. A successful login or password reset clears the count. The count also restarts after 12 quiet hours.
-  - Known limit: the lockout runs in this website's login. Someone calling Supabase's login API directly is limited only by Supabase's own rate limits. On a paid Supabase plan, adding a "password verification" auth hook closes this gap.
-  - Because the lock is per email, anyone could lock an account on purpose by typing 5 wrong passwords. Forgot-password still works while an account is locked.
+- **Lockout:** after 5 wrong passwords, the account is locked for 15 minutes. A successful login or password reset clears the count. The count also restarts after 12 quiet hours.
+  - Known limit: the lockout runs in this website's login. Someone calling Supabase's login API directly is limited only by Supabase's own rate limits and, once it is on, the CAPTCHA. On a paid Supabase plan, adding a "password verification" auth hook closes this gap.
+  - Because the lock is per email, anyone could lock an account on purpose by typing 5 wrong passwords. They can only do it through the sign-in form (and its CAPTCHA, once on), because counting a wrong password needs `LOGIN_LOCK_KEY`. Google sign-in and forgot-password still works while an account is locked.
 - **Links:** after login, the app only redirects to pages on this site, so a crafted link can't send users elsewhere.

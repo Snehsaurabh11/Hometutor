@@ -2,6 +2,7 @@
 
 import { after } from "next/server";
 import { z } from "zod";
+import { ALREADY_SUBMITTED } from "@/lib/labels";
 import { notifyAdmin } from "@/lib/notify";
 import { cleanMobile } from "@/lib/phone";
 import { createClient, supabaseConfigured } from "@/lib/supabase/server";
@@ -47,6 +48,7 @@ export async function requestTutor(_prev: RequestState, formData: FormData): Pro
     area: parsed.data.area,
   });
   if (error) {
+    if (error.hint === "already submitted") return { status: "error", message: ALREADY_SUBMITTED, values };
     if (error.message === "too many requests") {
       return { status: "error", message: "We've received a lot of requests. Please call or WhatsApp us instead.", values };
     }

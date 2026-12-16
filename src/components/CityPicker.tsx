@@ -1,0 +1,79 @@
+"use client";
+
+import { useState } from "react";
+import { DetailBanner } from "@/components/DetailBanner";
+import { fillRequest } from "@/components/fillRequest";
+
+const banner = <DetailBanner href="/locations" title="Is there a tutor near you?" />;
+
+// x and y place each city on the phone map, in percent. The map is a sketch, not to scale.
+const cities = {
+  Delhi: { x: 48, y: 39, areas: "Dwarka, Rohini, Janakpuri, Saket, Mayur Vihar and many more" },
+  Noida: { x: 80, y: 47, areas: "Sector 15 to Sector 137" },
+  "Greater Noida": { x: 73, y: 73, areas: "Alpha, Beta, Gaur City and Noida Extension" },
+  Gurugram: { x: 20, y: 66, areas: "DLF phases, Sushant Lok, South City and Sohna Road" },
+  Ghaziabad: { x: 76, y: 16, areas: "Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension" },
+  Faridabad: { x: 40, y: 88, areas: "NIT, Ballabhgarh and Greater Faridabad" },
+};
+type City = keyof typeof cities;
+const names = Object.keys(cities) as City[];
+
+export function CityPicker() {
+  const [city, setCity] = useState<City>("Delhi");
+  const pick = (c: City) => {
+    setCity(c);
+    fillRequest("area", c);
+  };
+  return (
+    <>
+      <div className="md:hidden">
+        <div className="relative mx-auto h-[326px] max-w-[420px]">
+          <svg aria-hidden="true" viewBox="0 0 350 326" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            <path d="M96 34c44-30 92-16 120-6 50-18 112-2 122 46 8 40-8 62 0 104 8 44-4 98-56 112-36 10-58 0-86 18-40 18-82 6-98-18-46 2-86-22-92-66-4-36 22-54 22-88 0-44 26-76 68-102z" fill="#7A45B0" />
+            {names.slice(1).map((c) => <path key={c} d={`M168 127L${cities[c].x * 3.5} ${cities[c].y * 3.26}`} stroke="#FFB31A" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" />)}
+          </svg>
+          {names.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={c === city}
+              onClick={() => pick(c)}
+              style={{ left: `${cities[c].x}%`, top: `${cities[c].y}%` }}
+              className={`absolute flex min-h-[46px] -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-xl border-[3px] border-night pl-2 pr-2.5 text-[clamp(14.5px,4.1vw,16px)] font-extrabold text-night transition-colors active:bg-accent ${c === city ? "z-10 bg-accent" : "bg-white"}`}
+            >
+              <svg aria-hidden="true" viewBox="0 0 20 24" className="h-[18px] w-[15px]"><path d="M10 23s8-8 8-14A8 8 0 0 0 2 9c0 6 8 14 8 14z" fill={c === city ? "#E5432D" : "#5B2391"} /><circle cx="10" cy="9" r="3" fill="#FFFFFF" /></svg>
+              {c}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite" className="mt-3 min-h-[108px] rounded-2xl bg-white p-4 text-night">
+          <h3 className="text-[21px] font-extrabold leading-tight">{city}</h3>
+          <p className="mt-1 text-base leading-[1.42]">{cities[city].areas}.</p>
+        </div>
+        <p className="mb-4 mt-3.5 text-base">Anywhere else, we teach live online.</p>
+        {banner}
+      </div>
+
+      <div className="flex flex-col gap-10 max-md:hidden">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {names.map((c) => (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={c === city}
+              onClick={() => pick(c)}
+              className={`pop flex min-h-[86px] items-center gap-4 rounded-[14px] px-6 py-3 text-left font-display text-[26px] font-extrabold tracking-[-0.02em] text-night ${c === city ? "bg-accent" : "bg-white"}`}
+            >
+              <span aria-hidden="true" className={`h-[34px] w-[34px] shrink-0 rounded-full border-4 border-night transition ${c === city ? "bg-night" : ""}`} />
+              {c}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+          <p aria-live="polite" className="min-h-[61px] min-w-0 max-w-[700px] flex-[1_1_420px] text-xl leading-[1.45]">In {city} we teach in {cities[city].areas}. Anywhere else, we teach live online.</p>
+          {banner}
+        </div>
+      </div>
+    </>
+  );
+}

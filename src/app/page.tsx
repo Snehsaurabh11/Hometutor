@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { CityPicker } from "@/components/CityPicker";
+import { ClassDoors } from "@/components/ClassDoors";
+import { DetailBanner } from "@/components/DetailBanner";
+import { Faqs, h2, wrap } from "@/components/DetailPage";
 import { Hero } from "@/components/Hero";
-import { Reveal } from "@/components/Reveal";
 import { RequestForm } from "@/components/RequestForm";
-import {
-  FlowArrow,
-  HomeScene,
-  OnlineScene,
-  ParentFigure,
-  StudentFigure,
-  TeacherFigure,
-} from "@/components/illustrations";
+import { Reveal } from "@/components/Reveal";
+import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -28,19 +25,17 @@ const jsonLd = JSON.stringify({
   sameAs: [site.googleReviews],
 }).replace(/</g, "\\u003c");
 
-const subjects = ["All school classes", "CBSE", "ICSE", "State boards", "Maths", "Science", "English", "Languages", "IIT-JEE", "NEET", "Competitive exams", "Hobby classes"];
-
 const steps = [
-  { who: "Parent", Figure: ParentFigure, title: "Tell us what your child needs", text: "Subject, class, area and timings, by form, call or WhatsApp." },
-  { who: "Teacher", Figure: TeacherFigure, title: "We match a verified tutor", text: "Our team picks a tutor whose ID, address and qualifications we have checked. The free demo class happens within 24 hours." },
-  { who: "Student", Figure: StudentFigure, title: "Your child starts learning", text: "Classes begin at home or online. Not the right fit? Free replacement within a week." },
+  { title: "Tell us about your child", text: "Class, subject, area and the timings that suit you.", short: "Class, subject, area and timings.", style: "bg-lavender lg:min-h-[240px]" },
+  { title: "We find the tutor", text: "Someone we have checked, who teaches that class and can reach you.", short: "Checked, and able to reach you.", style: "max-lg:ml-3.5 bg-accent lg:min-h-[305px]" },
+  { title: "Try a class, free", text: "The demo is arranged within 24 hours of the match. You decide after it.", short: "Within 24 hours of the match.", style: "max-lg:ml-7 bg-coral lg:min-h-[370px]" },
 ];
 
 const why = [
-  { title: "Verified tutors", text: "ID, address and qualifications checked before any tutor is sent to you." },
-  { title: "Free demo class", text: "Meet the tutor and see a class before you commit." },
-  { title: "Free replacement", text: "Not happy in the first week? We find you another tutor at no cost." },
-  { title: "One point of contact", text: "We manage scheduling and fees, so you deal with one team." },
+  { title: "Who are you?", text: "ID proof, seen by our team." },
+  { title: "Do you know your subject?", text: "A marksheet or certificate, checked by us." },
+  { title: "Who can vouch for you?", text: "A reference contact we can call." },
+  { title: "And if it doesn't work out?", text: "Tell us in the first week. We send another tutor free." },
 ];
 
 const faqs = [
@@ -50,32 +45,30 @@ const faqs = [
   { q: "How do I pay the fees?", a: "You pay HomeTutorsWorld directly. The first month is due after 3 classes, then on the 1st or 2nd of each month." },
 ];
 
-const eyebrow = "text-sm font-semibold uppercase tracking-[0.1em] text-primary";
-const h2 = "text-[32px] font-extrabold leading-[1.1] md:text-[44px]";
-const section = "mx-auto max-w-[1200px] px-6 py-16 md:py-24";
+// On phones the picture sits beside the text, so both rooms fit on one screen.
+const room = "lift flex min-w-0 items-center gap-4 rounded-[18px] px-4 py-[18px] md:flex-col md:items-stretch md:justify-between md:gap-6 md:rounded-[22px] md:p-[34px]";
+const art = "h-auto w-[132px] shrink-0 md:w-full";
+const short = "md:hidden";
+const long = "max-md:hidden";
 
-function Header() {
+function TableArt() {
   return (
-    <header className="relative z-50 border-b md:sticky md:top-0 border-line bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-3">
-        <a href="#" className="flex items-center gap-3" aria-label="HomeTutorsWorld home">
-          {/* shortcut: monogram stand-in until the official logo file is supplied (public/logo.svg). */}
-          <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-full bg-lavender font-display text-xl font-extrabold text-primary">H</span>
-          <span className="flex flex-col">
-            <span className="font-display text-lg font-extrabold tracking-[0.01em] text-primary md:text-xl">HOMETUTORSWORLD</span>
-            <span className="text-[11px] uppercase tracking-[0.28em] text-muted">{site.tagline}</span>
-          </span>
-        </a>
-        <nav aria-label="Main" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-medium">
-          <a href="#services" className="hidden hover:text-primary md:inline">Services</a>
-          <a href="#how" className="hidden hover:text-primary md:inline">How it works</a>
-          <a href="#tutors" className="hidden hover:text-primary md:inline">For tutors</a>
-          <a href="#faq" className="hidden hover:text-primary md:inline">FAQ</a>
-          <a href="/login" className="hover:text-primary">Log in</a>
-          <a href="#request" className="rounded-full bg-primary px-5 py-3 font-semibold text-white transition hover:bg-primary-hover">Find a Tutor</a>
-        </nav>
-      </div>
-    </header>
+    <svg aria-hidden="true" viewBox="40 0 440 190" className={art}>
+      <path d="M60 120h400v14H60zM96 134h14v56H96zM410 134h14v56h-14z" fill="#2B0F47" />
+      <circle cx="190" cy="52" r="26" fill="#8A4B2A" /><path d="M164 52c-2-44 54-44 52 0-12-12-38-14-52 0z" fill="#1E1230" /><path d="M146 120c0-58 88-58 88 0z" fill="#1F7A4D" />
+      <circle cx="336" cy="70" r="21" fill="#A9683F" /><path d="M315 70c-2-36 44-36 42 0-10-10-30-11-42 0z" fill="#1E1230" /><path d="M302 120c0-44 68-44 68 0z" fill="#E5432D" />
+      <path d="M238 118l30-8 30 8" fill="none" stroke="#FFFFFF" strokeWidth="8" /><path d="M60 20h44v60H60zM82 20v60M60 50h44" fill="#BFE3F5" stroke="#FFFFFF" strokeWidth="5" />
+    </svg>
+  );
+}
+
+function LaptopArt() {
+  return (
+    <svg aria-hidden="true" viewBox="14 0 292 190" className={art}>
+      <rect x="50" y="10" width="220" height="140" rx="14" fill="#2B0F47" /><rect x="62" y="22" width="196" height="116" rx="6" fill="#FFFFFF" />
+      <circle cx="130" cy="68" r="20" fill="#8A4B2A" /><path d="M110 68c-2-35 42-35 40 0-9-10-30-11-40 0z" fill="#1E1230" /><path d="M98 138c0-54 64-54 64 0z" fill="#5B2391" />
+      <rect x="194" y="32" width="54" height="42" rx="6" fill="#FFB31A" /><rect x="194" y="84" width="54" height="42" rx="6" fill="#BFE3F5" /><path d="M22 176l26-22h224l26 22z" fill="#2B0F47" />
+    </svg>
   );
 }
 
@@ -83,174 +76,89 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <Header />
-      <main>
+      <SiteFrame>
         <Hero />
 
-        <section id="services" className={`${section} flex flex-col gap-10`}>
-          <Reveal className="flex max-w-[640px] flex-col gap-3">
-            <span className={eyebrow}>Our services</span>
-            <h2 className={h2}>Learning at home, or live online</h2>
-          </Reveal>
-          <div className="flex flex-wrap gap-6">
-            {[
-              { Scene: HomeScene, title: "Home tuition", text: "A verified tutor teaches at your home, one to one. Long-term classes or short crash courses before exams." },
-              { Scene: OnlineScene, title: "Online and live tuition", text: "Live classes one to one or in small groups, with the same tutor checks as home tuition." },
-            ].map(({ Scene, title, text }, i) => (
-              <Reveal key={title} delay={i * 0.08} className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5 rounded-3xl border border-line bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg md:p-9">
-                <Scene />
-                <h3 className="text-[26px] font-bold">{title}</h3>
-                <p className="text-[17px] leading-relaxed text-muted">{text}</p>
-              </Reveal>
-            ))}
+        <section id="services" className="bg-white">
+          <div className={`${wrap} flex flex-col gap-5 md:gap-10`}>
+            <Reveal><h2 className={h2}>Same tutor, two kinds of room</h2></Reveal>
+            <div className="grid gap-3 md:grid-cols-[3fr_2fr] md:gap-6">
+              <article className={`${room} bg-accent`}><TableArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
+              <article className={`${room} bg-lilac`}><LaptopArt /><div><h3 className="text-[22px] font-extrabold leading-tight md:text-4xl">Any room</h3><p className="mt-1 text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal"><span className={short}>Live online, alone or in a small group.</span><span className={long}>Live online classes, one to one or in a small group, from anywhere.</span></p></div></article>
+            </div>
+            <div className="flex justify-end"><DetailBanner href="/services" title="One tutor, full attention" /></div>
           </div>
         </section>
 
-        <section id="how" className="bg-lavender">
-          <div className={`${section} flex flex-col gap-10`}>
-            <Reveal className="flex flex-col gap-3">
-              <span className={eyebrow}>How it works</span>
-              <h2 className={h2}>Three steps to the right tutor</h2>
-            </Reveal>
-            <div className="flex flex-col items-center gap-4 lg:flex-row lg:items-stretch">
-              {steps.map(({ who, Figure, title, text }, i) => (
-                <div key={who} className="contents">
-                  {i > 0 && <div className="flex items-center"><FlowArrow /></div>}
-                  <Reveal delay={i * 0.15} className="flex w-full min-w-0 flex-1 flex-col gap-3 rounded-3xl bg-white p-6">
-                    <Figure />
-                    <span className="text-[13px] font-bold uppercase tracking-[0.1em] text-primary">Step {i + 1} · {who}</span>
-                    <h3 className="text-[22px] font-bold">{title}</h3>
-                    <p className="leading-relaxed text-muted">{text}</p>
-                  </Reveal>
+        <section id="how" className="overflow-hidden bg-night text-white">
+          <div className="mx-auto max-w-[1200px] px-5 py-11 sm:px-8 md:pb-16 md:pt-24 lg:pb-0">
+            <h2 className={h2}>Three small steps</h2>
+            <ol className="mt-5 grid gap-2.5 md:mt-10 lg:grid-cols-3 lg:items-end lg:gap-[22px]">
+              {steps.map((s, i) => (
+                <li key={s.title} className={`flex items-center gap-4 rounded-2xl px-4 py-[15px] text-night transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgb(255_255_255/0.22)] lg:block lg:origin-bottom lg:rounded-[22px_22px_0_0] lg:p-7 ${s.style}`}>
+                  <span className="w-[34px] shrink-0 font-display text-[46px] font-extrabold leading-none lg:text-[58px]">{i + 1}</span>
+                  <div className="min-w-0">
+                    <h3 className="text-[19px] font-extrabold leading-[1.15] lg:mb-1.5 lg:mt-2.5 lg:text-[28px]">{s.title}</h3>
+                    <p className="mt-0.5 text-base leading-[1.42] lg:text-xl lg:leading-normal"><span className={short}>{s.short}</span><span className={long}>{s.text}</span></p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="classes" className="bg-sky">
+          <div className={`${wrap} flex flex-col gap-5 md:gap-12`}>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="min-w-0 flex-[1_1_460px]">
+                <h2 className={h2}>Knock on your child&apos;s class</h2>
+                <p className="mt-2 max-w-[520px] text-base md:mt-4 md:text-xl"><span className={short}>Tap a door to look inside.</span><span className={long}>Point at a door, or tap it, to see what our tutors teach there, at home or online.</span></p>
+              </div>
+              <div className="max-md:hidden"><DetailBanner href="/subjects" title="From first ABCs to JEE and NEET" /></div>
+            </div>
+            <ClassDoors />
+            <div className="md:hidden"><DetailBanner href="/subjects" title="All subjects and courses" /></div>
+          </div>
+        </section>
+
+        <section id="areas" className="bg-primary text-white">
+          <div className={`${wrap} flex flex-col gap-3.5 md:gap-10`}>
+            <div>
+              <h2 className={h2}><span className={short}>We ring bells all over Delhi NCR</span><span className={long}>Choose the correct city</span></h2>
+              <p className="mt-2 text-base md:hidden">Tap your city on the map.</p>
+            </div>
+            <CityPicker />
+          </div>
+        </section>
+
+        <section id="why" className="bg-lavender">
+          <div className={`${wrap} flex flex-col gap-[18px] md:gap-11`}>
+            <Reveal><h2 className={`${h2} max-w-[760px]`}>We ask tutors what you would ask</h2></Reveal>
+            <div className="grid gap-x-14 md:grid-cols-2 md:gap-y-7">
+              {why.map((w) => (
+                <div key={w.title} className="flex gap-[13px] border-t-[3px] border-primary py-3.5 transition duration-300 hover:translate-x-1.5 hover:border-accent md:border-t-[5px] md:pb-0 md:pt-4">
+                  <svg aria-hidden="true" viewBox="0 0 28 28" className="h-7 w-7 shrink-0 md:hidden"><circle cx="14" cy="14" r="14" fill="#5B2391" /><path d="M8 14.5l4 4.5 8-9" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <div className="min-w-0">
+                    <h3 className="text-[19px] font-extrabold leading-[1.15] md:text-[29px]">{w.title}</h3>
+                    <p className="mt-0.5 text-base leading-[1.42] md:mt-2 md:text-xl md:leading-normal">{w.text}</p>
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className={`${section} flex flex-wrap gap-14`}>
-          <Reveal className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-            <span className={eyebrow}>Subjects and courses</span>
-            <h2 className={h2}>Every subject, every class</h2>
-            <ul className="flex flex-wrap gap-2.5">
-              {subjects.map((s) => (
-                <li key={s} className="rounded-full border border-line-strong bg-white px-4 py-2.5 text-[15px] font-medium">{s}</li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1} className="flex min-w-0 flex-[1_1_400px] flex-col gap-5 rounded-[28px] bg-night p-8 text-white md:p-10">
-            <h3 className="text-[28px] font-bold">Areas we serve</h3>
-            <p className="leading-relaxed text-on-night">Home tutors across Delhi NCR, with more cities coming.</p>
-            <ul className="flex flex-wrap gap-2.5">
-              {site.cities.map((c) => (
-                <li key={c} className="rounded-xl bg-night-2 px-4 py-2.5 text-[15px] font-medium">{c}</li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-
-        <section className="border-y border-line bg-white">
-          <div className={`${section} flex flex-col gap-10`}>
-            <Reveal><h2 className={`${h2} max-w-[640px]`}>Why parents choose HomeTutorsWorld</h2></Reveal>
-            <div className="flex flex-wrap gap-8">
-              {why.map((w, i) => (
-                <Reveal key={w.title} delay={i * 0.08} className="flex min-w-0 flex-[1_1_230px] flex-col gap-2.5 border-t-[3px] border-accent pt-5">
-                  <h3 className="text-xl font-bold">{w.title}</h3>
-                  <p className="leading-relaxed text-muted">{w.text}</p>
-                </Reveal>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="py-2 text-[17px] font-extrabold text-primary underline md:text-xl underline-offset-[5px] transition hover:text-night">Read what parents say on Google</a>
+              <DetailBanner href="/trust" title="Trust on HomeTutorsWorld" />
             </div>
           </div>
         </section>
 
-        <section className={`${section} flex flex-col gap-6`}>
-          <Reveal className="flex flex-wrap items-end justify-between gap-5">
-            <div className="flex flex-col gap-3">
-              <span className={eyebrow}>Reviews on Google</span>
-              <h2 className={h2}>What parents say</h2>
-            </div>
-            <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline-offset-4 hover:underline">
-              See all reviews on Google
-            </a>
-          </Reveal>
-          {/* shortcut: review cards wait for real Google reviews (name, stars, text, copied word for word). */}
-        </section>
-
-        <section id="tutors" className="mx-auto max-w-[1200px] px-6 pb-16 md:pb-24">
-          <Reveal className="flex flex-wrap items-center gap-10 rounded-[32px] bg-primary p-8 text-white md:p-14">
-            <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-4">
-              <h2 className="text-[32px] font-extrabold leading-[1.1] md:text-[40px]">Teach. We handle the rest.</h2>
-              <p className="text-[17px] leading-relaxed text-[#EFE6FA]">
-                Get home and online tuitions matched to your subjects and area. We take care of finding students and
-                billing, and pay you within a week of each month ending.
-              </p>
-              <a href="/signup?role=teacher" className="self-start rounded-full bg-white px-6 py-4 font-bold text-night transition hover:scale-[1.03]">Register as a tutor</a>
-            </div>
-            <ul className="flex min-w-0 flex-[1_1_300px] flex-col gap-3">
-              {["Tuitions matched to your subjects and location", "Fees collected from parents for you", "Paid by bank transfer, Google Pay, Paytm or PhonePe"].map((t) => (
-                <li key={t} className="rounded-2xl bg-white/10 px-[18px] py-3.5">{t}</li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-
-        <section id="faq" className="bg-lavender">
-          <div className="mx-auto flex max-w-[860px] flex-col gap-8 px-6 py-16 md:py-24">
-            <Reveal><h2 className={`${h2} text-center`}>Questions parents ask</h2></Reveal>
-            <div className="flex flex-col gap-3">
-              {faqs.map((f) => (
-                <details key={f.q} className="group rounded-2xl bg-white px-6 py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">
-                    {f.q}
-                    <span aria-hidden="true" className="text-2xl text-primary transition group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-2 leading-relaxed text-muted">{f.a}</p>
-                </details>
-              ))}
-            </div>
+        <section id="questions" className="bg-accent">
+          <div className={`${wrap} grid items-start gap-x-20 gap-y-7 md:gap-y-14 lg:grid-cols-2`}>
+            <div className="flex flex-col gap-3.5 md:gap-7"><h2 className={h2}>Parents often ask</h2><Faqs items={faqs} /></div>
+            <div id="request"><RequestForm /></div>
           </div>
         </section>
-
-        <section id="request" className={`${section} flex flex-wrap gap-14`}>
-          <Reveal className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
-            <h2 className={h2}>Request a tutor</h2>
-            <p className="text-[17px] leading-relaxed text-muted">Tell us what your child needs. We&apos;ll call you back and set up a free demo class.</p>
-            <p><strong>Phone:</strong> <a href={`tel:${site.phone}`} className="text-primary">{site.phoneDisplay}</a></p>
-            <p><strong>WhatsApp:</strong> <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-primary">Chat with us</a></p>
-            <p className="break-all"><strong>Email:</strong> <a href={`mailto:${site.email}`} className="text-primary">{site.email}</a></p>
-            <p><strong>Office:</strong> {site.office}</p>
-          </Reveal>
-          <RequestForm />
-        </section>
-      </main>
-
-      <footer className="bg-night text-on-night">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 px-6 py-12 text-[15px]">
-          <div className="flex flex-col gap-1.5">
-            <span className="font-display text-lg font-extrabold text-white">HOMETUTORSWORLD</span>
-            <span>{site.tagline} · Delhi NCR</span>
-          </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-6">
-            <a href="/terms/tutors" className="hover:text-white">Tutor terms and conditions</a>
-            <a href="/privacy" className="hover:text-white">Privacy policy</a>
-            <a href="#request" className="hover:text-white">Contact</a>
-          </nav>
-          <span className="basis-full text-[13px] text-[#A893C6]">hometutorsworld.in</span>
-        </div>
-      </footer>
-
-      <a
-        href={site.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with HomeTutorsWorld on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg transition hover:scale-105"
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z" />
-          <path d="M9 9.5c.3 1.6 1.9 3.6 4 4.4l1.2-1.1 1.8.9c-.2 1-1.1 1.7-2.1 1.6C10.6 15 8.5 12.6 8.3 10c0-1 .6-1.8 1.5-2l.9 1.8z" />
-        </svg>
-      </a>
+      </SiteFrame>
     </>
   );
 }

@@ -176,7 +176,7 @@ Motion (Framer Motion + GSAP ScrollTrigger): scroll reveals, staggered cards, sm
 1. **Server-side validation on everything.** Every form and API input is checked on the server with Zod schemas, not only in the browser. The database also has row-level security, so each user can only read and change their own data, and admin actions are checked server-side by role.
 2. **Passwords are never stored or shown as plain text.** Supabase Auth stores only a **bcrypt hash** (one-way, can't be decrypted). Password fields are always masked. Passwords are never logged, emailed, or returned by any API. Login runs over HTTPS only.
 3. **Generic error messages.** Users see messages like "Invalid email or password" or "Something went wrong, please try again". They never see whether an email exists, stack traces or database errors. Details go to server logs only.
-4. **Login lockout:** after **5 failed password attempts**, that account is locked for **12 hours** ("Too many attempts. Try again later or reset your password."). Attempts are counted server-side in a table users can't access.
+4. **Login lockout:** after **5 failed password attempts**, that account is locked for **15 minutes** (changed from 12 hours in December 2026) ("Too many attempts. Try again later or reset your password."). Attempts are counted server-side in a table users can't access.
 5. **Forgot password:** a reset link by email that expires after a short time and works only once. The reply is always "If an account exists, we've sent a reset link", so nobody can check which emails are registered.
 6. **Tutor documents** are in a private storage bucket. Only that tutor and admins can open them, through short-lived links. Parents see only "verified" status plus what the admin chooses to share.
 7. Plus: secure, HTTP-only session cookies; rate limiting on login, sign-up and forms (Cloudflare); security headers (CSP, HSTS); secrets only in environment variables, never in code.
@@ -204,7 +204,7 @@ Motion (Framer Motion + GSAP ScrollTrigger): scroll reveals, staggered cards, sm
 - Contact → Delhi office, 8448622209, contacthometutorsworld.in@gmail.com, hometutorsworld.in
 - Testimonials → real Google reviews from the business listing
 - Language → English only
-- Login → email + password and Google; 5 wrong attempts = 12-hour lock; forgot password
+- Login → email + password and Google; 5 wrong attempts = 15-minute lock; forgot password
 - Database → Supabase; Hosting → Cloudflare
 - Notifications → WhatsApp and email
 - Mobile → a mobile-friendly website is enough for now

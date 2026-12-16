@@ -14,14 +14,14 @@ export default async function ParentProfile({ searchParams }: PageProps<"/parent
       <PageTitle title="Profile" />
       <Notice sp={sp} />
       <form action={saveParentProfile} className={`${card} grid gap-4 sm:grid-cols-2`}>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">Name
+        <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold">Name
           <input name="full_name" required minLength={2} maxLength={80} defaultValue={me?.full_name ?? ""} autoComplete="name" className={input} />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold">Mobile number
+        <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold">Mobile number
           <input name="phone" type="tel" inputMode="tel" maxLength={30} defaultValue={me?.phone ?? ""} autoComplete="tel" className={input} />
-          <span className="text-xs font-normal text-muted">We may send updates about your tuition to this number on WhatsApp.</span>
+          <span className="text-base font-normal text-muted">We may send updates about your tuition to this number on WhatsApp.</span>
         </label>
-        <p className="text-sm text-muted sm:col-span-2">Email: {user.email}</p>
+        <p className="text-[17px] text-muted sm:col-span-2">Email: {user.email}</p>
         <div><button type="submit" className={btn}>Save</button></div>
       </form>
     </>

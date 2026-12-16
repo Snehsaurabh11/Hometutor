@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { addBill, setTuitionStatus } from "@/app/admin/actions";
-import { Badge, btnGhost, card, Empty, input, Notice, PageTitle } from "@/components/admin/ui";
+import { Badge, btn, btnGhost, card, Detail, Empty, input, label, name, Notice, PageTitle, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, monthLabelIST, one } from "@/lib/admin";
 import { inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { tuitionStatus } from "@/lib/labels";
@@ -7,72 +8,71 @@ import { tuitionStatus } from "@/lib/labels";
 export default async function TuitionsPage({ searchParams }: PageProps<"/admin/tuitions">) {
   const sp = await searchParams;
   const db = await adminDb();
-  const [{ data: tuitions }, { data: bills }] = await Promise.all([
-    db
-      .from("tuitions")
-      .select("id, student_label, type, monthly_fee, start_date, status, leave_notice_on, leave_last_day, tutor:profiles!tuitions_tutor_id_fkey(full_name, email)")
-      .order("created_at", { ascending: false }),
-    db.from("billing_entries").select("tuition_id, month_number"),
-  ]);
-  const monthsBilled = new Map<number, number>();
-  (bills ?? []).forEach((b) => monthsBilled.set(b.tuition_id, Math.max(monthsBilled.get(b.tuition_id) ?? 0, b.month_number)));
+  // Only the latest bill of each tuition: it holds the number of months billed so far.
+  const { data: tuitions } = await db
+    .from("tuitions")
+    .select("id, tutor_id, student_label, type, monthly_fee, start_date, status, leave_notice_on, leave_last_day, tutor:profiles!tuitions_tutor_id_fkey(full_name, email), bills:billing_entries(month_number)")
+    .order("created_at", { ascending: false })
+    .order("month_number", { referencedTable: "bills", ascending: false })
+    .limit(1, { referencedTable: "bills" });
 
   return (
     <>
       <PageTitle title="Tuitions" />
       <Notice sp={sp} />
+      <p className="text-[17px]">A tutor who leaves without 5 days&apos; notice is fined 40% of the fee (T&amp;C 23). Enter it on that month&apos;s bill.</p>
       {!tuitions?.length ? (
         <Empty>No tuitions yet. Start one from a request after the demo class.</Empty>
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-5">
           {tuitions.map((t) => {
             const tutor = one(t.tutor as { full_name: string | null; email: string | null }[] | null);
-            const billed = monthsBilled.get(t.id) ?? 0;
+            const billed = t.bills[0]?.month_number ?? 0;
             const s = tuitionStatus[t.status as keyof typeof tuitionStatus];
             return (
-              <li key={t.id} className={`${card} flex flex-col gap-4`}>
+              <li key={t.id} className={`${card} flex flex-col gap-5`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="font-display text-lg font-bold">{t.student_label}</p>
-                    <p className="text-sm text-muted">
-                      {tuitionTypeLabel[t.type as TuitionType]} · {inr(t.monthly_fee)}{t.type === "home_short" ? " total" : " / month"} · tutor {tutor?.full_name ?? tutor?.email ?? "—"} · since {formatDate(t.start_date)}
-                    </p>
-                  </div>
+                  <h2 className={`${name} min-w-0 [overflow-wrap:anywhere]`}>{t.student_label}</h2>
                   <div className="flex flex-wrap gap-2">
                     <Badge tone={s.tone}>{s.label}</Badge>
                     <Badge tone="violet">{billed} month{billed === 1 ? "" : "s"} billed</Badge>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-end gap-6">
-                  {t.status === "active" && (
-                    <form action={addBill} className="flex flex-wrap items-end gap-2">
-                      <input type="hidden" name="tuition_id" value={t.id} />
-                      <label className="flex flex-col gap-1 text-sm font-semibold">Bill month {billed + 1}
-                        <input name="period_label" required minLength={3} maxLength={40} defaultValue={monthLabelIST()} className={`${input} w-32`} />
-                      </label>
-                      <label className="flex flex-col gap-1 text-sm font-semibold">Fine (₹, optional)
-                        <input name="fine" type="number" min={0} max={1000000} step={1} placeholder="0" className={`${input} w-32`} />
-                      </label>
-                      <button type="submit" className={btnGhost}>Add bill</button>
-                    </form>
-                  )}
-                  <form action={setTuitionStatus} className="flex items-end gap-2">
-                    <input type="hidden" name="id" value={t.id} />
-                    <label className="flex flex-col gap-1 text-sm font-semibold">Status
-                      <select name="status" defaultValue={t.status} className={input}>
-                        {Object.entries(tuitionStatus).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
-                      </select>
-                    </label>
-                    <button type="submit" className={btnGhost}>Update</button>
-                  </form>
-                </div>
+                <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
+                  <Detail term="Tutor">{tutor && <Link href={`/admin/tutors/${t.tutor_id}`} className={textLink}>{tutor.full_name ?? tutor.email}</Link>}</Detail>
+                  <Detail term="Type">{tuitionTypeLabel[t.type as TuitionType]}</Detail>
+                  <Detail term="Fee">{inr(t.monthly_fee)} {t.type === "home_short" ? "in total" : "per month"}</Detail>
+                  <Detail term="Started">{formatDate(t.start_date)}</Detail>
+                </dl>
                 {t.leave_notice_on && (
-                  <p className="rounded-xl bg-[#FFF6E5] px-4 py-3 text-sm font-semibold text-[#8A5300]">
+                  <p className="rounded-xl bg-[#FFE9BF] px-5 py-4 text-[17px] font-bold text-[#6B4000]">
                     Tutor gave notice on {formatDate(t.leave_notice_on)}, last class {formatDate(t.leave_last_day)}
                     {Date.parse(t.leave_last_day) - Date.parse(t.leave_notice_on) < 5 * 86400000 ? " (less than 5 days: the 40% fine may apply)." : "."} Arrange a replacement.
                   </p>
                 )}
-                <p className="text-xs text-muted">Fine: a tutor leaving without 5 days&apos; notice is fined 40% of the fee (T&amp;C 23). Enter it on that month&apos;s bill.</p>
+                <div className="grid items-start gap-4 rounded-2xl bg-lavender p-4 sm:p-5 xl:grid-cols-[3fr_2fr] xl:gap-8">
+                  {t.status === "active" && (
+                    <form action={addBill} className="flex flex-wrap items-end gap-3">
+                      <input type="hidden" name="tuition_id" value={t.id} />
+                      <label className={`${label} flex-[1_1_130px]`}>Bill month {billed + 1}
+                        <input name="period_label" required minLength={3} maxLength={40} defaultValue={monthLabelIST()} className={`${input} w-full`} />
+                      </label>
+                      <label className={`${label} flex-[1_1_130px]`}>Fine (₹, optional)
+                        <input name="fine" type="number" min={0} max={1000000} step={1} placeholder="0" className={`${input} w-full`} />
+                      </label>
+                      <button type="submit" className={`${btn} max-sm:w-full`}>Add bill</button>
+                    </form>
+                  )}
+                  <form action={setTuitionStatus} className="flex flex-wrap items-end gap-3">
+                    <input type="hidden" name="id" value={t.id} />
+                    <label className={`${label} flex-[1_1_130px]`}>Status
+                      <select name="status" defaultValue={t.status} className={`${input} w-full`}>
+                        {Object.entries(tuitionStatus).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+                      </select>
+                    </label>
+                    <button type="submit" className={`${btnGhost} min-h-[50px]`}>Update</button>
+                  </form>
+                </div>
               </li>
             );
           })}

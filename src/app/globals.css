@@ -1,23 +1,64 @@
 @import "tailwindcss";
 
-/* Tokens from DESIGN.md (violet + amber). */
+/* Tokens from DESIGN.md (marigold + violet, "Ting tong"). */
 @theme inline {
-  --color-primary: #6b2fa0;
-  --color-primary-hover: #4a1f72;
-  --color-night: #2a1446;
-  --color-night-2: #3e2263;
-  --color-night-chip: #4a2c72;
-  --color-accent: #f2a93b;
-  --color-lavender: #f4eefb;
-  --color-ink: #1f1a2e;
-  --color-muted: #5e5872;
-  --color-on-night: #d9c8f0;
-  --color-line: #ece7f3;
-  --color-line-strong: #dcd3ea;
-  --color-paper: #fcfbfe;
-  --color-success: #1e7a4c;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), sans-serif;
+  --color-primary: #5b2391;
+  --color-primary-hover: #43176f;
+  --color-night: #2b0f47;
+  --color-night-2: #42205f;
+  --color-night-chip: #5a3f7e;
+  --color-accent: #ffb31a;
+  --color-lavender: #efe4fa;
+  --color-lilac: #d8c2ee;
+  --color-sky: #bfe3f5;
+  --color-coral: #ffb3a6;
+  --color-ink: #2b0f47;
+  --color-muted: #5f4f75;
+  --color-on-night: #e3d5f5;
+  --color-line: #e6dbf3;
+  --color-line-strong: #c9b3e2;
+  --color-paper: #fbf8fe;
+  --color-success: #1f7a4d;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+}
+
+/* These use scale and translate, not transform, so they also work on elements the Motion library animates. */
+/* Buttons: grow a little with a shadow under the cursor, and press in when clicked. */
+@utility pop {
+  transition: scale 0.2s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      scale: 1.045;
+      box-shadow: 0 10px 22px rgb(43 15 71 / 0.28);
+    }
+  }
+  &:active:not(:disabled) {
+    scale: 0.97;
+    box-shadow: none;
+  }
+}
+
+/* Cards: rise with a deeper shadow under the cursor. */
+@utility lift {
+  transition: translate 0.25s cubic-bezier(0.3, 1.2, 0.5, 1), box-shadow 0.25s, border-color 0.25s;
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -6px;
+      box-shadow: 0 18px 36px rgb(43 15 71 / 0.2);
+    }
+  }
+}
+
+/* Cards that hold a form or a table: a shadow only, so nothing moves while someone is typing. */
+@utility glow {
+  transition: box-shadow 0.25s, border-color 0.25s;
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-line-strong);
+      box-shadow: 0 12px 28px rgb(43 15 71 / 0.12);
+    }
+  }
 }
 
 html {
@@ -25,8 +66,15 @@ html {
 }
 
 /* Keep anchored sections clear of the sticky header. */
-section[id] {
-  scroll-margin-top: 80px;
+section[id],
+#request {
+  scroll-margin-top: 58px;
+}
+@media (min-width: 640px) {
+  section[id],
+  #request {
+    scroll-margin-top: 76px;
+  }
 }
 
 body {
@@ -38,7 +86,44 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Dashboard tables: on phones every row is a card, with the column heading beside each value. */
+.stack-table tbody tr {
+  border-top: 2px solid var(--color-line);
+}
+@media (max-width: 767px) {
+  .stack-table table,
+  .stack-table tbody,
+  .stack-table tr {
+    display: block;
+  }
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stack-table tbody tr {
+    margin-bottom: 14px;
+    border: 2px solid var(--color-line);
+    border-radius: 18px;
+    background: #fff;
+    padding: 8px 16px;
+  }
+  .stack-table td {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .stack-table td::before {
+    content: attr(data-head);
+    color: var(--color-muted);
+  }
 }
 
 @keyframes htw-flow {
@@ -85,7 +170,99 @@ h3 {
   animation: htw-blink 1.4s ease-in-out infinite;
 }
 
+/* Front door in the hero: opens by itself on load, without waiting for JavaScript. */
+@keyframes htw-door {
+  0%,
+  22% {
+    transform: rotateY(0);
+  }
+  100% {
+    transform: rotateY(-112deg);
+  }
+}
+@keyframes htw-door-again {
+  0%,
+  100% {
+    transform: rotateY(-112deg);
+  }
+  30%,
+  52% {
+    transform: rotateY(0);
+  }
+}
+@keyframes htw-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes htw-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+.htw-door {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: htw-door 1.9s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+}
+.htw-door-again {
+  animation: htw-door-again 3s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+}
+.htw-ring {
+  animation: htw-ring 1.6s ease-out 3 both;
+}
+.htw-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: htw-sway 3.6s ease-in-out infinite;
+}
+
+/* Class doors: open under the cursor, with the keyboard, or when tapped (.is-open). */
+.class-door {
+  perspective: 900px;
+  box-shadow: 0 3px 6px rgb(43 15 71 / 0.18), 0 20px 32px rgb(43 15 71 / 0.3);
+  transition: box-shadow 0.4s;
+}
+.class-door-leaf {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.class-door.is-open .class-door-leaf,
+.class-door:focus-visible .class-door-leaf {
+  transform: rotateY(-104deg);
+}
+@media (hover: hover) {
+  .class-door:hover {
+    box-shadow: 0 4px 8px rgb(43 15 71 / 0.2), 0 28px 44px rgb(43 15 71 / 0.4);
+  }
+  .class-door:hover .class-door-leaf {
+    transform: rotateY(-104deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .htw-door,
+  .htw-door-again {
+    animation: none;
+    transform: rotateY(-112deg);
+  }
+  .htw-ring,
+  .htw-sway {
+    animation: none;
+  }
+  .class-door-leaf {
+    transition: none;
+  }
   html {
     scroll-behavior: auto;
   }

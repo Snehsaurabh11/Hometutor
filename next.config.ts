@@ -1,13 +1,16 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+// Cloudflare Turnstile, the CAPTCHA on the sign-in forms.
+const captcha = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? " https://challenges.cloudflare.com" : "";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 
 // 'unsafe-inline' scripts: Next.js needs them unless every page is rendered per request with a nonce,
 // which would make the landing page slower. Scripts from other sites are still blocked.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${captcha}`,
+  `frame-src 'self'${captcha}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,

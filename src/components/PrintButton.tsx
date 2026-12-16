@@ -2,7 +2,7 @@
 
 export function PrintButton() {
   return (
-    <button type="button" onClick={() => window.print()} className="h-10 rounded-full bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-hover">
+    <button type="button" onClick={() => window.print()} className="pop min-h-[50px] rounded-xl bg-primary px-6 text-[17px] font-extrabold text-white hover:bg-primary-hover">
       Print or save as PDF
     </button>
   );

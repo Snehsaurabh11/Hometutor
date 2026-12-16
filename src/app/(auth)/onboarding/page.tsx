@@ -12,15 +12,15 @@ export default async function OnboardingPage() {
 
   return (
     <form action={chooseRole} className="flex flex-col gap-5">
-      <h1 className="text-2xl font-extrabold">Welcome{user.name ? `, ${user.name}` : ""}!</h1>
+      <h1 className="text-[32px] font-extrabold leading-tight">Welcome{user.name ? `, ${user.name}` : ""}!</h1>
       <p className="text-muted">How will you use HomeTutorsWorld? You can only choose this once.</p>
-      <button name="role" value="parent" className="rounded-2xl border border-line-strong p-5 text-left transition hover:border-primary hover:bg-lavender">
-        <span className="block font-display text-lg font-bold">I&apos;m a parent or student</span>
-        <span className="text-sm text-muted">Find a verified home or online tutor.</span>
+      <button name="role" value="parent" className="lift rounded-2xl border-2 border-line-strong p-5 text-left hover:border-primary hover:bg-lavender">
+        <span className="block font-display text-xl font-extrabold">I&apos;m a parent or student</span>
+        <span className="text-base text-muted">Find a verified home or online tutor.</span>
       </button>
-      <button name="role" value="teacher" className="rounded-2xl border border-line-strong p-5 text-left transition hover:border-primary hover:bg-lavender">
-        <span className="block font-display text-lg font-bold">I&apos;m a tutor</span>
-        <span className="text-sm text-muted">Get home and online tuitions matched to you.</span>
+      <button name="role" value="teacher" className="lift rounded-2xl border-2 border-line-strong p-5 text-left hover:border-primary hover:bg-lavender">
+        <span className="block font-display text-xl font-extrabold">I&apos;m a tutor</span>
+        <span className="text-base text-muted">Get home and online tuitions matched to you.</span>
       </button>
     </form>
   );

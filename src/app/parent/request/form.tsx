@@ -35,14 +35,14 @@ export function ParentRequestForm({ name, phone }: { name: string; phone: string
 
       <FormSection icon="clock" title="Type of classes" text="You can change this later when we call you.">
         <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-semibold">Where</legend>
+          <legend className="mb-2 text-[17px] font-semibold">Where</legend>
           <div className="flex flex-col gap-3">
             <Choice type="radio" name="mode" value="home" defaultChecked={v.mode !== "online"} title="At our home" text="The tutor comes to you" />
             <Choice type="radio" name="mode" value="online" defaultChecked={v.mode === "online"} title="Online" text="Live classes on a phone or laptop" />
           </div>
         </fieldset>
         <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-semibold">For how long</legend>
+          <legend className="mb-2 text-[17px] font-semibold">For how long</legend>
           <div className="flex flex-col gap-3">
             <Choice type="radio" name="term" value="long" defaultChecked={v.term !== "short"} title="More than a month" text="Regular classes" />
             <Choice type="radio" name="term" value="short" defaultChecked={v.term === "short"} title="Up to a month" text="Crash course, for example before exams" />

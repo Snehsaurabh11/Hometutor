@@ -1,4 +1,4 @@
-import { Badge, card, Empty, PageTitle, TableWrap, td, th } from "@/components/admin/ui";
+import { Badge, Empty, PageTitle, Table, Td } from "@/components/admin/ui";
 import { formatDate, one } from "@/lib/admin";
 import { requireRole } from "@/lib/auth";
 import { inr } from "@/lib/billing";
@@ -20,31 +20,26 @@ export default async function EarningsPage() {
     <>
       <PageTitle title="Earnings" />
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className={card}><p className="text-sm font-semibold text-muted">Due to you</p><p className="font-display text-3xl font-extrabold">{inr(due)}</p></div>
-        <div className={card}><p className="text-sm font-semibold text-muted">Paid so far</p><p className="font-display text-3xl font-extrabold">{inr(paid)}</p></div>
+        <div className="rounded-[20px] bg-accent p-5 sm:p-7"><p className="text-[17px] font-bold">Due to you</p><p className="font-display text-[40px] font-extrabold leading-tight tracking-[-0.03em]">{inr(due)}</p></div>
+        <div className="rounded-[20px] bg-lilac p-5 sm:p-7"><p className="text-[17px] font-bold">Paid so far</p><p className="font-display text-[40px] font-extrabold leading-tight tracking-[-0.03em]">{inr(paid)}</p></div>
       </div>
-      <p className="text-sm text-muted">We pay within a week after each month ends, to the UPI or bank account in your profile.</p>
+      <p className="text-[17px] text-muted">We pay within a week after each month ends, to the UPI or bank details in your profile.</p>
       {!rows?.length ? (
         <Empty>No bills yet.</Empty>
       ) : (
-        <TableWrap>
-          <thead className="border-b border-line bg-paper">
-            <tr><th className={th}>Tuition</th><th className={th}>Period</th><th className={th}>Fee</th><th className={th}>Service charge</th><th className={th}>Fine</th><th className={th}>You get</th><th className={th}>Status</th></tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id} className="border-b border-line last:border-0">
-                <td className={`${td} font-semibold`}>{one(r.tuition as { student_label: string }[] | null)?.student_label ?? "—"}</td>
-                <td className={td}>{r.period_label}<br /><span className="text-muted">month {r.month_number}</span></td>
-                <td className={td}>{inr(r.fee)}</td>
-                <td className={td}>{inr(r.service_charge)} <span className="text-muted">({Number(r.service_pct)}%)</span></td>
-                <td className={td}>{r.fine ? inr(r.fine) : "—"}</td>
-                <td className={`${td} font-semibold`}>{inr(r.tutor_payout)}</td>
-                <td className={td}>{r.tutor_paid_on ? <Badge tone="green">Paid {formatDate(r.tutor_paid_on)}</Badge> : <Badge tone="amber">Due</Badge>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </TableWrap>
+        <Table head={["Tuition", "Period", "Fee", "Service charge", "Fine", "You get", "Status"]}>
+          {rows.map((r) => (
+            <tr key={r.id}>
+              <Td head="Tuition"><strong>{one(r.tuition as { student_label: string }[] | null)?.student_label ?? "Tuition"}</strong></Td>
+              <Td head="Period">{r.period_label}<br /><span className="text-muted">month {r.month_number}</span></Td>
+              <Td head="Fee">{inr(r.fee)}</Td>
+              <Td head="Service charge">{inr(r.service_charge)} <span className="text-muted">({Number(r.service_pct)}%)</span></Td>
+              <Td head="Fine">{r.fine ? inr(r.fine) : "None"}</Td>
+              <Td head="You get"><strong>{inr(r.tutor_payout)}</strong></Td>
+              <Td head="Status">{r.tutor_paid_on ? <Badge tone="green">Paid {formatDate(r.tutor_paid_on)}</Badge> : <Badge tone="amber">Due</Badge>}</Td>
+            </tr>
+          ))}
+        </Table>
       )}
     </>
   );

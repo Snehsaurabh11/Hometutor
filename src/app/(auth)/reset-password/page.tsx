@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Choose a new password | HomeTutorsWo
 export default function ResetPasswordPage() {
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-2xl font-extrabold">Choose a new password</h1>
+      <h1 className="text-[32px] font-extrabold leading-tight">Choose a new password</h1>
       <ResetPasswordForm />
     </div>
   );

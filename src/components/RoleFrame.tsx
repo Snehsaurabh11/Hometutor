@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { signOut } from "@/app/(auth)/actions";
+import { Logo, SmallFooter } from "@/components/Brand";
 import { SideNav, type NavItem } from "@/components/SideNav";
+import { SiteMenu } from "@/components/SiteMenu";
 
-// Header, side menu and content area shared by the dashboards.
+// Header, menu, content area and footer shared by the dashboards.
 export function RoleFrame({
   badge,
   who,
@@ -15,26 +16,27 @@ export function RoleFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-paper">
-      <header className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-3">
-          <Link href="/" className="flex items-center gap-3" aria-label="HomeTutorsWorld home">
-            <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-lavender font-display text-lg font-extrabold text-primary">H</span>
-            <span className="font-display text-lg font-extrabold text-primary">HOMETUTORSWORLD</span>
-            <span className="rounded-full bg-night px-2.5 py-1 text-xs font-semibold text-white">{badge}</span>
-          </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <span className="hidden font-semibold sm:block">{who}</span>
+    <div className="flex min-h-screen flex-col bg-paper print:bg-white">
+      <header className="sticky top-0 z-50 bg-accent print:hidden">
+        <div className="mx-auto flex h-[58px] max-w-[1400px] items-center justify-between gap-3 pl-2 pr-4 sm:h-[68px] sm:px-8 lg:h-[76px]">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+            <SiteMenu items={[...items, { href: "/", label: "Go to the website" }]} />
+            <Logo />
+            <span className="rounded-lg bg-night px-2.5 py-1 text-[15px] font-bold text-white max-[400px]:hidden">{badge}</span>
+          </div>
+          <div className="flex min-w-0 items-center gap-5 text-[17px]">
+            <span className="hidden truncate font-bold md:block">{who}</span>
             <form action={signOut}>
-              <button type="submit" className="rounded-full border border-line-strong px-4 py-2 font-semibold transition hover:bg-lavender">Log out</button>
+              <button type="submit" className="whitespace-nowrap py-2.5 text-base font-bold text-night underline underline-offset-4 transition hover:text-primary md:text-[17px]">Sign out</button>
             </form>
           </div>
         </div>
       </header>
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-8 lg:flex-row">
-        <aside className="lg:w-48 lg:shrink-0"><SideNav items={items} label={`${badge} menu`} /></aside>
-        <main className="flex min-w-0 flex-1 flex-col gap-6">{children}</main>
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 items-start gap-8 px-4 pb-14 pt-6 sm:px-8 sm:pt-9 print:p-0">
+        <aside className="sticky top-[108px] w-56 shrink-0 max-lg:hidden print:hidden"><SideNav items={items} label={`${badge} menu`} /></aside>
+        <main className="flex min-w-0 flex-1 flex-col gap-5 md:gap-7">{children}</main>
       </div>
+      <SmallFooter />
     </div>
   );
 }

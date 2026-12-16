@@ -11,15 +11,15 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
 
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-2xl font-extrabold">Create your account</h1>
+      <h1 className="text-[32px] font-extrabold leading-tight">Create your account</h1>
       <GoogleButton />
-      <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-muted">
+      <div className="flex items-center gap-3 text-base text-muted">
         <span className="h-px flex-1 bg-line" />or<span className="h-px flex-1 bg-line" />
       </div>
       <SignupForm initialRole={role} />
-      <p className="text-center text-sm text-muted">
+      <p className="text-center text-base text-muted">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-primary hover:underline">Log in</Link>
+        <Link href="/login" className="font-semibold text-primary hover:underline">Sign in</Link>
       </p>
     </div>
   );

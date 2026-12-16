@@ -33,7 +33,7 @@ export function Notice({ sp }: { sp: Record<string, string | string[] | undefine
   if (sp.error === "rate")
     return <p role="alert" className={bad}>No bill made: the service charge rate for this tuition type isn&apos;t set (Settings), or a short course was already billed.</p>;
   if (sp.error === "file")
-    return <p role="alert" className={bad}>Please upload a PDF, JPG, PNG or WebP file of up to 5 MB.</p>;
+    return <p role="alert" className={bad}>That file wasn&apos;t uploaded. Please check the file type and size allowed for that document and try again.</p>;
   if (sp.error === "notfound")
     return <p role="alert" className={bad}>No account found with that email.</p>;
   if (sp.error === "message")

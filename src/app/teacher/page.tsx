@@ -33,7 +33,7 @@ export default async function TeacherHome({ searchParams }: PageProps<"/teacher"
   const steps = [
     { done: Boolean(profile?.subjects && profile?.areas), label: "Complete your profile", href: "/teacher/profile" },
     { done: Boolean(profile?.upi_id || profile?.upi_phone || profile?.bank_account_number), label: "Add payment details (UPI or bank)", href: "/teacher/profile" },
-    { done: hasAllDocs((docs ?? []).map((d) => d.name)), label: "Upload your ID proof and a marksheet or certificate", href: "/teacher/documents" },
+    { done: hasAllDocs((docs ?? []).map((d) => d.name)), label: "Upload your ID proof, address proof, marksheet and photo", href: "/teacher/documents" },
     { done: Boolean(profile?.terms_accepted_at), label: "Accept the tutor terms and conditions", href: "#terms" },
     { done: Boolean(status?.registration_paid_on), label: "Pay the ₹300 registration fee (we'll confirm it)", href: null },
     { done: status?.status === "verified", label: "Get verified by our team", href: null },

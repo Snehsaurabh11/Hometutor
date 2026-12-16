@@ -38,7 +38,7 @@ export default async function TutorProfilePage({ params, searchParams }: PagePro
       <div className="flex flex-wrap gap-2">
         <Badge tone={s.tone}>{s.label}</Badge>
         <Badge tone={d?.registration_paid_on ? "green" : "amber"}>{d?.registration_paid_on ? `₹300 paid ${formatDate(d.registration_paid_on)}` : "₹300 not paid"}</Badge>
-        <Badge tone={hasAllDocs(docs.map((f) => f.name)) ? "green" : "amber"}>{hasAllDocs(docs.map((f) => f.name)) ? "Both documents uploaded" : "Documents missing"}</Badge>
+        <Badge tone={hasAllDocs(docs.map((f) => f.name)) ? "green" : "amber"}>{hasAllDocs(docs.map((f) => f.name)) ? "All documents uploaded" : "Documents missing"}</Badge>
         <Badge tone={p?.terms_accepted_at ? "green" : "amber"}>{p?.terms_accepted_at ? `Terms accepted ${formatDate(p.terms_accepted_at)}` : "Terms not accepted"}</Badge>
         {(d?.failed_assignments ?? 0) >= 2 && <Badge tone="red">{d?.failed_assignments} failed assignments</Badge>}
       </div>

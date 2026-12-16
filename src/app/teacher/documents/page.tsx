@@ -1,13 +1,16 @@
-import { deleteDocument, uploadDocument } from "@/app/teacher/actions";
-import { Badge, btn, card, h2, label, Notice, PageTitle, textLink } from "@/components/admin/ui";
+import { deleteDocument } from "@/app/teacher/actions";
+import { DocumentForm } from "@/app/teacher/documents/form";
+import { Badge, card, h2, Notice, PageTitle, textLink } from "@/components/admin/ui";
 import { requireRole } from "@/lib/auth";
-import { DOC_TYPES, docLabel, docType } from "@/lib/files";
+import { DOC_TYPES, docLabel, docType, type DocType } from "@/lib/files";
 import { createClient } from "@/lib/supabase/server";
 
 const help = {
-  id_proof: "For example Aadhaar card, voter ID, driving licence or passport.",
-  marksheets: "Your highest class or degree. Upload more than one if you like.",
-} as const;
+  id_proof: "For example Aadhaar card, voter ID, driving licence or passport. PDF or photo, up to 5 MB.",
+  address_current: "For example Aadhaar card, electricity bill or rent agreement. If your permanent address is different, upload proof of that too. Photos of any size (we reduce the file size), or a PDF up to 1 MB.",
+  marksheets: "Your highest class or degree. Upload more than one if you like. PDF or photo, up to 5 MB each.",
+  photo: "A clear, recent photo of your face. Any size is fine, we reduce the file size.",
+} satisfies Record<DocType, string>;
 
 type File = { path: string; name: string; date: string; url?: string | null };
 
@@ -48,26 +51,20 @@ export default async function DocumentsPage({ searchParams }: PageProps<"/teache
       <PageTitle title="Documents" />
       <Notice sp={sp} />
       <p className="text-[17px] leading-relaxed">
-        We need two documents to verify you. PDF, JPG, PNG or WebP, up to 5 MB each. Only you and HomeTutorsWorld admins can see them.
+        We need these four documents to verify you. Only you and HomeTutorsWorld admins can see them.
       </p>
       <div className="grid gap-5 xl:grid-cols-2">
-        {Object.entries(DOC_TYPES).map(([type, title]) => {
+        {(Object.keys(DOC_TYPES) as DocType[]).map((type) => {
           const mine = files.filter((f) => docType(f.name) === type);
           return (
             <section key={type} className={`${card} flex min-w-0 flex-col gap-4`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className={h2}>{title}</h2>
+                <h2 className={h2}>{DOC_TYPES[type]}</h2>
                 <Badge tone={mine.length ? "green" : "amber"}>{mine.length ? "Uploaded" : "Needed"}</Badge>
               </div>
-              <p className="text-[17px] text-muted">{help[type as keyof typeof help]}</p>
+              <p className="text-[17px] text-muted">{help[type]}</p>
               {mine.length > 0 && <Files files={mine} />}
-              <form action={uploadDocument} className="mt-auto flex flex-col gap-3">
-                <input type="hidden" name="doc_type" value={type} />
-                <label className={label}>{mine.length ? "Add another file" : "Choose a file or take a photo"}
-                  <input type="file" name="file" required accept="application/pdf,image/jpeg,image/png,image/webp" className="w-full rounded-xl border-2 border-dashed border-line-strong p-3 text-base font-normal file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-4 file:py-2.5 file:font-bold file:text-night" />
-                </label>
-                <button type="submit" className={`${btn} sm:self-start`}>Upload</button>
-              </form>
+              <DocumentForm type={type} more={mine.length > 0} />
             </section>
           );
         })}

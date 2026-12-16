@@ -14,7 +14,7 @@ const sections = [
     title: "What we collect",
     items: [
       "Parents and students: name, phone number, email, area, the class and subjects needed, preferred timings, demo class feedback, and messages you send to support.",
-      "Tutors: name, phone number, email, gender, qualifications, experience, subjects, areas, available times, expected fee, a reference contact, messages with our team, bank or UPI details for payouts, and the documents you upload (ID proof and a marksheet or certificate; some tutors also uploaded address proof and a photograph earlier).",
+      "Tutors: name, phone number, email, gender, qualifications, experience, subjects, areas, available times, expected fee, a reference contact, messages with our team, bank or UPI details for payouts, and the documents you upload (ID proof, address proof, a marksheet or certificate, and a photograph).",
       "Accounts: your password is stored only in a scrambled (hashed) form that we can't read. We count failed logins to protect accounts.",
       "Fees: amounts, dates and payment status. We don't collect card details on this website.",
     ],

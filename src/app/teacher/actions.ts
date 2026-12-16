@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireRole } from "@/lib/auth";
-import { DOC_TYPES, MAX_UPLOAD_BYTES, sniffFileType } from "@/lib/files";
+import { DOC_TYPES, maxBytes, sniffFileType } from "@/lib/files";
 import { notifyAdmin } from "@/lib/notify";
 import { createClient } from "@/lib/supabase/server";
 import { checkTutorProfile, PROFILE_FIELDS, type ProfileErrors, type ProfileField } from "@/lib/tutorProfile";
@@ -77,11 +77,11 @@ export async function acceptTerms() {
 export async function uploadDocument(fd: FormData) {
   const type = z.enum(Object.keys(DOC_TYPES) as [keyof typeof DOC_TYPES]).safeParse(fd.get("doc_type"));
   const file = fd.get("file");
-  if (!type.success || !(file instanceof File) || file.size === 0 || file.size > MAX_UPLOAD_BYTES) fail("/teacher/documents", "file");
+  if (!type.success || !(file instanceof File) || file.size === 0 || file.size > maxBytes(type.data)) fail("/teacher/documents", "file");
 
   const bytes = new Uint8Array(await file.arrayBuffer());
   const kind = sniffFileType(bytes);
-  if (!kind) fail("/teacher/documents", "file");
+  if (!kind || (type.data === "photo" && kind.ext === "pdf")) fail("/teacher/documents", "file");
 
   const { user, db } = await teacherDb();
   // Server-made name: the tutor's folder, the document type and a timestamp. The original name is not kept.

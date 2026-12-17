@@ -33,3 +33,7 @@ export type ParentFee = { id: number; tuition_id: number; student_label: string;
 
 export const inr = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+
+// Hourly tuitions: one class costs rate × hours (same rounding as the database); a month is 52/12 weeks of classes.
+export const classFee = (rate: number, hours: number) => Math.round(rate * hours);
+export const monthlyFromHourly = (rate: number, hours: number, daysPerWeek: number) => Math.round((rate * hours * daysPerWeek * 52) / 12);

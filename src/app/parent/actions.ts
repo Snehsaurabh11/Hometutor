@@ -8,6 +8,7 @@ import { requireRole } from "@/lib/auth";
 import { ALREADY_SUBMITTED } from "@/lib/labels";
 import { notifyAdmin } from "@/lib/notify";
 import { cleanMobile } from "@/lib/phone";
+import { attendance, type ParentCode } from "@/lib/attendance";
 import { createClient } from "@/lib/supabase/server";
 
 async function parentDb() {
@@ -122,4 +123,24 @@ export async function saveParentProfile(fd: FormData) {
   const { error } = await db.from("profiles").update(p.data).eq("id", user.id);
   if (error) fail("/parent/profile");
   done("/parent/profile");
+}
+
+// Codes a tutor has asked for at this parent's home right now (polled by the home page).
+export async function myCodes(): Promise<ParentCode[]> {
+  await requireRole("parent");
+  return (await attendance({ action: "codes" })).codes ?? [];
+}
+
+// One review of HomeTutorsWorld per parent; the panel disappears once it's sent.
+export async function giveSiteReview(fd: FormData) {
+  const p = z
+    .object({ rating: z.coerce.number().int().min(1).max(5), comment: z.string().max(600).transform((v) => v || null) })
+    .safeParse({ rating: get(fd, "rating"), comment: get(fd, "comment") });
+  if (!p.success) fail("/parent", "review");
+  const { db } = await parentDb();
+  const { error } = await db.from("site_reviews").insert(p.data);
+  if (error && error.code !== "23505") fail("/parent"); // 23505: already reviewed, nothing to do
+  after(() => notifyAdmin({ subject: "New website review", text: `A parent rated HomeTutorsWorld ${p.data.rating}/5. It shows on the website only after you approve it.`, path: "/admin" }));
+  revalidatePath("/parent");
+  redirect("/parent?reviewed=1");
 }

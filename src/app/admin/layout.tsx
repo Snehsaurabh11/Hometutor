@@ -10,6 +10,7 @@ const items = [
   { href: "/admin/tutors", label: "Tutors" },
   { href: "/admin/parents", label: "Parents" },
   { href: "/admin/tuitions", label: "Tuitions" },
+  { href: "/admin/attendance", label: "Attendance" },
   { href: "/admin/billing", label: "Billing" },
   { href: "/admin/support", label: "Support" },
   { href: "/admin/settings", label: "Settings" },

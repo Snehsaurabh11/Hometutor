@@ -7,6 +7,7 @@ import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { DOC_TYPES, MAX_UPLOAD_BYTES, sniffFileType } from "@/lib/files";
 import { notifyAdmin } from "@/lib/notify";
+import { attendance } from "@/lib/attendance";
 import { createClient } from "@/lib/supabase/server";
 import { checkTutorProfile, PROFILE_FIELDS, type ProfileErrors, type ProfileField } from "@/lib/tutorProfile";
 
@@ -154,4 +155,29 @@ export async function requestLeave(fd: FormData) {
     );
   }
   done("/teacher/tuitions");
+}
+
+// ── Attendance: I've Arrived, then the code the parent reads out ──────────────
+const positiveId = z.coerce.number().int().positive();
+
+export async function arrived(fd: FormData) {
+  await requireRole("teacher");
+  const tuition = positiveId.safeParse(get(fd, "tuition_id"));
+  if (!tuition.success) fail("/teacher/tuitions");
+  const r = await attendance({ action: "arrive", tuition_id: tuition.data });
+  const back = `/teacher/tuitions?att=${r.session_id ? "sent" : r.error ?? "failed"}#t${tuition.data}`;
+  revalidatePath("/teacher/tuitions");
+  redirect(back);
+}
+
+export async function checkCode(fd: FormData) {
+  await requireRole("teacher");
+  const p = z
+    .object({ session_id: positiveId, tuition_id: positiveId, code: z.string().regex(/^\d{6}$/) })
+    .safeParse({ session_id: get(fd, "session_id"), tuition_id: get(fd, "tuition_id"), code: get(fd, "code").replace(/\s/g, "") });
+  if (!p.success) redirect(`/teacher/tuitions?att=bad_code#t${get(fd, "tuition_id").replace(/\D/g, "")}`);
+  const r = await attendance({ action: "verify", session_id: p.data.session_id, code: p.data.code });
+  const att = r.result === "wrong" ? `wrong-${r.tries_left}` : (r.result ?? r.error ?? "failed");
+  revalidatePath("/teacher/tuitions");
+  redirect(`/teacher/tuitions?att=${att}#t${p.data.tuition_id}`);
 }

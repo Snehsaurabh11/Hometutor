@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/auth";
 export const metadata: Metadata = { title: "My dashboard | HomeTutorsWorld", robots: { index: false } };
 
 const items = [
-  { href: "/parent", label: "My requests" },
+  { href: "/parent", label: "Home" },
   { href: "/parent/request", label: "Request a tutor" },
   { href: "/parent/tuitions", label: "Tuitions" },
   { href: "/parent/fees", label: "Fees" },

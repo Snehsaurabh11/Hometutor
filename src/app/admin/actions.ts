@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { adminDb, formatDate, monthLabelIST, one, todayIST } from "@/lib/admin";
-import { computeBill, inr, TUITION_TYPES } from "@/lib/billing";
+import { computeBill, inr, monthlyFromHourly, TUITION_TYPES } from "@/lib/billing";
 import { notify, type Contact } from "@/lib/notify";
 
 const REQUEST_STATUSES = ["new", "contacted", "tutor_assigned", "demo_scheduled", "confirmed", "closed", "cancelled"] as const;
@@ -118,10 +118,19 @@ export async function createTuition(fd: FormData) {
       tutor_id: uuid,
       student_label: z.string().trim().min(2).max(120),
       type: z.enum(TUITION_TYPES),
-      monthly_fee: z.coerce.number().int().min(1).max(1000000),
+      monthly_fee: optionalInt(1000000),
+      hourly_rate: optionalInt(10000),
+      class_hours: z.coerce.number().min(0.5).max(6).multipleOf(0.5),
+      days_per_week: optionalInt(7),
       start_date: z.iso.date(),
     })
-    .safeParse(Object.fromEntries(["request_id", "tutor_id", "student_label", "type", "monthly_fee", "start_date"].map((k) => [k, get(fd, k)])));
+    // Per hour (with days a week, for the monthly estimate) or a fixed monthly fee.
+    .refine((v) => (v.hourly_rate ? v.hourly_rate >= 1 && (v.days_per_week ?? 0) >= 1 : (v.monthly_fee ?? 0) >= 1))
+    .transform((v) => ({ ...v, monthly_fee: v.hourly_rate ? monthlyFromHourly(v.hourly_rate, v.class_hours, v.days_per_week!) : v.monthly_fee! }))
+    .safeParse({
+      ...Object.fromEntries(["request_id", "tutor_id", "student_label", "type", "monthly_fee", "hourly_rate", "days_per_week", "start_date"].map((k) => [k, get(fd, k)])),
+      class_hours: get(fd, "class_hours") || "1",
+    });
   const back = `/admin/requests/${get(fd, "request_id").replace(/\D/g, "")}`;
   if (!p.success) fail(back);
   const db = await adminDb();
@@ -196,10 +205,23 @@ export async function messageTutor(fd: FormData) {
 }
 
 export async function setTuitionStatus(fd: FormData) {
-  const p = z.object({ id, status: z.enum(["active", "paused", "ended"]) }).safeParse({ id: get(fd, "id"), status: get(fd, "status") });
+  const p = z
+    .object({
+      id,
+      status: z.enum(["active", "paused", "ended"]),
+      hourly_rate: optionalInt(10000),
+      class_hours: z.coerce.number().min(0.5).max(6).multipleOf(0.5),
+      days_per_week: optionalInt(7),
+    })
+    .refine((v) => v.hourly_rate !== 0 && v.days_per_week !== 0)
+    .safeParse({ id: get(fd, "id"), status: get(fd, "status"), hourly_rate: get(fd, "hourly_rate"), class_hours: get(fd, "class_hours") || "1", days_per_week: get(fd, "days_per_week") });
   if (!p.success) fail("/admin/tuitions");
+  const { id: tuitionId, ...change } = p.data;
   const db = await adminDb();
-  const { error } = await db.from("tuitions").update({ status: p.data.status }).eq("id", p.data.id);
+  const { error } = await db
+    .from("tuitions")
+    .update({ ...change, ...(change.hourly_rate && change.days_per_week && { monthly_fee: monthlyFromHourly(change.hourly_rate, change.class_hours, change.days_per_week) }) })
+    .eq("id", tuitionId);
   if (error) fail("/admin/tuitions");
   done("/admin/tuitions");
 }
@@ -216,8 +238,9 @@ export async function addBill(fd: FormData) {
   if (!p.success) fail("/admin/tuitions");
   const db = await adminDb();
 
-  const { data: tuition } = await db.from("tuitions").select("type, monthly_fee").eq("id", p.data.tuition_id).single();
+  const { data: tuition } = await db.from("tuitions").select("type, monthly_fee, hourly_rate").eq("id", p.data.tuition_id).single();
   if (!tuition) fail("/admin/tuitions");
+  if (tuition.hourly_rate) fail("/admin/tuitions", "hourly"); // billed per class from attendance; a monthly bill would charge twice
   const { data: rule } = await db.from("service_charge_rules").select("first_month_pct, later_month_pct").eq("type", tuition.type).single();
   const { data: last } = await db
     .from("billing_entries")
@@ -342,4 +365,17 @@ export async function setRole(fd: FormData) {
   const { error } = await db.rpc("set_user_role", { target: target.id, new_role: p.data.role });
   if (error) fail("/admin/staff");
   done("/admin/staff");
+}
+
+// Marks a class as held without the parent's code. The database keeps the reason and who did it, for ever.
+export async function markAttendance(fd: FormData) {
+  const p = z
+    .object({ tuition_id: id, class_date: z.iso.date(), reason: z.string().trim().min(5).max(500) })
+    .safeParse({ tuition_id: get(fd, "tuition_id"), class_date: get(fd, "class_date"), reason: get(fd, "reason") });
+  if (!p.success) fail("/admin/attendance", "reason");
+  const db = await adminDb();
+  const { error } = await db.rpc("admin_mark_attendance", { p_tuition: p.data.tuition_id, p_date: p.data.class_date, p_reason: p.data.reason });
+  if (error) fail("/admin/attendance", ["already_verified", "bad_date", "reason_required"].includes(error.message) ? error.message : "1");
+  revalidatePath("/admin/billing");
+  done("/admin/attendance");
 }

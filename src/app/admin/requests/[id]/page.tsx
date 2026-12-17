@@ -104,9 +104,21 @@ export default async function RequestDetail({ params, searchParams }: PageProps<
               {TUITION_TYPES.map((t) => <option key={t} value={t}>{tuitionTypeLabel[t]}</option>)}
             </select>
           </label>
-          <label className={label}>Fee (₹ per month; total for a short course)
-            <input name="monthly_fee" type="number" required min={1} max={1000000} step={1} defaultValue={r.monthly_fee ?? ""} className={input} />
+          <label className={label}>Fee per hour (₹)
+            <input name="hourly_rate" type="number" min={1} max={10000} step={1} className={input} />
           </label>
+          <div className="grid grid-cols-2 gap-4">
+            <label className={label}>Hours a class
+              <input name="class_hours" type="number" min={0.5} max={6} step={0.5} defaultValue={1} className={input} />
+            </label>
+            <label className={label}>Days a week
+              <input name="days_per_week" type="number" min={1} max={7} step={1} className={input} />
+            </label>
+          </div>
+          <label className={label}>Or a fixed fee (₹ per month; total for a short course)
+            <input name="monthly_fee" type="number" min={1} max={1000000} step={1} defaultValue={r.monthly_fee ?? ""} className={input} />
+          </label>
+          <p className="self-end text-base text-muted">With a fee per hour, each class is billed when its attendance is verified, and the parent sees the month&apos;s total. Leave it empty for a fixed monthly fee.</p>
           <label className={label}>Start date
             <input name="start_date" type="date" required defaultValue={todayIST()} className={input} />
           </label>

@@ -1,7 +1,7 @@
 // Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeBill } from "./billing.ts";
+import { classFee, computeBill, monthlyFromHourly } from "./billing.ts";
 
 const homeLong = { first_month_pct: 40, later_month_pct: 8 };
 const homeShort = { first_month_pct: 25, later_month_pct: null };
@@ -36,4 +36,11 @@ test("rounding and bad input", () => {
   assert.equal(computeBill(3333, 2, homeLong)?.serviceCharge, 267);
   assert.equal(computeBill(0, 1, homeLong), null);
   assert.equal(computeBill(5000, 0, homeLong), null);
+});
+
+test("hourly fee: one class and a month", () => {
+  assert.equal(classFee(500, 1.5), 750);
+  assert.equal(classFee(333, 1.5), 500); // 499.5 rounds up, like round() in Postgres
+  assert.equal(monthlyFromHourly(500, 1.5, 3), 9750);
+  assert.equal(monthlyFromHourly(400, 1, 5), 8667);
 });

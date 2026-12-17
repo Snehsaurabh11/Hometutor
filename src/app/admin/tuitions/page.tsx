@@ -2,7 +2,7 @@ import Link from "next/link";
 import { addBill, setTuitionStatus } from "@/app/admin/actions";
 import { Badge, btn, btnGhost, card, Detail, Empty, input, label, name, Notice, PageTitle, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, monthLabelIST, one } from "@/lib/admin";
-import { inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
+import { classFee, inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { tuitionStatus } from "@/lib/labels";
 
 export default async function TuitionsPage({ searchParams }: PageProps<"/admin/tuitions">) {
@@ -11,7 +11,7 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
   // Only the latest bill of each tuition: it holds the number of months billed so far.
   const { data: tuitions } = await db
     .from("tuitions")
-    .select("id, tutor_id, student_label, type, monthly_fee, start_date, status, leave_notice_on, leave_last_day, tutor:profiles!tuitions_tutor_id_fkey(full_name, email), bills:billing_entries(month_number)")
+    .select("id, tutor_id, student_label, type, monthly_fee, hourly_rate, class_hours, days_per_week, start_date, status, leave_notice_on, leave_last_day, tutor:profiles!tuitions_tutor_id_fkey(full_name, email), bills:billing_entries(month_number)")
     .order("created_at", { ascending: false })
     .order("month_number", { referencedTable: "bills", ascending: false })
     .limit(1, { referencedTable: "bills" });
@@ -41,7 +41,9 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                 <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-4">
                   <Detail term="Tutor">{tutor && <Link href={`/admin/tutors/${t.tutor_id}`} className={textLink}>{tutor.full_name ?? tutor.email}</Link>}</Detail>
                   <Detail term="Type">{tuitionTypeLabel[t.type as TuitionType]}</Detail>
-                  <Detail term="Fee">{inr(t.monthly_fee)} {t.type === "home_short" ? "in total" : "per month"}</Detail>
+                  <Detail term="Fee">{t.hourly_rate
+                    ? <>{inr(t.hourly_rate)} an hour × {Number(t.class_hours)} h = {inr(classFee(t.hourly_rate, Number(t.class_hours)))} a class<br /><span className="text-muted">about {inr(t.monthly_fee)} a month</span></>
+                    : `${inr(t.monthly_fee)} ${t.type === "home_short" ? "in total" : "per month"}`}</Detail>
                   <Detail term="Started">{formatDate(t.start_date)}</Detail>
                 </dl>
                 {t.leave_notice_on && (
@@ -51,7 +53,9 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                   </p>
                 )}
                 <div className="grid items-start gap-4 rounded-2xl bg-lavender p-4 sm:p-5 xl:grid-cols-[3fr_2fr] xl:gap-8">
-                  {t.status === "active" && (
+                  {t.status === "active" && t.hourly_rate ? (
+                    <p className="text-[17px]">Billed per class: each class verified in <Link href="/admin/attendance" className={textLink}>Attendance</Link> is added to that month&apos;s bill.</p>
+                  ) : t.status === "active" && (
                     <form action={addBill} className="flex flex-wrap items-end gap-3">
                       <input type="hidden" name="tuition_id" value={t.id} />
                       <label className={`${label} flex-[1_1_130px]`}>Bill month {billed + 1}
@@ -69,6 +73,15 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                       <select name="status" defaultValue={t.status} className={`${input} w-full`}>
                         {Object.entries(tuitionStatus).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                       </select>
+                    </label>
+                    <label className={`${label} flex-[1_1_100px]`}>₹ per hour
+                      <input name="hourly_rate" type="number" min={1} max={10000} step={1} defaultValue={t.hourly_rate ?? ""} placeholder="Monthly" className={`${input} w-full`} />
+                    </label>
+                    <label className={`${label} flex-[1_1_90px]`}>Hours
+                      <input name="class_hours" type="number" min={0.5} max={6} step={0.5} defaultValue={Number(t.class_hours)} className={`${input} w-full`} />
+                    </label>
+                    <label className={`${label} flex-[1_1_90px]`}>Days a week
+                      <input name="days_per_week" type="number" min={1} max={7} step={1} defaultValue={t.days_per_week ?? ""} className={`${input} w-full`} />
                     </label>
                     <button type="submit" className={`${btnGhost} min-h-[50px]`}>Update</button>
                   </form>

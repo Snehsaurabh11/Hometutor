@@ -8,6 +8,7 @@ import { RequestForm } from "@/components/RequestForm";
 import { Reveal } from "@/components/Reveal";
 import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/lib/site";
+import { TableArt } from "@/components/TableArt";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -51,17 +52,6 @@ const art = "h-auto w-[132px] shrink-0 md:w-full";
 const short = "md:hidden";
 const long = "max-md:hidden";
 
-function TableArt() {
-  return (
-    <svg aria-hidden="true" viewBox="40 0 440 190" className={art}>
-      <path d="M60 120h400v14H60zM96 134h14v56H96zM410 134h14v56h-14z" fill="#2B0F47" />
-      <circle cx="190" cy="52" r="26" fill="#8A4B2A" /><path d="M164 52c-2-44 54-44 52 0-12-12-38-14-52 0z" fill="#1E1230" /><path d="M146 120c0-58 88-58 88 0z" fill="#3F9A70" />
-      <circle cx="336" cy="70" r="21" fill="#A9683F" /><path d="M315 70c-2-36 44-36 42 0-10-10-30-11-42 0z" fill="#1E1230" /><path d="M302 120c0-44 68-44 68 0z" fill="#EE735F" />
-      <path d="M238 118l30-8 30 8" fill="none" stroke="#FFFFFF" strokeWidth="8" /><path d="M60 20h44v60H60zM82 20v60M60 50h44" fill="#BFE3F5" stroke="#FFFFFF" strokeWidth="5" />
-    </svg>
-  );
-}
-
 function LaptopArt() {
   return (
     <svg aria-hidden="true" viewBox="14 0 292 190" className={art}>
@@ -83,7 +73,7 @@ export default function Home() {
           <div className={`${wrap} flex flex-col gap-7 md:gap-10`}>
             <Reveal><h2 className={h2}>Same tutor, two kinds of room</h2></Reveal>
             <div className="grid gap-4 md:grid-cols-[3fr_2fr] md:gap-6">
-              <article className={`${room} bg-mint-2`}><TableArt /><div><h3 className="text-lg font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.55] max-md:text-muted md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
+              <article className={`${room} bg-mint-2`}><TableArt className={art} /><div><h3 className="text-lg font-extrabold leading-tight md:text-4xl">Your room</h3><p className="mt-1 max-w-[480px] text-base leading-[1.55] max-md:text-muted md:mt-2 md:text-xl md:leading-normal">One-to-one home tuition across Delhi NCR.<span className={long}> Regular classes, or a month of revision before exams.</span></p></div></article>
               <article className={`${room} bg-lilac`}><LaptopArt /><div><h3 className="text-lg font-extrabold leading-tight md:text-4xl">Any room</h3><p className="mt-1 text-base leading-[1.55] max-md:text-muted md:mt-2 md:text-xl md:leading-normal"><span className={short}>Live online, alone or in a small group.</span><span className={long}>Live online classes, one to one or in a small group, from anywhere.</span></p></div></article>
             </div>
             <div className="flex justify-end"><DetailBanner href="/services" title="One tutor, full attention" /></div>

@@ -32,6 +32,14 @@ export function Notice({ sp }: { sp: Record<string, string | string[] | undefine
   if (sp.saved) return <p role="status" className={good}>Saved.</p>;
   if (sp.error === "rate")
     return <p role="alert" className={bad}>No bill made: the service charge rate for this tuition type isn&apos;t set (Settings), or a short course was already billed.</p>;
+  if (sp.error === "hourly")
+    return <p role="alert" className={bad}>No bill made: this tuition is charged per hour, so each class is billed from attendance.</p>;
+  if (sp.error === "already_verified")
+    return <p role="alert" className={bad}>That class is already marked present. Nothing was changed, so nobody is paid twice.</p>;
+  if (sp.error === "bad_date")
+    return <p role="alert" className={bad}>Choose a date between the tuition&apos;s start date and today.</p>;
+  if (sp.error === "reason" || sp.error === "reason_required")
+    return <p role="alert" className={bad}>Please choose the tuition and date, and write the reason (at least 5 characters).</p>;
   if (sp.error === "file")
     return <p role="alert" className={bad}>That file wasn&apos;t uploaded. Please check the file type and size allowed for that document and try again.</p>;
   if (sp.error === "notfound")

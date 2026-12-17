@@ -5,7 +5,7 @@ export const site = {
   phoneDisplay: "84486 22209",
   whatsapp: "https://wa.me/918448622209",
   email: "contacthometutorsworld.in@gmail.com",
-  office: "Delhi",
+  office: "Greater Noida",
   googleReviews: "https://maps.app.goo.gl/YXnJVTVyuqzcXEcf7",
   cities: ["Delhi", "Noida", "Greater Noida", "Gurgaon", "Faridabad", "Ghaziabad"],
 };

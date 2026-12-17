@@ -1,6 +1,5 @@
 import Link from "@/components/SectionLink";
 import { detailPages, SiteFrame } from "@/components/SiteFrame";
-import { site } from "@/lib/site";
 
 // Building blocks for the detail pages: services, subjects, locations and trust.
 export const wrap = "mx-auto max-w-[1200px] px-6 py-16 sm:px-8 md:py-24";
@@ -64,7 +63,6 @@ export function DetailPage({ path, title, highlight, lead, art, faqs, children }
             <p className="max-w-[560px] text-base max-md:text-muted leading-[1.55] md:leading-[1.5] md:text-[21px]">{lead}</p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/#request" className="pop rounded-[10px] border-[3px] border-primary bg-primary max-md:rounded-xl max-md:text-base px-7 py-3 text-center text-lg font-extrabold text-white hover:border-primary-hover hover:bg-primary-hover md:py-4">Find a tutor</Link>
-              <a href={`tel:${site.phone}`} className="pop rounded-[10px] max-md:hidden border-[3px] border-night px-7 py-4 text-center text-lg font-extrabold hover:bg-primary hover:text-white">Call {site.phoneDisplay}</a>
             </div>
           </div>
           <div className="min-w-0 flex-[1_1_340px] rounded-[20px] bg-primary p-4 text-white md:rounded-[28px] md:p-9">{art}</div>

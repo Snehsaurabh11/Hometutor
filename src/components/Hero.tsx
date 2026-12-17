@@ -2,7 +2,6 @@
 
 import Link from "@/components/SectionLink";
 import { useState } from "react";
-import { site } from "@/lib/site";
 
 const frame = "absolute inset-0 h-full w-full";
 
@@ -55,7 +54,6 @@ export function Hero() {
             <Link href="#request" className="pop rounded-[10px] border-[3px] max-md:rounded-xl max-md:border-[1.5px] border-primary bg-primary px-1 py-[13px] text-center text-[clamp(14.5px,4.1vw,16px)] md:px-7 md:py-4 md:text-xl font-extrabold text-white hover:border-primary-hover hover:bg-primary-hover">Find a tutor</Link>
             <Link href="/signup?role=teacher" className="pop rounded-[10px] border-[3px] max-md:rounded-xl max-md:border-[1.5px] border-primary bg-white px-1 py-[13px] text-center text-[clamp(14.5px,4.1vw,16px)] md:px-7 md:py-4 md:text-xl font-extrabold text-primary hover:bg-primary hover:text-white">Become a tutor</Link>
           </div>
-          <a href={`tel:${site.phone}`} className="mt-5 inline-block py-2 text-lg max-md:hidden font-semibold underline underline-offset-[6px] transition hover:text-primary">or call {site.phoneDisplay}</a>
         </div>
         <div className="min-w-0 flex-[1_1_460px]"><FrontDoor /></div>
       </div>

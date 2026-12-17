@@ -8,18 +8,19 @@ const banner = <DetailBanner href="/locations" title="Is there a tutor near you?
 
 // x and y place each city on the phone map, in percent. The map is a sketch, not to scale.
 const cities = {
-  Delhi: { x: 48, y: 39, areas: "Dwarka, Rohini, Janakpuri, Saket, Mayur Vihar and many more" },
-  Noida: { x: 80, y: 47, areas: "Sector 15 to Sector 137" },
-  "Greater Noida": { x: 73, y: 73, areas: "Alpha, Beta, Gaur City and Noida Extension" },
-  Gurugram: { x: 20, y: 66, areas: "DLF phases, Sushant Lok, South City and Sohna Road" },
-  Ghaziabad: { x: 76, y: 16, areas: "Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension" },
-  Faridabad: { x: 40, y: 88, areas: "NIT, Ballabhgarh and Greater Faridabad" },
+  "Greater Noida": { x: 48, y: 40, areas: "Alpha, Beta, Pari Chowk and Knowledge Park" },
+  Delhi: { x: 20, y: 30, areas: "Dwarka, Rohini, Janakpuri, Saket, Mayur Vihar and many more" },
+  Noida: { x: 78, y: 32, areas: "Sector 15 to Sector 137" },
+  "Greater Noida West": { x: 54, y: 70, areas: "Gaur City, Ek Murti, Noida Extension and nearby societies" },
+  Ghaziabad: { x: 75, y: 14, areas: "Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension" },
+  Gurugram: { x: 18, y: 63, areas: "DLF phases, Sushant Lok, South City and Sohna Road" },
+  Faridabad: { x: 36, y: 88, areas: "NIT, Ballabhgarh and Greater Faridabad" },
 };
 type City = keyof typeof cities;
 const names = Object.keys(cities) as City[];
 
 export function CityPicker() {
-  const [city, setCity] = useState<City>("Delhi");
+  const [city, setCity] = useState<City>("Greater Noida");
   const pick = (c: City) => {
     setCity(c);
     fillRequest("area", c);

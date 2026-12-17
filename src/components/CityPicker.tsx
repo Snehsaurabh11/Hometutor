@@ -9,9 +9,9 @@ const banner = <DetailBanner href="/locations" title="Is there a tutor near you?
 // x and y place each city on the phone map, in percent. The map is a sketch, not to scale.
 const cities = {
   "Greater Noida": { x: 48, y: 40, areas: "Alpha, Beta, Pari Chowk and Knowledge Park" },
-  Delhi: { x: 20, y: 30, areas: "Dwarka, Rohini, Janakpuri, Saket, Mayur Vihar and many more" },
+  Delhi: { x: 20, y: 30, areas: "Dwarka, Rohini, Janakpuri, Saket and Mayur Vihar" },
   Noida: { x: 78, y: 32, areas: "Sector 15 to Sector 137" },
-  "Greater Noida West": { x: 54, y: 70, areas: "Gaur City, Ek Murti, Noida Extension and nearby societies" },
+  "Greater Noida West": { x: 54, y: 70, areas: "Gaur City, Ek Murti and Noida Extension" },
   Ghaziabad: { x: 75, y: 14, areas: "Indirapuram, Vaishali, Vasundhara and Raj Nagar Extension" },
   Gurugram: { x: 18, y: 63, areas: "DLF phases, Sushant Lok, South City and Sohna Road" },
   Faridabad: { x: 36, y: 88, areas: "NIT, Ballabhgarh and Greater Faridabad" },
@@ -51,7 +51,7 @@ export function CityPicker() {
           <h3 className="text-lg leading-tight">{city}</h3>
           <p className="mt-1 text-base leading-[1.55] text-muted">{cities[city].areas}.</p>
         </div>
-        <p className="mb-7 mt-5 text-base text-muted">Anywhere else, we teach live online.</p>
+        <p className="mb-7 mt-5 text-base text-muted">And everywhere else in {city}.</p>
         {banner}
       </div>
 
@@ -71,7 +71,7 @@ export function CityPicker() {
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
-          <p aria-live="polite" className="min-h-[61px] min-w-0 max-w-[700px] flex-[1_1_420px] text-xl leading-[1.45]">In {city} we teach in {cities[city].areas}. Anywhere else, we teach live online.</p>
+          <p aria-live="polite" className="min-h-[61px] min-w-0 max-w-[700px] flex-[1_1_420px] text-xl leading-[1.45]">In {city} we teach in {cities[city].areas}, and everywhere else in {city}.</p>
           {banner}
         </div>
       </div>

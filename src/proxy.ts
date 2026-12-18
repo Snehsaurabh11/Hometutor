@@ -6,6 +6,15 @@ const PROTECTED = ["/dashboard", "/admin", "/parent", "/teacher", "/onboarding",
 // Refreshes the Supabase session cookie on each request and sends signed-out visitors
 // away from private pages. Role checks happen again on the server in each dashboard layout.
 export async function proxy(request: NextRequest) {
+  // One secure address for everyone: http:// and www. go to https://hometutorsworld.in, same page.
+  const { hostname, protocol } = request.nextUrl;
+  if (hostname.endsWith("hometutorsworld.in") && (hostname.startsWith("www.") || protocol === "http:")) {
+    const to = request.nextUrl.clone();
+    to.hostname = hostname.replace(/^www\./, "");
+    to.protocol = "https:";
+    to.port = "";
+    return NextResponse.redirect(to, 308);
+  }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return NextResponse.next({ request });

@@ -8,5 +8,12 @@
   "keep_vars": true,
   "observability": { "enabled": true },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "hometutorsworld" }]
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "hometutorsworld" }],
+  // The site's own address. Cloudflare makes the DNS records and HTTPS certificates; www is sent on to the main address (src/proxy.ts).
+  "routes": [
+    { "pattern": "hometutorsworld.in", "zone_name": "hometutorsworld.in", "custom_domain": true },
+    { "pattern": "www.hometutorsworld.in", "zone_name": "hometutorsworld.in", "custom_domain": true }
+  ],
+  // Keep the old workers.dev address working too.
+  "workers_dev": true
 }

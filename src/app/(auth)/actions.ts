@@ -172,6 +172,22 @@ export async function signInWithGoogle(fd: FormData) {
   redirect(data.url);
 }
 
+// Google's sign-in window on our own page (components/auth/GoogleButton.tsx) hands us Google's signed ID token;
+// Supabase checks it with Google and the nonce, then signs the user in. Nothing goes through supabase.co in the browser.
+export async function signInWithGoogleToken(token: string, nonce: string, next: string): Promise<{ error: string }> {
+  if (typeof token !== "string" || token.length < 20 || token.length > 8192 || typeof nonce !== "string" || nonce.length > 200) {
+    return { error: MSG.failed };
+  }
+  if (!supabaseConfigured()) return { error: MSG.failed };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithIdToken({ provider: "google", token, nonce });
+  if (error) {
+    console.error("google sign-in failed:", error.code ?? error.status);
+    return { error: "Google sign-in didn't work. Please try again, or sign in with your email." };
+  }
+  redirect(safeNext(next));
+}
+
 export async function signOut() {
   if (supabaseConfigured()) {
     const supabase = await createClient();

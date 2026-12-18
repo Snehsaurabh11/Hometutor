@@ -4,19 +4,21 @@ const isDev = process.env.NODE_ENV === "development";
 // Cloudflare Turnstile, the CAPTCHA on the sign-in forms.
 const captcha = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? " https://challenges.cloudflare.com" : "";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+// Google's sign-in window ("Continue with Google" on the sign-in and sign-up pages).
+const gis = " https://accounts.google.com/gsi/";
 
 // 'unsafe-inline' scripts: Next.js needs them unless every page is rendered per request with a nonce,
 // which would make the landing page slower. Scripts from other sites are still blocked.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${captcha}`,
-  `frame-src 'self'${captcha}`,
-  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${captcha} https://accounts.google.com/gsi/client`,
+  `frame-src 'self'${captcha}${gis}`,
+  `style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style`,
   "img-src 'self' blob: data:",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""}${gis}`,
   "object-src 'none'",
   "base-uri 'self'",
-  // Google sign-in is a form that redirects through Supabase to Google.
+  // Backup Google sign-in (if Google's window can't load): a form that redirects through Supabase to Google.
   `form-action 'self' ${supabase} https://accounts.google.com`,
   "frame-ancestors 'none'",
 ].join("; ");

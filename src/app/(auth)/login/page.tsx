@@ -16,7 +16,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <h1 className="text-[32px] font-extrabold leading-tight">Sign in</h1>
       {failed && (
         <p role="alert" className="rounded-xl bg-[#FDE7E4] px-4 py-3 text-base font-semibold text-[#A32015]">
-          Something went wrong. Please try again.
+          {sp.error === "link" ? (
+            <>That link didn&apos;t work. It may be old or already used. Please <Link href="/forgot-password" className="underline underline-offset-4">ask for a new reset email</Link>, or sign in below.</>
+          ) : (
+            "Something went wrong. Please try again."
+          )}
         </p>
       )}
       <GoogleButton next={next} />

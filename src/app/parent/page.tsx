@@ -11,6 +11,7 @@ import { classFee, feeText, inr, monthlyFromHourly, type ParentFee } from "@/lib
 import { requestStatus } from "@/lib/labels";
 import { site } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 type MyRequest = {
   id: number; created_at: string; need: string; area: string; mode: string | null; term: string | null; timings: string | null;
@@ -231,7 +232,7 @@ export default async function ParentHome({ searchParams }: PageProps<"/parent">)
                       <textarea name="comments" maxLength={1000} rows={2} className={`${input} h-auto py-3`} />
                     </label>
                     <p className="text-base text-muted">Only the HomeTutorsWorld team sees this. The tutor doesn&apos;t.</p>
-                    <div><button type="submit" className={btnGhost}>Send feedback</button></div>
+                    <div><SubmitButton className={btnGhost} busy="Sending…">Send feedback</SubmitButton></div>
                   </form>
                 </details>
               )}

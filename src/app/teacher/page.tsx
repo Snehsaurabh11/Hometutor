@@ -6,6 +6,7 @@ import { feeText } from "@/lib/billing";
 import { hasAllDocs } from "@/lib/files";
 import { tutorStatus } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 type Offer = {
   id: number; need: string; area: string; parent_name: string; phone: string | null;
@@ -82,7 +83,7 @@ export default async function TeacherHome({ searchParams }: PageProps<"/teacher"
             Read all the terms: <Link href="/terms/tutors" target="_blank" className="font-bold text-primary underline underline-offset-4">Tutor terms and conditions</Link>
           </p>
           <form action={acceptTerms}>
-            <button type="submit" className={btn}>I have read and accept the terms</button>
+            <SubmitButton className={btn} busy="Working…">I have read and accept the terms</SubmitButton>
           </form>
         </section>
       )}
@@ -112,8 +113,8 @@ export default async function TeacherHome({ searchParams }: PageProps<"/teacher"
                   ) : (
                     <form action={respondToRequest} className="flex flex-wrap items-center gap-2">
                       <input type="hidden" name="id" value={o.id} />
-                      <button type="submit" name="accept" value="yes" className={btn}>Accept</button>
-                      <button type="submit" name="accept" value="no" className={btnGhost}>Decline</button>
+                      <SubmitButton name="accept" value="yes" className={btn} busy="Working…">Accept</SubmitButton>
+                      <SubmitButton name="accept" value="no" className={btnGhost} busy="Working…">Decline</SubmitButton>
                       <span className="text-base text-muted">The parent&apos;s number appears after you accept.</span>
                     </form>
                   )}

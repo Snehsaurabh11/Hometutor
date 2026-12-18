@@ -1,6 +1,7 @@
 import { setRole } from "@/app/admin/actions";
 import { btn, card, h2, input, label, Notice, PageTitle } from "@/components/admin/ui";
 import { adminDb, formatDate } from "@/lib/admin";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function StaffPage({ searchParams }: PageProps<"/admin/staff">) {
   const sp = await searchParams;
@@ -35,7 +36,7 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
               <option value="parent">Parent / student</option>
             </select>
           </label>
-          <button type="submit" className={btn}>Change role</button>
+          <SubmitButton className={btn} busy="Saving…">Change role</SubmitButton>
         </div>
       </form>
     </>

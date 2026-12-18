@@ -3,6 +3,7 @@ import { setReviewStatus } from "@/app/admin/actions";
 import { Stars } from "@/components/Reviews";
 import { Badge, btn, btnGhost, card, Empty, Notice, PageTitle, TabLink, Tabs, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate } from "@/lib/admin";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const STATUS = {
   pending: { label: "Waiting", tone: "amber" },
@@ -54,13 +55,13 @@ export default async function ReviewsAdminPage({ searchParams }: PageProps<"/adm
                   {r.status !== "approved" && (
                     <form action={setReviewStatus}>
                       <input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="approved" />
-                      <button type="submit" className={btn}>Approve and show</button>
+                      <SubmitButton className={btn} busy="Working…">Approve and show</SubmitButton>
                     </form>
                   )}
                   {r.status !== "hidden" && (
                     <form action={setReviewStatus}>
                       <input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="hidden" />
-                      <button type="submit" className={btnGhost}>{r.status === "approved" ? "Take it off the website" : "Hide"}</button>
+                      <SubmitButton className={btnGhost} busy="Working…">{r.status === "approved" ? "Take it off the website" : "Hide"}</SubmitButton>
                     </form>
                   )}
                 </div>

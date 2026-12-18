@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SubmitButton } from "@/components/SubmitButton";
 
 // Shared look for the admin, tutor and parent dashboards.
 export const card = "glow rounded-[20px] border-2 border-line bg-white p-4 sm:p-7";
@@ -139,7 +140,7 @@ export function Confirm({ label, question, yes }: { label: string; question: Rea
       </summary>
       <div className="mt-3 flex max-w-[560px] flex-col items-start gap-3 rounded-xl bg-[#FDE7E4] p-4 text-[17px] text-[#6B140C]">
         <p>{question}</p>
-        <button type="submit" className={btnDanger}>{yes}</button>
+        <SubmitButton className={btnDanger} busy="Working…">{yes}</SubmitButton>
       </div>
     </details>
   );

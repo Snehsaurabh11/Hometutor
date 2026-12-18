@@ -6,6 +6,7 @@ import type { ClassRow } from "@/lib/attendance";
 import { classFee, inr, monthlyFromHourly, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { tuitionStatus } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 // What happened after I've Arrived or a code, shown under that tuition.
 const ATT: Record<string, { ok: boolean; text: string }> = {
@@ -77,7 +78,7 @@ export default async function TeacherTuitions({ searchParams }: PageProps<"/teac
                         <div className="flex flex-wrap items-center gap-3">
                           <form action={arrived}>
                             <input type="hidden" name="tuition_id" value={t.id} />
-                            <button type="submit" className={todays ? btnGhost : btn}>{todays ? "Get a new code" : "I've Arrived"}</button>
+                            <SubmitButton className={todays ? btnGhost : btn} busy="Sending code…">{todays ? "Get a new code" : "I've Arrived"}</SubmitButton>
                           </form>
                           <p className="text-base text-muted">{todays ? "The parent can see the code in their dashboard." : "Press when you reach the student's home. The parent gets a code."}</p>
                         </div>
@@ -89,7 +90,7 @@ export default async function TeacherTuitions({ searchParams }: PageProps<"/teac
                               <input name="code" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="6 digits"
                                 className={`${input} w-[11ch] text-center font-display text-[22px] tracking-[0.2em]`} />
                             </label>
-                            <button type="submit" className={btn}>Verify</button>
+                            <SubmitButton className={btn} busy="Checking…">Verify</SubmitButton>
                           </form>
                         )}
                       </>
@@ -130,7 +131,7 @@ export default async function TeacherTuitions({ searchParams }: PageProps<"/teac
                         <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold">Last class date
                           <input type="date" name="last_day" required min={today} defaultValue={minLastDay} className={input} />
                         </label>
-                        <button type="submit" className={btnGhost}>Give notice</button>
+                        <SubmitButton className={btnGhost} busy="Working…">Give notice</SubmitButton>
                         <p className="basis-full text-base text-muted">The terms need 5 days&apos; notice. Leaving sooner can mean a 40% fine.</p>
                       </form>
                     </details>

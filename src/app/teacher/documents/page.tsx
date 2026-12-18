@@ -4,6 +4,7 @@ import { Badge, card, h2, Notice, PageTitle, textLink } from "@/components/admin
 import { requireRole } from "@/lib/auth";
 import { DOC_TYPES, docLabel, docType, type DocType } from "@/lib/files";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const help = {
   id_proof: "For example Aadhaar card, voter ID, driving licence or passport.",
@@ -22,7 +23,7 @@ function Files({ files }: { files: File[] }) {
           {f.url ? <a href={f.url} target="_blank" rel="noopener noreferrer" className={`${textLink} py-2`}>View {docLabel(f.name)}, {f.date}</a> : <span>{docLabel(f.name)}, {f.date}</span>}
           <form action={deleteDocument}>
             <input type="hidden" name="name" value={f.path} />
-            <button type="submit" className="py-2 text-base font-bold text-[#A32015] underline underline-offset-4">Delete</button>
+            <SubmitButton className="py-2 text-base font-bold text-[#A32015] underline underline-offset-4" busy="Deleting…">Delete</SubmitButton>
           </form>
         </li>
       ))}

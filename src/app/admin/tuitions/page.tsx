@@ -4,6 +4,7 @@ import { Badge, btn, btnGhost, card, Confirm, Detail, Empty, input, label, name,
 import { adminDb, formatDate, monthLabelIST, one } from "@/lib/admin";
 import { classFee, inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { tuitionStatus } from "@/lib/labels";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function TuitionsPage({ searchParams }: PageProps<"/admin/tuitions">) {
   const sp = await searchParams;
@@ -64,7 +65,7 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                       <label className={`${label} flex-[1_1_130px]`}>Fine (₹, optional)
                         <input name="fine" type="number" min={0} max={1000000} step={1} placeholder="0" className={`${input} w-full`} />
                       </label>
-                      <button type="submit" className={`${btn} max-sm:w-full`}>Add bill</button>
+                      <SubmitButton className={`${btn} max-sm:w-full`} busy="Working…">Add bill</SubmitButton>
                     </form>
                   )}
                   <form action={setTuitionStatus} className="flex flex-wrap items-end gap-3">
@@ -83,7 +84,7 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                     <label className={`${label} flex-[1_1_90px]`}>Days a week
                       <input name="days_per_week" type="number" min={1} max={7} step={1} defaultValue={t.days_per_week ?? ""} className={`${input} w-full`} />
                     </label>
-                    <button type="submit" className={`${btnGhost} min-h-[50px]`}>Update</button>
+                    <SubmitButton className={`${btnGhost} min-h-[50px]`} busy="Saving…">Update</SubmitButton>
                   </form>
                 </div>
                 {t.status !== "ended" && (

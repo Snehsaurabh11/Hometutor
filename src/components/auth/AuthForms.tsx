@@ -132,7 +132,8 @@ export function ResetPasswordForm() {
     <form action={action} className="flex flex-col gap-4">
       <label className={label}>
         New password
-        <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" className={input} />
+        <input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" aria-describedby="new-pw-hint" className={input} />
+        <span id="new-pw-hint" className="text-[15px] font-normal leading-snug text-muted">8 to 72 characters, with a lowercase letter, a capital letter, a number and a symbol.</span>
       </label>
       <label className={label}>
         Confirm new password

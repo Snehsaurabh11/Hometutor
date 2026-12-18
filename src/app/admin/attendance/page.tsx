@@ -3,6 +3,7 @@ import { markAttendance } from "@/app/admin/actions";
 import { Badge, btn, btnGhost, card, Empty, h2, input, label, Notice, PageTitle, Table, Td } from "@/components/admin/ui";
 import { adminDb, formatDate, todayIST } from "@/lib/admin";
 import { inr } from "@/lib/billing";
+import { SubmitButton } from "@/components/SubmitButton";
 
 type Row = {
   id: number; tuition_id: number; student_label: string; tutor_name: string | null; class_date: string; status: "arrived" | "verified";
@@ -61,7 +62,7 @@ export default async function AttendancePage({ searchParams }: PageProps<"/admin
         <label className={`${label} sm:col-span-2`}>Reason (required)
           <textarea name="reason" required minLength={5} maxLength={500} rows={2} placeholder="e.g. Parent's phone was off; tutor called us from the home at 5:05 pm" className={`${input} h-auto py-3`} />
         </label>
-        <div className="sm:col-span-2"><button type="submit" className={btn}>Mark present</button></div>
+        <div className="sm:col-span-2"><SubmitButton className={btn} busy="Working…">Mark present</SubmitButton></div>
       </form>
 
       <h2 id="classes" className={`${h2} scroll-mt-24`}>Classes in the last 2 months</h2>

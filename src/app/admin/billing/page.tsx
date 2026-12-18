@@ -2,6 +2,7 @@ import { togglePaid } from "@/app/admin/actions";
 import { Badge, btnGhost, Empty, Notice, PageTitle, Table, TabLink, Tabs, Td, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, one } from "@/lib/admin";
 import { inr } from "@/lib/billing";
+import { SubmitButton } from "@/components/SubmitButton";
 
 type Person = { full_name: string | null; email: string | null };
 type Tuition = { student_label: string; tutor: Person | Person[] | null };
@@ -13,7 +14,7 @@ function PaidButton({ id, side, paidOn }: { id: number; side: "parent" | "tutor"
       <input type="hidden" name="side" value={side} />
       <input type="hidden" name="paid" value={paidOn ? "yes" : "no"} />
       {paidOn ? <Badge tone="green">Paid {formatDate(paidOn)}</Badge> : <Badge tone="amber">Due</Badge>}
-      <button type="submit" className={paidOn ? `${textLink} py-1 text-base` : btnGhost}>{paidOn ? "Undo" : "Mark paid"}</button>
+      <SubmitButton className={paidOn ? `${textLink} py-1 text-base` : btnGhost} busy="Working…">{paidOn ? "Undo" : "Mark paid"}</SubmitButton>
     </form>
   );
 }

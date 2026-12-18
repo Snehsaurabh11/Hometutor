@@ -1,4 +1,5 @@
 import { btn, card, h2, input, label } from "@/components/admin/ui";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export type TutorMessage = { id: number; created_at: string; from_admin: boolean; body: string };
 
@@ -37,7 +38,7 @@ export function MessageThread({ messages, viewer, other, action, tutorId }: {
         <label className={label}>Your message
           <textarea name="body" required maxLength={1000} rows={3} className={`${input} h-auto py-3`} />
         </label>
-        <button type="submit" className={`${btn} sm:self-start`}>Send message</button>
+        <SubmitButton className={`${btn} sm:self-start`} busy="Sending…">Send message</SubmitButton>
       </form>
     </section>
   );

@@ -2,6 +2,7 @@ import { saveParentProfile } from "@/app/parent/actions";
 import { btn, card, input, Notice, PageTitle } from "@/components/admin/ui";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function ParentProfile({ searchParams }: PageProps<"/parent/profile">) {
   const sp = await searchParams;
@@ -22,7 +23,7 @@ export default async function ParentProfile({ searchParams }: PageProps<"/parent
           <span className="text-base font-normal text-muted">We may send updates about your tuition to this number on WhatsApp.</span>
         </label>
         <p className="text-[17px] text-muted sm:col-span-2">Email: {user.email}</p>
-        <div><button type="submit" className={btn}>Save</button></div>
+        <div><SubmitButton className={btn} busy="Saving…">Save</SubmitButton></div>
       </form>
     </>
   );

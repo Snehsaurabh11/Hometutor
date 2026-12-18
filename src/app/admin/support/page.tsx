@@ -2,6 +2,7 @@ import { setTicketStatus } from "@/app/admin/actions";
 import { Badge, btnGhost, card, Empty, name, Notice, PageTitle, TabLink, Tabs } from "@/components/admin/ui";
 import { adminDb, formatDate, one } from "@/lib/admin";
 import { ticketKind } from "@/lib/labels";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function AdminSupport({ searchParams }: PageProps<"/admin/support">) {
   const sp = await searchParams;
@@ -47,7 +48,7 @@ export default async function AdminSupport({ searchParams }: PageProps<"/admin/s
                 <form action={setTicketStatus}>
                   <input type="hidden" name="id" value={t.id} />
                   <input type="hidden" name="status" value={show === "open" ? "resolved" : "open"} />
-                  <button type="submit" className={btnGhost}>{show === "open" ? "Mark resolved" : `Reopen (resolved ${formatDate(t.resolved_at)})`}</button>
+                  <SubmitButton className={btnGhost} busy="Working…">{show === "open" ? "Mark resolved" : `Reopen (resolved ${formatDate(t.resolved_at)})`}</SubmitButton>
                 </form>
               </li>
             );

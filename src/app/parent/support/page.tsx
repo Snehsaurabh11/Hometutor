@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/admin";
 import { requireRole } from "@/lib/auth";
 import { site } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const kinds = { replacement: "Replace my tutor", complaint: "Complaint", other: "Something else" } as const;
 
@@ -41,7 +42,7 @@ export default async function SupportPage({ searchParams }: PageProps<"/parent/s
         <label className="flex min-w-0 flex-col gap-1.5 text-base font-semibold sm:col-span-2">Message
           <textarea name="message" required minLength={5} maxLength={1000} rows={4} className={`${input} h-auto py-3`} />
         </label>
-        <div><button type="submit" className={btn}>Send</button></div>
+        <div><SubmitButton className={btn} busy="Sending…">Send</SubmitButton></div>
       </form>
       <section className="flex flex-col gap-3">
         <h2 className={h2}>Your messages</h2>

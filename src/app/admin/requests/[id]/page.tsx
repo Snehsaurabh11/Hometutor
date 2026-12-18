@@ -5,6 +5,7 @@ import { Back, Badge, btn, card, Confirm, ContactButtons, Detail, h2, input, lab
 import { adminDb, formatDate, todayIST } from "@/lib/admin";
 import { TUITION_TYPES, tuitionTypeLabel } from "@/lib/billing";
 import { requestStatus } from "@/lib/labels";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function RequestDetail({ params, searchParams }: PageProps<"/admin/requests/[id]">) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
@@ -85,7 +86,7 @@ export default async function RequestDetail({ params, searchParams }: PageProps<
         <label className={`${label} sm:col-span-2`}>Notes (only admins see these)
           <textarea name="admin_notes" maxLength={2000} rows={3} defaultValue={r.admin_notes ?? ""} className={`${input} h-auto py-3`} />
         </label>
-        <div className="sm:col-span-2"><button type="submit" className={btn}>Save changes</button></div>
+        <div className="sm:col-span-2"><SubmitButton className={btn} busy="Saving…">Save changes</SubmitButton></div>
       </form>
 
       {r.assigned_tutor_id && r.status !== "cancelled" && (
@@ -119,7 +120,7 @@ export default async function RequestDetail({ params, searchParams }: PageProps<
           <label className={label}>Start date
             <input name="start_date" type="date" required defaultValue={todayIST()} className={input} />
           </label>
-          <div className="sm:col-span-2"><button type="submit" className={btn}>Create tuition</button></div>
+          <div className="sm:col-span-2"><SubmitButton className={btn} busy="Working…">Create tuition</SubmitButton></div>
         </form>
       )}
 

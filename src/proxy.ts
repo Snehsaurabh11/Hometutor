@@ -8,9 +8,10 @@ const PROTECTED = ["/dashboard", "/admin", "/parent", "/teacher", "/onboarding",
 export async function proxy(request: NextRequest) {
   // One secure address for everyone: http:// and www. go to https://hometutorsworld.in, same page.
   const { hostname, protocol } = request.nextUrl;
-  if (hostname.endsWith("hometutorsworld.in") && (hostname.startsWith("www.") || protocol === "http:")) {
+  // The old workers.dev address too, so search engines see one website, not two copies.
+  if (hostname.endsWith(".workers.dev") || (hostname.endsWith("hometutorsworld.in") && (hostname.startsWith("www.") || protocol === "http:"))) {
     const to = request.nextUrl.clone();
-    to.hostname = hostname.replace(/^www\./, "");
+    to.hostname = "hometutorsworld.in";
     to.protocol = "https:";
     to.port = "";
     return NextResponse.redirect(to, 308);

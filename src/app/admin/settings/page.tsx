@@ -2,6 +2,7 @@ import { updateRates } from "@/app/admin/actions";
 import { btn, card, h2, input, label, Notice, PageTitle } from "@/components/admin/ui";
 import { adminDb } from "@/lib/admin";
 import { TUITION_TYPES, tuitionTypeLabel } from "@/lib/billing";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
   const sp = await searchParams;
@@ -41,7 +42,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
             );
           })}
         </ul>
-        <div><button type="submit" className={btn}>Save rates</button></div>
+        <div><SubmitButton className={btn} busy="Saving…">Save rates</SubmitButton></div>
       </form>
     </>
   );

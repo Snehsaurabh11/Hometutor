@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Gabarito, Onest } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     "Verified home and online tutors for every subject and class across Delhi, Noida, Greater Noida, Gurgaon, Faridabad and Ghaziabad. Free demo class within 24 hours.",
   openGraph: { siteName: "HomeTutorsWorld", locale: "en_IN", type: "website" },
   twitter: { card: "summary_large_image" },
+  applicationName: "HomeTutorsWorld",
+  // iPhone "Add to Home Screen": opens full screen, named HomeTutorsWorld (the icon is app/apple-icon.png).
+  appleWebApp: { capable: true, title: "HomeTutorsWorld", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#e1f5eb" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

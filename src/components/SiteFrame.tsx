@@ -1,5 +1,6 @@
 import Link from "@/components/SectionLink";
 import { Logo } from "@/components/Brand";
+import { InstallApp } from "@/components/InstallApp";
 import { SiteMenu } from "@/components/SiteMenu";
 import { site } from "@/lib/site";
 
@@ -68,6 +69,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
               <Link href="/#request" className="pop rounded-[10px] bg-accent px-5 py-4 text-lg font-extrabold text-night">Book a free demo</Link>
               <a href={`tel:${site.phone}`} className="pop rounded-[10px] border-[3px] border-white px-5 py-[13px] text-lg font-extrabold hover:bg-white hover:text-night">Call {site.phoneDisplay}</a>
             </div>
+            <InstallApp variant="footer" />
           </div>
           {footer.map((c) => (
             <nav key={c.title} aria-label={c.title} className="flex min-w-0 flex-[1_1_160px] flex-col items-start gap-1 max-md:contents">

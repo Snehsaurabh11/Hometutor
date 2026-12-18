@@ -9,6 +9,7 @@ import { inr } from "@/lib/billing";
 import { DOC_TYPES, docLabel, hasAllDocs } from "@/lib/files";
 import { tutorStatus } from "@/lib/labels";
 import { timeRange } from "@/lib/tutorProfile";
+import { SubmitButton } from "@/components/SubmitButton";
 
 const gender: Record<string, string> = { female: "Female", male: "Male", other: "Other" };
 const grid = "grid gap-x-8 gap-y-4 sm:grid-cols-2";
@@ -133,7 +134,7 @@ export default async function TutorProfilePage({ params, searchParams }: PagePro
         <label className={`${label} sm:col-span-full`}>Notes (only admins see these)
           <textarea name="admin_notes" maxLength={2000} rows={3} defaultValue={d?.admin_notes ?? ""} className={`${input} h-auto py-3`} />
         </label>
-        <div className="sm:col-span-full"><button type="submit" className={`${btn} w-full sm:w-auto`}>Save changes</button></div>
+        <div className="sm:col-span-full"><SubmitButton className={`${btn} w-full sm:w-auto`} busy="Saving…">Save changes</SubmitButton></div>
       </form>
       <section className={`${card} flex flex-col gap-4`}>
         <h2 className={h2}>Students</h2>

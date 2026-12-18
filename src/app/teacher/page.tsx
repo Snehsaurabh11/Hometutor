@@ -2,14 +2,14 @@ import Link from "@/components/SectionLink";
 import { acceptTerms, respondToRequest } from "@/app/teacher/actions";
 import { Badge, btn, btnGhost, card, Empty, h2, name, Notice, PageTitle } from "@/components/admin/ui";
 import { requireRole } from "@/lib/auth";
-import { inr } from "@/lib/billing";
+import { feeText } from "@/lib/billing";
 import { hasAllDocs } from "@/lib/files";
 import { tutorStatus } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
 type Offer = {
   id: number; need: string; area: string; parent_name: string; phone: string | null;
-  monthly_fee: number | null; assigned_at: string | null; tutor_response: string | null;
+  monthly_fee: number | null; hourly_fee: number | null; assigned_at: string | null; tutor_response: string | null;
 };
 
 const fmt = (d: string) =>
@@ -100,7 +100,7 @@ export default async function TeacherHome({ searchParams }: PageProps<"/teacher"
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className={name}>{o.need}</p>
-                      <p className="text-[17px] text-muted">{o.area}{o.monthly_fee ? ` · ${inr(o.monthly_fee)} / month` : ""}</p>
+                      <p className="text-[17px] text-muted">{o.area}{feeText(o.hourly_fee, o.monthly_fee) ? ` · ${feeText(o.hourly_fee, o.monthly_fee)}` : ""}</p>
                     </div>
                     {o.tutor_response === "accepted" ? <Badge tone="green">Accepted</Badge> : <Badge tone="amber">Waiting for your answer</Badge>}
                   </div>

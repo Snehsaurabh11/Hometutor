@@ -187,3 +187,10 @@ export async function chooseRole(fd: FormData) {
   await supabase.rpc("choose_role", { new_role: role.data });
   redirect("/dashboard");
 }
+
+// The dashboard tour was finished or skipped: remember it on the account, so it shows only once.
+export async function finishTour() {
+  if (!supabaseConfigured()) return;
+  const supabase = await createClient();
+  await supabase.auth.updateUser({ data: { tour_done: true } });
+}

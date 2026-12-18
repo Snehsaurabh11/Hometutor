@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { Back, Badge, btnGhost, card, ContactButtons, Detail, Empty, h2, name, PageTitle, Table, Td, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, one } from "@/lib/admin";
-import { inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
+import { feeText, inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { requestStatus, ticketKind, tuitionStatus } from "@/lib/labels";
 
 const grid = "grid gap-x-8 gap-y-4 sm:grid-cols-2 xl:grid-cols-3";
@@ -16,10 +16,10 @@ export default async function ParentDetail({ params }: PageProps<"/admin/parents
   const [{ data: p }, { data: requests }, { data: tuitions }, { data: tickets }] = await Promise.all([
     db.from("profiles").select("full_name, email, phone, created_at").eq("id", id).eq("role", "parent").maybeSingle(),
     db.from("tutor_requests")
-      .select("id, created_at, parent_name, phone, need, area, mode, term, timings, status, monthly_fee, tutor:profiles!tutor_requests_assigned_tutor_id_fkey(id, full_name, email)")
+      .select("id, created_at, parent_name, phone, need, area, mode, term, timings, status, monthly_fee, hourly_fee, tutor:profiles!tutor_requests_assigned_tutor_id_fkey(id, full_name, email)")
       .eq("parent_id", id).order("created_at", newest),
     db.from("tuitions")
-      .select("id, student_label, type, monthly_fee, start_date, status, tutor:profiles!tuitions_tutor_id_fkey(id, full_name, email), bills:billing_entries(id, period_label, month_number, fee, parent_paid_on)")
+      .select("id, student_label, type, monthly_fee, hourly_rate, start_date, status, tutor:profiles!tuitions_tutor_id_fkey(id, full_name, email), bills:billing_entries(id, period_label, month_number, fee, parent_paid_on)")
       .eq("parent_id", id).order("created_at", newest),
     db.from("support_tickets").select("id, created_at, kind, message, status").eq("parent_id", id).order("created_at", newest),
   ]);
@@ -68,7 +68,7 @@ export default async function ParentDetail({ params }: PageProps<"/admin/parents
                   <Detail term="Contact on this request">{r.parent_name}, {r.phone}</Detail>
                   <Detail term="Sent on">{formatDate(r.created_at)}</Detail>
                   <Detail term="Tutor">{tutorLink(r.tutor)}</Detail>
-                  <Detail term="Fee agreed">{r.monthly_fee ? `${inr(r.monthly_fee)} per month` : null}</Detail>
+                  <Detail term="Fee agreed">{feeText(r.hourly_fee, r.monthly_fee)}</Detail>
                 </dl>
                 <Link href={`/admin/requests/${r.id}`} className={`${btnGhost} self-start`}>Open request #{r.id}</Link>
               </article>
@@ -91,7 +91,7 @@ export default async function ParentDetail({ params }: PageProps<"/admin/parents
                 <dl className={grid}>
                   <Detail term="Tutor">{tutorLink(t.tutor)}</Detail>
                   <Detail term="Type">{tuitionTypeLabel[t.type as TuitionType]}</Detail>
-                  <Detail term="Fee">{inr(t.monthly_fee)} {t.type === "home_short" ? "in total" : "per month"}</Detail>
+                  <Detail term="Fee">{feeText(t.hourly_rate, t.monthly_fee, t.type === "home_short")}</Detail>
                   <Detail term="Started">{formatDate(t.start_date)}</Detail>
                 </dl>
               </article>

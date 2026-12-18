@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createTuition, updateRequest } from "@/app/admin/actions";
-import { Back, Badge, btn, card, ContactButtons, Detail, h2, input, label, Notice, PageTitle, textLink } from "@/components/admin/ui";
+import { createTuition, deleteRequests, unassignTutor, updateRequest } from "@/app/admin/actions";
+import { Back, Badge, btn, card, Confirm, ContactButtons, Detail, h2, input, label, Notice, PageTitle, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, todayIST } from "@/lib/admin";
 import { TUITION_TYPES, tuitionTypeLabel } from "@/lib/billing";
 import { requestStatus } from "@/lib/labels";
@@ -79,8 +79,8 @@ export default async function RequestDetail({ params, searchParams }: PageProps<
             ))}
           </select>
         </label>
-        <label className={label}>Monthly fee (₹)
-          <input name="monthly_fee" type="number" min={0} max={1000000} step={1} defaultValue={r.monthly_fee ?? ""} className={input} />
+        <label className={label}>Fee per hour (₹)
+          <input name="hourly_fee" type="number" min={1} max={10000} step={1} defaultValue={r.hourly_fee ?? ""} placeholder={r.monthly_fee ? `Was ₹${r.monthly_fee} a month` : "e.g. 400"} className={input} />
         </label>
         <label className={`${label} sm:col-span-2`}>Notes (only admins see these)
           <textarea name="admin_notes" maxLength={2000} rows={3} defaultValue={r.admin_notes ?? ""} className={`${input} h-auto py-3`} />
@@ -105,26 +105,40 @@ export default async function RequestDetail({ params, searchParams }: PageProps<
             </select>
           </label>
           <label className={label}>Fee per hour (₹)
-            <input name="hourly_rate" type="number" min={1} max={10000} step={1} className={input} />
+            <input name="hourly_rate" type="number" required min={1} max={10000} step={1} defaultValue={r.hourly_fee ?? ""} placeholder="e.g. 400" className={input} />
           </label>
           <div className="grid grid-cols-2 gap-4">
             <label className={label}>Hours a class
               <input name="class_hours" type="number" min={0.5} max={6} step={0.5} defaultValue={1} className={input} />
             </label>
             <label className={label}>Days a week
-              <input name="days_per_week" type="number" min={1} max={7} step={1} className={input} />
+              <input name="days_per_week" type="number" required min={1} max={7} step={1} placeholder="e.g. 3" className={input} />
             </label>
           </div>
-          <label className={label}>Or a fixed fee (₹ per month; total for a short course)
-            <input name="monthly_fee" type="number" min={1} max={1000000} step={1} defaultValue={r.monthly_fee ?? ""} className={input} />
-          </label>
-          <p className="self-end text-base text-muted">With a fee per hour, each class is billed when its attendance is verified, and the parent sees the month&apos;s total. Leave it empty for a fixed monthly fee.</p>
+          <p className="self-end text-base text-muted sm:col-span-2">Each class is billed at the fee per hour when its attendance is verified. Parents and tutors see the month&apos;s total.</p>
           <label className={label}>Start date
             <input name="start_date" type="date" required defaultValue={todayIST()} className={input} />
           </label>
           <div className="sm:col-span-2"><button type="submit" className={btn}>Create tuition</button></div>
         </form>
       )}
+
+      <section className={`${card} flex flex-col gap-4`}>
+        <h2 className={h2}>Remove or delete</h2>
+        {r.assigned_tutor_id && (
+          <form action={unassignTutor}>
+            <input type="hidden" name="request_id" value={r.id} />
+            <input type="hidden" name="back" value={`/admin/requests/${r.id}`} />
+            <Confirm label="Unassign the tutor" yes="Yes, unassign"
+              question={<>The tutor comes off this request and any running tuition for it ends. The request goes back to Contacted so you can assign someone else. Past classes and bills stay.</>} />
+          </form>
+        )}
+        <form action={deleteRequests}>
+          <input type="hidden" name="ids" value={r.id} />
+          <Confirm label="Delete this request" yes="Yes, delete it for ever"
+            question={<>Request {r.id} and its demo feedback are deleted for good. This can&apos;t be undone.{r.assigned_tutor_id ? " If it has a running tuition, unassign the tutor first." : ""}</>} />
+        </form>
+      </section>
     </>
   );
 }

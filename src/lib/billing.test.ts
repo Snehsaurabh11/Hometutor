@@ -1,7 +1,7 @@
 // Run: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classFee, computeBill, monthlyFromHourly } from "./billing.ts";
+import { classFee, computeBill, feeText, inr, monthlyFromHourly } from "./billing.ts";
 
 const homeLong = { first_month_pct: 40, later_month_pct: 8 };
 const homeShort = { first_month_pct: 25, later_month_pct: null };
@@ -43,4 +43,11 @@ test("hourly fee: one class and a month", () => {
   assert.equal(classFee(333, 1.5), 500); // 499.5 rounds up, like round() in Postgres
   assert.equal(monthlyFromHourly(500, 1.5, 3), 9750);
   assert.equal(monthlyFromHourly(400, 1, 5), 8667);
+});
+
+test("fee text prefers the hourly fee", () => {
+  assert.equal(feeText(400, 6000), `${inr(400)} per hour`);
+  assert.equal(feeText(null, 6000), `${inr(6000)} per month`);
+  assert.equal(feeText(null, 6000, true), `${inr(6000)} in total`);
+  assert.equal(feeText(null, null), null);
 });

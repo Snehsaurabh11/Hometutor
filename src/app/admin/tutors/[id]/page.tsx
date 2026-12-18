@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { messageTutor, updateTutor } from "@/app/admin/actions";
-import { Back, Badge, btn, card, ContactButtons, Detail, h2, input, label, Notice, PageTitle, textLink } from "@/components/admin/ui";
+import Link from "next/link";
+import { messageTutor, removeTutor, unassignTutor, updateTutor } from "@/app/admin/actions";
+import { Back, Badge, btn, card, Confirm, ContactButtons, Detail, h2, input, label, Notice, PageTitle, textLink } from "@/components/admin/ui";
 import { MessageThread } from "@/components/MessageThread";
 import { adminDb, formatDate } from "@/lib/admin";
 import { inr } from "@/lib/billing";
@@ -16,13 +17,21 @@ export default async function TutorProfilePage({ params, searchParams }: PagePro
   const [{ id }, sp] = await Promise.all([params, searchParams]);
   if (!z.uuid().safeParse(id).success) notFound();
   const db = await adminDb();
-  const [{ data: t }, { data: d }, { data: p }, { data: files }, { data: messages }] = await Promise.all([
+  const [{ data: t }, { data: d }, { data: p }, { data: files }, { data: messages }, { data: assigned }, { data: running }] = await Promise.all([
     db.from("profiles").select("full_name, email, phone, created_at").eq("id", id).eq("role", "teacher").maybeSingle(),
     db.from("tutor_details").select("status, registration_paid_on, failed_assignments, admin_notes").eq("tutor_id", id).maybeSingle(),
     db.from("tutor_profiles").select("*").eq("tutor_id", id).maybeSingle(),
     db.storage.from("tutor-docs").list(id, { limit: 100 }),
     db.from("tutor_messages").select("id, created_at, from_admin, body").eq("tutor_id", id).order("id", { ascending: false }).limit(100),
+    db.from("tutor_requests").select("id, need, parent_name, status").eq("assigned_tutor_id", id).not("status", "in", "(closed,cancelled)").order("id", { ascending: false }),
+    db.from("tuitions").select("id, request_id, student_label").eq("tutor_id", id).neq("status", "ended"),
   ]);
+  // Everything this tutor is matched with: open requests, plus running tuitions not tied to one of them.
+  const matches = [
+    ...(assigned ?? []).map((r) => ({ key: `r${r.id}`, request_id: r.id, tuition_id: null as number | null, label: `${r.need} · ${r.parent_name}`, href: `/admin/requests/${r.id}` })),
+    ...(running ?? []).filter((x) => !(assigned ?? []).some((r) => r.id === x.request_id))
+      .map((x) => ({ key: `t${x.id}`, request_id: null as number | null, tuition_id: x.id, label: x.student_label, href: "/admin/tuitions" })),
+  ];
   if (!t) notFound();
 
   // 10-minute links: the bucket is private.
@@ -125,6 +134,38 @@ export default async function TutorProfilePage({ params, searchParams }: PagePro
           <textarea name="admin_notes" maxLength={2000} rows={3} defaultValue={d?.admin_notes ?? ""} className={`${input} h-auto py-3`} />
         </label>
         <div className="sm:col-span-full"><button type="submit" className={`${btn} w-full sm:w-auto`}>Save changes</button></div>
+      </form>
+      <section className={`${card} flex flex-col gap-4`}>
+        <h2 className={h2}>Students</h2>
+        {!matches.length ? (
+          <p className="text-[17px] text-muted">Not assigned to any family right now.</p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-line">
+            {matches.map((m) => (
+              <li key={m.key} className="flex flex-wrap items-start justify-between gap-3 py-3">
+                <Link href={m.href} className={`${textLink} min-w-0 py-2 [overflow-wrap:anywhere]`}>{m.label}</Link>
+                <form action={unassignTutor}>
+                  <input type="hidden" name="request_id" value={m.request_id ?? ""} />
+                  <input type="hidden" name="tuition_id" value={m.tuition_id ?? ""} />
+                  <input type="hidden" name="back" value={`/admin/tutors/${id}`} />
+                  <Confirm label="Unassign" yes="Yes, unassign"
+                    question="This tutor comes off this family. Any running tuition ends and the request goes back to Contacted. Past classes and bills stay." />
+                </form>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <form action={removeTutor} className={`${card} flex flex-col gap-3`}>
+        <h2 className={h2}>Remove this tutor</h2>
+        <p className="text-[17px] text-muted">
+          {d?.status === "cancelled" ? "This tutor's registration is already cancelled, so they can't use the tutor dashboard or be assigned. " : ""}
+          Removing unassigns them from every family, ends their running tuitions and cancels their registration. Their past classes, bills and payouts are kept so the accounts still add up.
+        </p>
+        <input type="hidden" name="tutor_id" value={id} />
+        <Confirm label="Remove tutor" yes="Yes, remove this tutor"
+          question={<>Remove {t.full_name ?? t.email}? To let them back in later, set their status to Verified above; you&apos;d then assign them again.</>} />
       </form>
     </>
   );

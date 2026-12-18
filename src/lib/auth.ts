@@ -32,6 +32,7 @@ export async function getCurrentUser() {
     email: auth.user.email ?? "",
     name: (profile?.full_name as string | null) ?? null,
     role: ((profile?.role as Role | undefined) ?? "pending") as Role,
+    tourDone: auth.user.user_metadata?.tour_done === true,
   };
 }
 

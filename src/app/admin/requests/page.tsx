@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Badge, btnGhost, Empty, PageTitle, Table, TabLink, Tabs, Td, textLink } from "@/components/admin/ui";
+import { deleteRequests } from "@/app/admin/actions";
+import { Badge, btnGhost, Confirm, Empty, Notice, PageTitle, Table, TabLink, Tabs, Td, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, one } from "@/lib/admin";
 import { requestStatus } from "@/lib/labels";
 
@@ -19,6 +20,7 @@ export default async function RequestsPage({ searchParams }: PageProps<"/admin/r
   return (
     <>
       <PageTitle title="Requests" />
+      <Notice sp={sp} />
       <Tabs>
         <TabLink href="/admin/requests" active={status === "open"}>Open</TabLink>
         {Object.entries(requestStatus).map(([k, v]) => (
@@ -28,12 +30,17 @@ export default async function RequestsPage({ searchParams }: PageProps<"/admin/r
       {!rows?.length ? (
         <Empty>No requests here yet. Requests from the website form appear here.</Empty>
       ) : (
-        <Table head={["No.", "Details", "Parent", "Needs", "Area", "Tutor", "Status", "Received"]}>
+        <form action={deleteRequests} className="flex flex-col gap-4">
+        <input type="hidden" name="back" value="list" />
+        <Table head={["Pick", "No.", "Details", "Parent", "Needs", "Area", "Tutor", "Status", "Received"]}>
           {rows.map((r) => {
             const s = requestStatus[r.status as keyof typeof requestStatus];
             const tutor = one(r.assigned_tutor as { full_name: string | null }[] | null)?.full_name;
             return (
               <tr key={r.id}>
+                <Td head="Pick">
+                  <input type="checkbox" name="ids" value={r.id} aria-label={`Pick request ${r.id} to delete`} className="h-6 w-6 cursor-pointer accent-primary" />
+                </Td>
                 <Td head="No."><strong>{r.id}</strong></Td>
                 <Td head="Details"><Link href={`/admin/requests/${r.id}`} aria-label={`View request ${r.id}`} className={btnGhost}>View</Link></Td>
                 <Td head="Parent"><strong>{r.parent_name}</strong><br /><a href={`tel:${r.phone}`} className={textLink}>{r.phone}</a></Td>
@@ -46,6 +53,9 @@ export default async function RequestsPage({ searchParams }: PageProps<"/admin/r
             );
           })}
         </Table>
+        <Confirm label="Delete the ticked requests" yes="Yes, delete them for ever"
+          question="The ticked requests and their demo feedback are deleted for good. Requests with a running tuition are not deleted; unassign their tutor first." />
+        </form>
       )}
     </>
   );

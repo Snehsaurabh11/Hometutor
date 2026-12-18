@@ -5,6 +5,7 @@ import { DetailBanner } from "@/components/DetailBanner";
 import { Faqs, h2, wrap } from "@/components/DetailPage";
 import { Hero } from "@/components/Hero";
 import { RequestForm } from "@/components/RequestForm";
+import { ReviewsSection } from "@/components/Reviews";
 import { Reveal } from "@/components/Reveal";
 import { SiteFrame } from "@/components/SiteFrame";
 import { site } from "@/lib/site";
@@ -136,11 +137,12 @@ export default function Home() {
               ))}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 max-md:gap-y-4">
-              <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="py-2 text-base font-extrabold text-primary underline md:text-xl underline-offset-[5px] transition hover:text-night">Read what parents say on Google</a>
               <DetailBanner href="/trust" title="Trust on HomeTutorsWorld" />
             </div>
           </div>
         </section>
+
+        <ReviewsSection wrap={wrap} h2={h2} />
 
         <section id="questions" className="bg-mint">
           <div className={`${wrap} grid items-start gap-x-20 gap-y-10 md:gap-y-14 lg:grid-cols-2`}>

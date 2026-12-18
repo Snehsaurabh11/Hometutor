@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Badge, card, Empty, name, PageTitle } from "@/components/admin/ui";
 import { formatDate, one, todayIST } from "@/lib/admin";
 import { requireRole } from "@/lib/auth";
-import { inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
+import { feeText, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { tuitionStatus } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 
@@ -11,7 +11,7 @@ export default async function ParentTuitions() {
   const db = await createClient();
   const { data: tuitions } = await db
     .from("tuitions")
-    .select("id, student_label, type, monthly_fee, start_date, status, tutor:profiles!tuitions_tutor_id_fkey(full_name)")
+    .select("id, student_label, type, monthly_fee, hourly_rate, start_date, status, tutor:profiles!tuitions_tutor_id_fkey(full_name)")
     .eq("parent_id", user.id)
     .order("created_at", { ascending: false });
   const today = Date.parse(todayIST());
@@ -32,7 +32,7 @@ export default async function ParentTuitions() {
                   <div>
                     <p className={name}>{t.student_label}</p>
                     <p className="text-[17px] text-muted">
-                      {tuitionTypeLabel[t.type as TuitionType]} · tutor {one(t.tutor as { full_name: string | null }[] | null)?.full_name ?? "—"} · {inr(t.monthly_fee)}{t.type === "home_short" ? " total" : " / month"} · since {formatDate(t.start_date)}
+                      {tuitionTypeLabel[t.type as TuitionType]} · tutor {one(t.tutor as { full_name: string | null }[] | null)?.full_name ?? "—"} · {feeText(t.hourly_rate, t.monthly_fee, t.type === "home_short")} · since {formatDate(t.start_date)}
                     </p>
                   </div>
                   <Badge tone={s.tone}>{s.label}</Badge>

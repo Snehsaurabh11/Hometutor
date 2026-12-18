@@ -37,3 +37,7 @@ export const inr = (n: number) =>
 // Hourly tuitions: one class costs rate × hours (same rounding as the database); a month is 52/12 weeks of classes.
 export const classFee = (rate: number, hours: number) => Math.round(rate * hours);
 export const monthlyFromHourly = (rate: number, hours: number, daysPerWeek: number) => Math.round((rate * hours * daysPerWeek * 52) / 12);
+
+// A fee as the dashboards show it: per hour when set, otherwise an older monthly (or short-course) fee.
+export const feeText = (hourly: number | null | undefined, monthly: number | null | undefined, shortCourse = false) =>
+  hourly ? `${inr(hourly)} per hour` : monthly ? `${inr(monthly)} ${shortCourse ? "in total" : "per month"}` : null;

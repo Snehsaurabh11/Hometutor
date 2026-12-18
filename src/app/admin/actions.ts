@@ -65,14 +65,14 @@ export async function updateRequest(fd: FormData) {
       id,
       status: z.enum(REQUEST_STATUSES),
       assigned_tutor_id: optionalUuid,
-      monthly_fee: optionalInt(1000000),
+      hourly_fee: optionalInt(10000).refine((v) => v !== 0),
       admin_notes: notes,
     })
     .safeParse({
       id: get(fd, "id"),
       status: get(fd, "status"),
       assigned_tutor_id: get(fd, "assigned_tutor_id"),
-      monthly_fee: get(fd, "monthly_fee"),
+      hourly_fee: get(fd, "hourly_fee"),
       admin_notes: get(fd, "admin_notes"),
     });
   const path = `/admin/requests/${get(fd, "id").replace(/\D/g, "")}`;
@@ -118,17 +118,15 @@ export async function createTuition(fd: FormData) {
       tutor_id: uuid,
       student_label: z.string().trim().min(2).max(120),
       type: z.enum(TUITION_TYPES),
-      monthly_fee: optionalInt(1000000),
-      hourly_rate: optionalInt(10000),
+      hourly_rate: z.coerce.number().int().min(1).max(10000),
       class_hours: z.coerce.number().min(0.5).max(6).multipleOf(0.5),
-      days_per_week: optionalInt(7),
+      days_per_week: z.coerce.number().int().min(1).max(7),
       start_date: z.iso.date(),
     })
-    // Per hour (with days a week, for the monthly estimate) or a fixed monthly fee.
-    .refine((v) => (v.hourly_rate ? v.hourly_rate >= 1 && (v.days_per_week ?? 0) >= 1 : (v.monthly_fee ?? 0) >= 1))
-    .transform((v) => ({ ...v, monthly_fee: v.hourly_rate ? monthlyFromHourly(v.hourly_rate, v.class_hours, v.days_per_week!) : v.monthly_fee! }))
+    // Charged per hour; monthly_fee keeps the expected month for lists and older screens.
+    .transform((v) => ({ ...v, monthly_fee: monthlyFromHourly(v.hourly_rate, v.class_hours, v.days_per_week) }))
     .safeParse({
-      ...Object.fromEntries(["request_id", "tutor_id", "student_label", "type", "monthly_fee", "hourly_rate", "days_per_week", "start_date"].map((k) => [k, get(fd, k)])),
+      ...Object.fromEntries(["request_id", "tutor_id", "student_label", "type", "hourly_rate", "days_per_week", "start_date"].map((k) => [k, get(fd, k)])),
       class_hours: get(fd, "class_hours") || "1",
     });
   const back = `/admin/requests/${get(fd, "request_id").replace(/\D/g, "")}`;
@@ -169,6 +167,11 @@ export async function updateTutor(fd: FormData) {
   const { data: before } = await db.from("tutor_details").select("status").eq("tutor_id", p.data.tutor_id).maybeSingle();
   const { error } = await db.from("tutor_details").upsert({ ...p.data, updated_at: new Date().toISOString() });
   if (error) fail(path);
+  // Cancelling a registration from this form does the same as Remove tutor: off every family too.
+  if (p.data.status === "cancelled") {
+    const { error: removeError } = await db.rpc("admin_remove_tutor", { p_tutor: p.data.tutor_id });
+    if (removeError) fail(path);
+  }
   if (p.data.status === "verified" && before?.status !== "verified") {
     after(async () =>
       notify(await profileContact(db, p.data.tutor_id), {
@@ -378,4 +381,56 @@ export async function markAttendance(fd: FormData) {
   if (error) fail("/admin/attendance", ["already_verified", "bad_date", "reason_required"].includes(error.message) ? error.message : "1");
   revalidatePath("/admin/billing");
   done("/admin/attendance");
+}
+
+// ── Unassign, delete, remove ───────────────────────────────────────────────────
+// Takes the tutor off a request (or a tuition's request). The request goes back to Contacted,
+// its running tuition ends, and the tutor and parent dashboards stop showing the match.
+export async function unassignTutor(fd: FormData) {
+  const optionalId = z.union([z.literal(""), id]).transform((v) => (v === "" ? null : v));
+  const p = z.object({ request_id: optionalId, tuition_id: optionalId, back: z.string().regex(/^\/admin(\/[\w-]+)*$/) })
+    .safeParse({ request_id: get(fd, "request_id"), tuition_id: get(fd, "tuition_id"), back: get(fd, "back") });
+  if (!p.success || (!p.data.request_id && !p.data.tuition_id)) fail("/admin/requests");
+  const db = await adminDb();
+  const { error } = await db.rpc("admin_unassign", { p_request: p.data.request_id, p_tuition: p.data.tuition_id });
+  if (error) fail(p.data.back);
+  revalidatePath("/admin", "layout");
+  done(p.data.back);
+}
+
+// Deletes one or more requests. A request with a running tuition must be unassigned or ended first.
+export async function deleteRequests(fd: FormData) {
+  const ids = z.array(id).min(1).max(200).safeParse(fd.getAll("ids").map(String));
+  const back = get(fd, "back") === "list" ? "/admin/requests" : `/admin/requests/${fd.getAll("ids")[0]}`;
+  if (!ids.success) fail(back === "/admin/requests" ? back : "/admin/requests", "none");
+  const db = await adminDb();
+  const { data: live } = await db.from("tuitions").select("request_id").in("request_id", ids.data).neq("status", "ended").limit(1);
+  if (live?.length) fail(back, "has_tuition");
+  const { error } = await db.from("tutor_requests").delete().in("id", ids.data);
+  if (error) fail(back);
+  revalidatePath("/admin", "layout");
+  redirect(`/admin/requests?deleted=${ids.data.length}`);
+}
+
+// Removes a tutor: off every request and tuition, registration cancelled, tutor dashboard closed.
+// Their login, bills and payouts stay, so the money records still add up.
+export async function removeTutor(fd: FormData) {
+  const tutor = uuid.safeParse(get(fd, "tutor_id"));
+  if (!tutor.success) fail("/admin/tutors");
+  const db = await adminDb();
+  const { error } = await db.rpc("admin_remove_tutor", { p_tutor: tutor.data });
+  if (error) fail(`/admin/tutors/${tutor.data}`);
+  revalidatePath("/admin", "layout");
+  done(`/admin/tutors/${tutor.data}`);
+}
+
+// Approve a parent's review (it shows on /reviews) or hide it.
+export async function setReviewStatus(fd: FormData) {
+  const p = z.object({ id, status: z.enum(["approved", "hidden"]) }).safeParse({ id: get(fd, "id"), status: get(fd, "status") });
+  if (!p.success) fail("/admin/reviews");
+  const db = await adminDb();
+  const { error } = await db.from("site_reviews").update({ status: p.data.status }).eq("id", p.data.id);
+  if (error) fail("/admin/reviews");
+  revalidatePath("/reviews");
+  done("/admin/reviews");
 }

@@ -12,16 +12,16 @@ export const detailPages = [
 
 const menu = [
   { href: "/#services", label: "Services" },
-  { href: "/#how", label: "How it works" },
   { href: "/#classes", label: "Classes" },
   { href: "/#areas", label: "Areas" },
   { href: "/#why", label: "Why us" },
+  { href: "/#reviews", label: "Reviews" },
   { href: "/#questions", label: "Questions" },
   { href: "/signup?role=teacher", label: "Become a tutor" },
 ];
 
 const footer = [
-  { title: "Find a tutor", links: [{ href: "/#how", label: "How it works" }, ...detailPages.slice(0, 3)] },
+  { title: "Find a tutor", links: [{ href: "/#how", label: "How it works" }, { href: "/reviews", label: "Reviews" }, ...detailPages.slice(0, 3)] },
   { title: "Trust us", links: [detailPages[3], { href: "/#questions", label: "Questions" }, { href: "/privacy", label: "Privacy policy" }] },
   { title: "For tutors", links: [{ href: "/signup?role=teacher", label: "Become a tutor" }, { href: "/terms/tutors", label: "Tutor terms" }, { href: "/login", label: "Sign in" }] },
 ];

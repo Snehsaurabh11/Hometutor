@@ -1,18 +1,22 @@
 import { signOut } from "@/app/(auth)/actions";
 import { Logo, SmallFooter } from "@/components/Brand";
 import { SideNav, type NavItem } from "@/components/SideNav";
+import { QuickTour } from "@/components/QuickTour";
 import { SiteMenu } from "@/components/SiteMenu";
+import type { TourStep } from "@/lib/tour";
 
 // Header, menu, content area and footer shared by the dashboards.
 export function RoleFrame({
   badge,
   who,
   items,
+  tour,
   children,
 }: {
   badge: string;
   who: string;
   items: NavItem[];
+  tour?: TourStep[]; // shown once, on the first visit
   children: React.ReactNode;
 }) {
   return (
@@ -37,6 +41,7 @@ export function RoleFrame({
         <main className="flex min-w-0 flex-1 flex-col gap-5 md:gap-7">{children}</main>
       </div>
       <SmallFooter />
+      {tour && <QuickTour steps={tour} />}
     </div>
   );
 }

@@ -7,14 +7,14 @@ import { TableArt } from "@/components/TableArt";
 import { formatDate, todayIST } from "@/lib/admin";
 import { attendance, type ClassRow } from "@/lib/attendance";
 import { requireRole } from "@/lib/auth";
-import { classFee, inr, monthlyFromHourly, type ParentFee } from "@/lib/billing";
+import { classFee, feeText, inr, monthlyFromHourly, type ParentFee } from "@/lib/billing";
 import { requestStatus } from "@/lib/labels";
 import { site } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 
 type MyRequest = {
   id: number; created_at: string; need: string; area: string; mode: string | null; term: string | null; timings: string | null;
-  status: keyof typeof requestStatus; monthly_fee: number | null; tutor_name: string | null; tutor_qualification: string | null;
+  status: keyof typeof requestStatus; monthly_fee: number | null; hourly_fee: number | null; tutor_name: string | null; tutor_qualification: string | null;
   tutor_experience: number | null; tutor_verified: boolean; feedback_given: boolean;
 };
 
@@ -138,7 +138,7 @@ export default async function ParentHome({ searchParams }: PageProps<"/parent">)
                 <dl className="grid gap-3 text-base sm:grid-cols-3">
                   <div className="rounded-xl bg-lavender p-3"><dt className="text-muted">Time</dt><dd className="font-bold">{focus.timings ?? "We'll confirm"}</dd></div>
                   <div className="rounded-xl bg-lavender p-3"><dt className="text-muted">Where</dt><dd className="font-bold">{focus.mode === "online" ? "Online" : "At home"}</dd></div>
-                  <div className="rounded-xl bg-lavender p-3"><dt className="text-muted">Fee</dt><dd className="font-bold">{tuition?.hourly_rate ? `${inr(tuition.hourly_rate)} an hour` : tuition ? `${inr(tuition.monthly_fee)} a month` : focus.monthly_fee ? `${inr(focus.monthly_fee)} a month` : "We'll confirm"}</dd></div>
+                  <div className="rounded-xl bg-lavender p-3"><dt className="text-muted">Fee</dt><dd className="font-bold">{tuition?.hourly_rate ? `${inr(tuition.hourly_rate)} an hour` : tuition ? `${inr(tuition.monthly_fee)} a month` : feeText(focus.hourly_fee, focus.monthly_fee) ?? "We'll confirm"}</dd></div>
                 </dl>
                 {tuition && <p className="text-base text-muted">Not happy with the tutor? <Link href={`/parent/support?tuition=${tuition.id}&kind=replacement`} className="font-bold text-primary underline underline-offset-4">Ask for a free replacement</Link></p>}
               </article>
@@ -208,7 +208,7 @@ export default async function ParentHome({ searchParams }: PageProps<"/parent">)
                   {r.tutor_qualification ? ` · ${r.tutor_qualification}` : ""}
                   {r.tutor_experience != null ? ` · ${r.tutor_experience} years' experience` : ""}
                   {r.tutor_verified && <> · <Badge tone="green">Verified</Badge></>}
-                  {r.monthly_fee && !tuitions.some((t) => t.request_id === r.id) ? ` · ${inr(r.monthly_fee)} / month` : ""}
+                  {feeText(r.hourly_fee, r.monthly_fee) && !tuitions.some((t) => t.request_id === r.id) ? ` · ${feeText(r.hourly_fee, r.monthly_fee)}` : ""}
                 </p>
               )}
               {r.tutor_name && !r.feedback_given && !["closed", "cancelled"].includes(r.status) && (

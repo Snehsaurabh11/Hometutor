@@ -32,6 +32,12 @@ export function Notice({ sp }: { sp: Record<string, string | string[] | undefine
   if (sp.saved) return <p role="status" className={good}>Saved.</p>;
   if (sp.error === "rate")
     return <p role="alert" className={bad}>No bill made: the service charge rate for this tuition type isn&apos;t set (Settings), or a short course was already billed.</p>;
+  if (sp.deleted)
+    return <p role="status" className={good}>Deleted {sp.deleted} request{sp.deleted === "1" ? "" : "s"}.</p>;
+  if (sp.error === "has_tuition")
+    return <p role="alert" className={bad}>Nothing was deleted: a request still has a running tuition. Remove the tutor from it first.</p>;
+  if (sp.error === "none")
+    return <p role="alert" className={bad}>Tick at least one request to delete.</p>;
   if (sp.error === "hourly")
     return <p role="alert" className={bad}>No bill made: this tuition is charged per hour, so each class is billed from attendance.</p>;
   if (sp.error === "already_verified")
@@ -119,4 +125,22 @@ export function TabLink({ href, active, children }: { href: string; active: bool
 // One row of tabs that swipes sideways on phones.
 export function Tabs({ children }: { children: React.ReactNode }) {
   return <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">{children}</div>;
+}
+
+export const btnDanger = "pop inline-flex min-h-[46px] items-center justify-center whitespace-nowrap rounded-xl bg-[#A32015] px-4 text-base font-bold text-white hover:bg-[#7F180F]";
+
+// A destructive button that asks first: the first click opens the question, the second does it.
+// Put it inside the form it submits. Works without JavaScript.
+export function Confirm({ label, question, yes }: { label: string; question: React.ReactNode; yes: string }) {
+  return (
+    <details className="group">
+      <summary className="pop inline-flex min-h-[46px] cursor-pointer list-none items-center whitespace-nowrap rounded-xl border-2 border-[#A32015] bg-white px-4 text-base font-bold text-[#A32015] hover:bg-[#FDE7E4] [&::-webkit-details-marker]:hidden">
+        {label}
+      </summary>
+      <div className="mt-3 flex max-w-[560px] flex-col items-start gap-3 rounded-xl bg-[#FDE7E4] p-4 text-[17px] text-[#6B140C]">
+        <p>{question}</p>
+        <button type="submit" className={btnDanger}>{yes}</button>
+      </div>
+    </details>
+  );
 }

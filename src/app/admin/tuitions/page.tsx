@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { addBill, setTuitionStatus } from "@/app/admin/actions";
-import { Badge, btn, btnGhost, card, Detail, Empty, input, label, name, Notice, PageTitle, textLink } from "@/components/admin/ui";
+import { addBill, setTuitionStatus, unassignTutor } from "@/app/admin/actions";
+import { Badge, btn, btnGhost, card, Confirm, Detail, Empty, input, label, name, Notice, PageTitle, textLink } from "@/components/admin/ui";
 import { adminDb, formatDate, monthLabelIST, one } from "@/lib/admin";
 import { classFee, inr, tuitionTypeLabel, type TuitionType } from "@/lib/billing";
 import { tuitionStatus } from "@/lib/labels";
@@ -43,7 +43,7 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                   <Detail term="Type">{tuitionTypeLabel[t.type as TuitionType]}</Detail>
                   <Detail term="Fee">{t.hourly_rate
                     ? <>{inr(t.hourly_rate)} an hour × {Number(t.class_hours)} h = {inr(classFee(t.hourly_rate, Number(t.class_hours)))} a class<br /><span className="text-muted">about {inr(t.monthly_fee)} a month</span></>
-                    : `${inr(t.monthly_fee)} ${t.type === "home_short" ? "in total" : "per month"}`}</Detail>
+                    : <>{inr(t.monthly_fee)} {t.type === "home_short" ? "in total" : "per month"}<br /><span className="text-muted">Set a fee per hour below</span></>}</Detail>
                   <Detail term="Started">{formatDate(t.start_date)}</Detail>
                 </dl>
                 {t.leave_notice_on && (
@@ -75,7 +75,7 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                       </select>
                     </label>
                     <label className={`${label} flex-[1_1_100px]`}>₹ per hour
-                      <input name="hourly_rate" type="number" min={1} max={10000} step={1} defaultValue={t.hourly_rate ?? ""} placeholder="Monthly" className={`${input} w-full`} />
+                      <input name="hourly_rate" type="number" min={1} max={10000} step={1} defaultValue={t.hourly_rate ?? ""} placeholder="e.g. 400" className={`${input} w-full`} />
                     </label>
                     <label className={`${label} flex-[1_1_90px]`}>Hours
                       <input name="class_hours" type="number" min={0.5} max={6} step={0.5} defaultValue={Number(t.class_hours)} className={`${input} w-full`} />
@@ -86,6 +86,14 @@ export default async function TuitionsPage({ searchParams }: PageProps<"/admin/t
                     <button type="submit" className={`${btnGhost} min-h-[50px]`}>Update</button>
                   </form>
                 </div>
+                {t.status !== "ended" && (
+                  <form action={unassignTutor}>
+                    <input type="hidden" name="tuition_id" value={t.id} />
+                    <input type="hidden" name="back" value="/admin/tuitions" />
+                    <Confirm label="Unassign the tutor" yes="Yes, unassign"
+                      question="This tuition ends and its request goes back to Contacted, so you can assign another tutor. Past classes and bills stay." />
+                  </form>
+                )}
               </li>
             );
           })}

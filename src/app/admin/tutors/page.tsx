@@ -22,7 +22,8 @@ export default async function TutorsPage({ searchParams }: PageProps<"/admin/tut
   // Tutors waiting for an answer come first.
   const rows = (tutors ?? [])
     .map((t) => ({ ...t, status: statusOf.get(t.id) ?? ("pending" as Status), reply: needsReply.has(t.id) }))
-    .filter((t) => show === "all" || t.status === show)
+    // Removed tutors stay in the database but only show under their own tab.
+    .filter((t) => (show === "all" ? t.status !== "cancelled" : t.status === show))
     .sort((a, b) => Number(b.reply) - Number(a.reply));
 
   return (
@@ -30,8 +31,11 @@ export default async function TutorsPage({ searchParams }: PageProps<"/admin/tut
       <PageTitle title="Tutors" />
       <Tabs>
         <TabLink href="/admin/tutors" active={show === "all"}>All</TabLink>
-        {Object.entries(tutorStatus).map(([k, v]) => <TabLink key={k} href={`/admin/tutors?status=${k}`} active={show === k}>{v.label}</TabLink>)}
+        {Object.entries(tutorStatus).map(([k, v]) => <TabLink key={k} href={`/admin/tutors?status=${k}`} active={show === k}>{k === "cancelled" ? "Removed" : v.label}</TabLink>)}
       </Tabs>
+      {show === "cancelled" && (
+        <p className="text-[17px] text-muted">Removed tutors are kept in the database for your records: profile, documents, classes and payouts. They can&apos;t use the tutor dashboard or be assigned, and they don&apos;t appear anywhere else.</p>
+      )}
       {!rows.length ? (
         <Empty>{show === "all" ? "No tutors have signed up yet." : "No tutors here."}</Empty>
       ) : (

@@ -7,11 +7,11 @@ export default async function AdminOverview() {
   const db = await adminDb();
   const count = { count: "exact" as const, head: true };
 
-  const [newReq, activeTuitions, tutorsTotal, tutorsVerified, parentDue, tutorDue, openTickets, waiting] = await Promise.all([
+  const [newReq, activeTuitions, tutorsTotal, tutorsDecided, parentDue, tutorDue, openTickets, waiting] = await Promise.all([
     db.from("tutor_requests").select("id", count).eq("status", "new"),
     db.from("tuitions").select("id", count).eq("status", "active"),
     db.from("profiles").select("id", count).eq("role", "teacher"),
-    db.from("tutor_details").select("tutor_id", count).eq("status", "verified"),
+    db.from("tutor_details").select("tutor_id", count).neq("status", "pending"), // verified, blocked or removed: not waiting
     db.from("billing_entries").select("fee").is("parent_paid_on", null),
     db.from("billing_entries").select("tutor_payout").is("tutor_paid_on", null),
     db.from("support_tickets").select("id", count).eq("status", "open"),
@@ -27,7 +27,7 @@ export default async function AdminOverview() {
     { label: "Open messages from parents", value: String(openTickets.count ?? 0), href: "/admin/support", style: "bg-[#cfe2fa]" },
     { label: "Tutors waiting for a reply", value: String((waiting.data ?? []).length), href: "/admin/tutors", style: "bg-coral" },
     { label: "Active tuitions", value: String(activeTuitions.count ?? 0), href: "/admin/tuitions", style: "bg-lilac" },
-    { label: "Tutors awaiting verification", value: String(Math.max(0, (tutorsTotal.count ?? 0) - (tutorsVerified.count ?? 0))), href: "/admin/tutors?status=pending", style: "bg-lavender" },
+    { label: "Tutors awaiting verification", value: String(Math.max(0, (tutorsTotal.count ?? 0) - (tutorsDecided.count ?? 0))), href: "/admin/tutors?status=pending", style: "bg-lavender" },
     { label: "To collect from parents", value: inr(toCollect), href: "/admin/billing?view=parent", style: "bg-primary-hover text-white" },
     { label: "To pay tutors", value: inr(toPay), href: "/admin/billing?view=tutor", style: "bg-primary text-white" },
   ];
